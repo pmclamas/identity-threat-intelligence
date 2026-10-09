@@ -39,3 +39,6 @@ data/processed/
 build/
 dist/
 *.egg-info/
+
+# Downloaded MITRE ATT&CK dataset
+data/raw/enterprise-attack.json
