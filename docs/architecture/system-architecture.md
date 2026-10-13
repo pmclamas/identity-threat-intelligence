@@ -46,3 +46,31 @@ including:
 - Brute Force
 - Credentials from Password Stores
 - Phishing for Credentials
+
+## Ingestion Pipeline
+
+The ingestion pipeline coordinates the following stages:
+
+1. Source dataset validation
+2. STIX JSON loading
+3. Identity-related technique extraction
+4. Data validation
+5. CSV normalization and export
+6. SQLite schema initialization
+7. Technique persistence
+8. Database verification
+
+### Execution
+
+Run the pipeline from the project root:
+
+```bash
+python -m identity_threat_intelligence.pipeline```
+
+### Current Source
+MITRE ATT&CK Enterprise STIX dataset
+#### Current limitations
+- Source download is performed separately.
+- The initial technique selection is curated.
+- Threat actor, campaign, report and IOC ingestion are not yet implemented.
+- Dataset version tracking is planned for a later interation.
