@@ -1,0 +1,30 @@
+attack_id,category,rationale
+T1078,account_abuse,Abuse of legitimate accounts to obtain or maintain access
+T1078.001,account_abuse,Abuse of default accounts
+T1078.002,account_abuse,Abuse of domain accounts
+T1078.003,account_abuse,Abuse of local accounts
+T1078.004,cloud_identity,Abuse of cloud accounts
+T1098,identity_manipulation,Modification of accounts to maintain access or escalate privileges
+T1098.001,cloud_identity,Addition of credentials to cloud accounts
+T1098.002,identity_manipulation,Manipulation of email delegate permissions
+T1098.003,privilege_abuse,Manipulation of cloud roles
+T1098.004,identity_manipulation,Manipulation of SSH authorized keys
+T1098.005,identity_manipulation,Abuse of device registration
+T1098.006,cloud_identity,Manipulation of container cluster roles
+T1098.007,privilege_abuse,Manipulation of local or domain groups
+T1110,authentication_attack,Brute-force attacks against authentication mechanisms
+T1110.001,authentication_attack,Password guessing
+T1110.003,authentication_attack,Password spraying against multiple accounts
+T1110.004,authentication_attack,Credential stuffing using previously exposed credentials
+T1136,identity_manipulation,Creation of accounts for adversary access
+T1136.003,cloud_identity,Creation of cloud accounts
+T1528,token_abuse,Theft of application access tokens
+T1539,session_abuse,Theft of web session cookies
+T1550,authentication_abuse,Use of alternate authentication material
+T1550.001,token_abuse,Use of application access tokens
+T1550.002,credential_abuse,Pass the Hash
+T1550.003,credential_abuse,Pass the Ticket
+T1550.004,session_abuse,Use of web session cookies
+T1555,credential_access,Access to credentials stored by applications
+T1555.003,credential_access,Credential theft from web browsers
+T1621,mfa_attack,Abuse of MFA request workflows

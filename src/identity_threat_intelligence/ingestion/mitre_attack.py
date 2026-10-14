@@ -2,113 +2,175 @@
 
 import csv
 import json
+import logging
 from pathlib import Path
+
+from identity_threat_intelligence.ingestion.technique_selection import (
+    load_technique_selection,
+)
+
 
 PROJECT_ROOT = Path(__file__).resolve().parents[3]
 
 INPUT_FILE = PROJECT_ROOT / "data" / "raw" / "enterprise-attack.json"
-OUTPUT_FILE = PROJECT_ROOT / "data" / "processed" / "identity_techniques.csv"
 
-IDENTITY_TECHNIQUE_IDS = {
-    "T1078",      # Valid Accounts
-    "T1110",      # Brute Force
-    "T1110.003",  # Password Spraying
-    "T1555",      # Credentials from Password Stores
-    "T1550",      # Use Alternate Authentication Material
-}
+OUTPUT_FILE = (
+    PROJECT_ROOT / "data" / "processed" / "identity_techniques.csv"
+)
+
+logger = logging.getLogger(__name__)
 
 
 def load_attack_data(file_path: Path) -> dict:
     """Load the original MITRE ATT&CK STIX JSON bundle."""
+
     with file_path.open("r", encoding="utf-8") as file:
         return json.load(file)
 
 
+def get_attack_id(obj: dict) -> str | None:
+    """Extract the MITRE ATT&CK external ID from a STIX object."""
+
+    for reference in obj.get("external_references", []):
+
+        if reference.get("source_name") == "mitre-attack":
+            return reference.get("external_id")
+
+    return None
+
+
+def get_attack_url(obj: dict) -> str:
+    """Extract the official MITRE ATT&CK URL."""
+
+    for reference in obj.get("external_references", []):
+
+        if reference.get("source_name") == "mitre-attack":
+            return reference.get("url", "")
+
+    return ""
+
+
 def extract_techniques(bundle: dict) -> list[dict]:
-    """Extract selected ATT&CK techniques and normalize their fields."""
+    """Extract selected, active identity-related ATT&CK techniques."""
+
+    selection = load_technique_selection()
+
     techniques = []
 
+    found_ids = set()
+    inactive_ids = set()
+
     for obj in bundle.get("objects", []):
+
         if obj.get("type") != "attack-pattern":
             continue
 
+        attack_id = get_attack_id(obj)
+
+        if attack_id not in selection:
+            continue
+
         if obj.get("revoked", False) or obj.get("x_mitre_deprecated", False):
+            inactive_ids.add(attack_id)
             continue
 
-        external_id = next(
-            (
-                ref["external_id"]
-                for ref in obj.get("external_references", [])
-                if ref.get("source_name") == "mitre-attack"
-                and ref.get("external_id")
-            ),
-            None,
-        )
+        found_ids.add(attack_id)
 
-        if external_id not in IDENTITY_TECHNIQUE_IDS:
-            continue
-
-        tactics = sorted(
-            {
-                phase["phase_name"]
-                for phase in obj.get("kill_chain_phases", [])
-                if phase.get("kill_chain_name") == "mitre-attack"
-            }
-        )
+        tactics = [
+            phase.get("phase_name", "")
+            for phase in obj.get("kill_chain_phases", [])
+            if phase.get("kill_chain_name") == "mitre-attack"
+        ]
 
         techniques.append(
             {
-                "attack_id": external_id,
+                "attack_id": attack_id,
                 "name": obj.get("name", ""),
                 "description": obj.get("description", ""),
-                "tactics": "; ".join(tactics),
-                "url": next(
-                    (
-                        ref["url"]
-                        for ref in obj.get("external_references", [])
-                        if ref.get("source_name") == "mitre-attack"
-                        and ref.get("external_id") == external_id
-                    ),
-                    "",
+                "tactics": ", ".join(sorted(set(tactics))),
+                "url": get_attack_url(obj),
+                "is_subtechnique": obj.get(
+                    "x_mitre_is_subtechnique", False
                 ),
-                "is_subtechnique": obj.get("x_mitre_is_subtechnique", False),
             }
         )
 
-    return sorted(techniques, key=lambda item: item["attack_id"])
+    selected_ids = set(selection)
+
+    missing_ids = selected_ids - found_ids
+
+    if missing_ids:
+
+        for attack_id in sorted(missing_ids):
+
+            if attack_id in inactive_ids:
+                reason = "revoked or deprecated"
+            else:
+                reason = "not found in active ATT&CK dataset"
+
+            logger.error(
+                "Selected technique %s: %s",
+                attack_id,
+                reason,
+            )
+
+        raise ValueError(
+            f"{len(missing_ids)} selected ATT&CK techniques "
+            "could not be validated."
+        )
+
+    techniques.sort(key=lambda item: item["attack_id"])
+
+    return techniques
 
 
-def save_techniques(techniques: list[dict], output_file: Path) -> None:
-    """Write normalized techniques to a CSV file."""
+def save_techniques(
+    techniques: list[dict],
+    output_file: Path,
+) -> None:
+    """Save normalized ATT&CK techniques to CSV."""
+
     output_file.parent.mkdir(parents=True, exist_ok=True)
 
-    if not techniques:
-        raise ValueError("No matching ATT&CK techniques were found.")
+    fieldnames = [
+        "attack_id",
+        "name",
+        "description",
+        "tactics",
+        "url",
+        "is_subtechnique",
+    ]
 
-    with output_file.open("w", newline="", encoding="utf-8") as file:
-        writer = csv.DictWriter(file, fieldnames=techniques[0].keys())
+    with output_file.open(
+        "w",
+        encoding="utf-8",
+        newline="",
+    ) as file:
+
+        writer = csv.DictWriter(
+            file,
+            fieldnames=fieldnames,
+        )
+
         writer.writeheader()
         writer.writerows(techniques)
 
 
 def main() -> None:
-    """Run the MITRE ATT&CK extraction pipeline."""
-    if not INPUT_FILE.exists():
-        raise FileNotFoundError(
-            f"ATT&CK dataset not found: {INPUT_FILE}\n"
-            "Download the Enterprise ATT&CK STIX JSON dataset first."
-        )
+    """Run the MITRE ATT&CK extraction independently."""
 
     bundle = load_attack_data(INPUT_FILE)
+
     techniques = extract_techniques(bundle)
+
     save_techniques(techniques, OUTPUT_FILE)
 
-    print(f"ATT&CK objects loaded: {len(bundle.get('objects', []))}")
-    print(f"Identity-related techniques extracted: {len(techniques)}")
-    print(f"Output saved to: {OUTPUT_FILE}")
+    print(
+        f"Extracted {len(techniques)} identity-related "
+        "MITRE ATT&CK techniques."
+    )
 
-    for technique in techniques:
-        print(f"{technique['attack_id']} - {technique['name']}")
+    print(f"Output: {OUTPUT_FILE}")
 
 
 if __name__ == "__main__":
