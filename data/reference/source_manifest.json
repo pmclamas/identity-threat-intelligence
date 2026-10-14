@@ -1,0 +1,10 @@
+{
+  "source": "MITRE ATT&CK Enterprise",
+  "source_repository": "https://github.com/mitre-attack/attack-stix-data",
+  "dataset": "enterprise-attack.json",
+  "format": "STIX 2.1 JSON",
+  "bundle_id": "bundle--6198013c-6f02-42a4-9713-38ea1301a1aa",
+  "stix_spec_version": null,
+  "sha256": "dc1639caa5501d720e280cf1cbd8fbe009884a0c9b3e6e9ed9d0c25166c3d8f4",
+  "manifest_generated_at": "2026-10-14T20:01:39.553821+00:00"
+}
