@@ -42,3 +42,4 @@ dist/
 
 # Downloaded MITRE ATT&CK dataset
 data/raw/enterprise-attack.json
+backups/
