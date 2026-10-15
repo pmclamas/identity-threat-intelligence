@@ -18,6 +18,12 @@ from identity_threat_intelligence.ingestion.mitre_attack import (
 from identity_threat_intelligence.validation.techniques import (
     validate_techniques,
 )
+from identity_threat_intelligence.database.migrate import (
+    apply_migrations,
+)
+from identity_threat_intelligence.enrichment.persistence import (
+    run_enrichment,
+)
 
 logging.basicConfig(
     level=logging.INFO,
@@ -91,8 +97,15 @@ def run_pipeline() -> None:
         "Database verification passed: %s techniques stored.",
         database_count,
     )
+logger.info("Applying database migrations.")
+apply_migrations()
 
-    logger.info("Pipeline completed successfully.")
+logger.info("Starting threat intelligence enrichment.")
+run_enrichment()
+
+logger.info("Threat intelligence enrichment completed.")
+
+logger.info("Pipeline completed successfully.")
 
 
 def main() -> None:
