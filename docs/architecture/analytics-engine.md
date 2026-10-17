@@ -82,3 +82,37 @@ Planned capabilities include:
 - Identity attack pattern analysis
 - REST API integration
 - Interactive dashboard
+
+## Shared Technique Analysis
+
+The platform supports shared identity technique analysis
+based on documented MITRE ATT&CK group-technique relationships.
+
+### Capabilities
+
+- Technique distribution across distinct adversary groups
+- Actor lookup by ATT&CK technique
+- Shared technique identification between two groups
+- Identification of single-actor technique associations
+- JSON report generation
+
+### Methodology
+
+Actor counts use distinct group identifiers.
+
+Multiple STIX relationships involving the same
+actor-technique pair are counted once.
+
+Techniques without documented actor associations
+remain visible in the distribution.
+
+### Limitations
+
+Single-actor associations do not imply that a technique
+is exclusive to a specific adversary.
+
+Technique distribution reflects ATT&CK documentation,
+not real-world attack frequency.
+
+Parent techniques and subtechniques are currently
+treated as separate identifiers.
