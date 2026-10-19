@@ -1,0 +1,9 @@
+category_id,category_name,description
+CRED_ATTACK,Credential Attacks,Authentication attacks targeting credentials
+CRED_THEFT,Credential Theft,Credential collection and extraction
+ACCOUNT_ABUSE,Account Abuse,Misuse of legitimate accounts
+ACCOUNT_CREATION,Account Creation,Creation of accounts for adversary access or persistence
+TOKEN_ABUSE,Token and Session Abuse,Theft or misuse of tokens and session material
+PERMISSION_ABUSE,Permission Manipulation,Manipulation of identity permissions and access mechanisms
+MFA_ABUSE,MFA Abuse,Abuse of multi-factor authentication mechanisms
+IDENTITY_DISCOVERY,Identity Discovery,Discovery of accounts and identity information

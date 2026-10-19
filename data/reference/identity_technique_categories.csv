@@ -1,0 +1,36 @@
+technique_id,category_id,rationale
+T1078,ACCOUNT_ABUSE,Adversaries use legitimate accounts to obtain or maintain access
+T1078.001,ACCOUNT_ABUSE,Adversaries abuse default accounts and credentials
+T1078.002,ACCOUNT_ABUSE,Adversaries use legitimate domain accounts
+T1078.003,ACCOUNT_ABUSE,Adversaries use legitimate local accounts
+T1078.004,ACCOUNT_ABUSE,Adversaries use legitimate cloud accounts
+T1098,PERMISSION_ABUSE,Adversaries manipulate accounts to maintain or expand access
+T1098.001,PERMISSION_ABUSE,Adversaries add cloud credentials to maintain access
+T1098.002,PERMISSION_ABUSE,Adversaries modify email delegation permissions
+T1098.003,PERMISSION_ABUSE,Adversaries assign additional cloud roles
+T1098.004,PERMISSION_ABUSE,Adversaries modify SSH authorized keys
+T1098.005,PERMISSION_ABUSE,Adversaries register devices to maintain identity access
+T1098.006,PERMISSION_ABUSE,Adversaries assign additional container cluster roles
+T1098.007,PERMISSION_ABUSE,Adversaries add accounts to privileged local or domain groups
+T1110,CRED_ATTACK,Adversaries attempt to obtain access through brute force authentication
+T1110.001,CRED_ATTACK,Adversaries attempt multiple passwords against an account
+T1110.003,CRED_ATTACK,Adversaries attempt common passwords across multiple accounts
+T1110.004,CRED_ATTACK,Adversaries test previously obtained credential combinations
+T1136,ACCOUNT_CREATION,Adversaries create accounts to obtain or maintain access
+T1136.003,ACCOUNT_CREATION,Adversaries create cloud accounts
+T1528,TOKEN_ABUSE,Adversaries steal application access tokens
+T1539,TOKEN_ABUSE,Adversaries steal web session cookies
+T1550,TOKEN_ABUSE,Adversaries use alternative authentication material
+T1550.001,TOKEN_ABUSE,Adversaries use application access tokens for authentication
+T1550.002,TOKEN_ABUSE,Adversaries use password hashes for authentication
+T1550.003,TOKEN_ABUSE,Adversaries use Kerberos tickets for authentication
+T1550.004,TOKEN_ABUSE,Adversaries use web session cookies for authentication
+T1555,CRED_THEFT,Adversaries obtain credentials from password stores
+T1555.003,CRED_THEFT,Adversaries extract credentials stored by web browsers
+T1621,MFA_ABUSE,Adversaries generate MFA requests to manipulate authentication approval
+T1098.001,TOKEN_ABUSE,Additional cloud credentials can provide alternative authentication mechanisms
+T1098.003,ACCOUNT_ABUSE,Additional cloud roles enable abuse of account privileges
+T1098.007,ACCOUNT_ABUSE,Privileged group membership enables abuse of account privileges
+T1136,ACCOUNT_ABUSE,Adversary-created accounts can subsequently be used for unauthorized access
+T1136.003,ACCOUNT_ABUSE,Adversary-created cloud accounts can subsequently be used for unauthorized access
+T1110.004,CRED_THEFT,Credential stuffing relies on previously obtained credential combinations
