@@ -1,0 +1,181 @@
+{
+  "analysis": "Shared Identity Techniques",
+  "source": "MITRE ATT&CK Enterprise",
+  "total_techniques": 29,
+  "techniques_with_multiple_actors": 24,
+  "techniques_with_one_actor": 3,
+  "techniques_without_actors": 2,
+  "technique_distribution": [
+    {
+      "technique_id": "T1078",
+      "technique_name": "Valid Accounts",
+      "actor_count": 47
+    },
+    {
+      "technique_id": "T1555.003",
+      "technique_name": "Credentials from Web Browsers",
+      "actor_count": 23
+    },
+    {
+      "technique_id": "T1078.002",
+      "technique_name": "Domain Accounts",
+      "actor_count": 20
+    },
+    {
+      "technique_id": "T1110",
+      "technique_name": "Brute Force",
+      "actor_count": 16
+    },
+    {
+      "technique_id": "T1078.003",
+      "technique_name": "Local Accounts",
+      "actor_count": 12
+    },
+    {
+      "technique_id": "T1078.004",
+      "technique_name": "Cloud Accounts",
+      "actor_count": 12
+    },
+    {
+      "technique_id": "T1555",
+      "technique_name": "Credentials from Password Stores",
+      "actor_count": 12
+    },
+    {
+      "technique_id": "T1110.003",
+      "technique_name": "Password Spraying",
+      "actor_count": 11
+    },
+    {
+      "technique_id": "T1550.002",
+      "technique_name": "Pass the Hash",
+      "actor_count": 11
+    },
+    {
+      "technique_id": "T1539",
+      "technique_name": "Steal Web Session Cookie",
+      "actor_count": 8
+    },
+    {
+      "technique_id": "T1098.007",
+      "technique_name": "Additional Local or Domain Groups",
+      "actor_count": 7
+    },
+    {
+      "technique_id": "T1098",
+      "technique_name": "Account Manipulation",
+      "actor_count": 5
+    },
+    {
+      "technique_id": "T1078.001",
+      "technique_name": "Default Accounts",
+      "actor_count": 4
+    },
+    {
+      "technique_id": "T1528",
+      "technique_name": "Steal Application Access Token",
+      "actor_count": 4
+    },
+    {
+      "technique_id": "T1550.001",
+      "technique_name": "Application Access Token",
+      "actor_count": 4
+    },
+    {
+      "technique_id": "T1098.002",
+      "technique_name": "Additional Email Delegate Permissions",
+      "actor_count": 3
+    },
+    {
+      "technique_id": "T1098.003",
+      "technique_name": "Additional Cloud Roles",
+      "actor_count": 3
+    },
+    {
+      "technique_id": "T1098.004",
+      "technique_name": "SSH Authorized Keys",
+      "actor_count": 3
+    },
+    {
+      "technique_id": "T1110.001",
+      "technique_name": "Password Guessing",
+      "actor_count": 3
+    },
+    {
+      "technique_id": "T1136",
+      "technique_name": "Create Account",
+      "actor_count": 3
+    },
+    {
+      "technique_id": "T1550.003",
+      "technique_name": "Pass the Ticket",
+      "actor_count": 3
+    },
+    {
+      "technique_id": "T1621",
+      "technique_name": "Multi-Factor Authentication Request Generation",
+      "actor_count": 3
+    },
+    {
+      "technique_id": "T1110.004",
+      "technique_name": "Credential Stuffing",
+      "actor_count": 2
+    },
+    {
+      "technique_id": "T1136.003",
+      "technique_name": "Cloud Account",
+      "actor_count": 2
+    },
+    {
+      "technique_id": "T1098.001",
+      "technique_name": "Additional Cloud Credentials",
+      "actor_count": 1
+    },
+    {
+      "technique_id": "T1098.005",
+      "technique_name": "Device Registration",
+      "actor_count": 1
+    },
+    {
+      "technique_id": "T1550.004",
+      "technique_name": "Web Session Cookie",
+      "actor_count": 1
+    },
+    {
+      "technique_id": "T1098.006",
+      "technique_name": "Additional Container Cluster Roles",
+      "actor_count": 0
+    },
+    {
+      "technique_id": "T1550",
+      "technique_name": "Use Alternate Authentication Material",
+      "actor_count": 0
+    }
+  ],
+  "single_actor_techniques": [
+    {
+      "technique_id": "T1098.001",
+      "technique_name": "Additional Cloud Credentials",
+      "actor_id": "G1053",
+      "actor_name": "Storm-0501"
+    },
+    {
+      "technique_id": "T1098.005",
+      "technique_name": "Device Registration",
+      "actor_id": "G0016",
+      "actor_name": "APT29"
+    },
+    {
+      "technique_id": "T1550.004",
+      "technique_name": "Web Session Cookie",
+      "actor_id": "G1033",
+      "actor_name": "Star Blizzard"
+    }
+  ],
+  "limitations": [
+    "Associations represent documented ATT&CK relationships.",
+    "Single-actor associations do not imply exclusivity.",
+    "Technique counts do not measure attack frequency.",
+    "Results depend on the selected identity technique catalog."
+  ]
+}

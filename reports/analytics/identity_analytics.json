@@ -1,0 +1,129 @@
+{
+  "project": "Identity Threat Intelligence Analytics Platform",
+  "data_source": "MITRE ATT&CK Enterprise",
+  "metrics": {
+    "total_techniques": 29,
+    "total_threat_actors": 89,
+    "total_relationships": 224,
+    "distinct_actor_technique_pairs": 224,
+    "techniques_with_actors": 27,
+    "actors_with_techniques": 89,
+    "technique_coverage_percent": 93.1,
+    "actor_coverage_percent": 100.0,
+    "average_techniques_per_actor": 2.52
+  },
+  "top_techniques": [
+    {
+      "attack_id": "T1078",
+      "name": "Valid Accounts",
+      "actor_count": 47
+    },
+    {
+      "attack_id": "T1555.003",
+      "name": "Credentials from Web Browsers",
+      "actor_count": 23
+    },
+    {
+      "attack_id": "T1078.002",
+      "name": "Domain Accounts",
+      "actor_count": 20
+    },
+    {
+      "attack_id": "T1110",
+      "name": "Brute Force",
+      "actor_count": 16
+    },
+    {
+      "attack_id": "T1078.003",
+      "name": "Local Accounts",
+      "actor_count": 12
+    },
+    {
+      "attack_id": "T1078.004",
+      "name": "Cloud Accounts",
+      "actor_count": 12
+    },
+    {
+      "attack_id": "T1555",
+      "name": "Credentials from Password Stores",
+      "actor_count": 12
+    },
+    {
+      "attack_id": "T1110.003",
+      "name": "Password Spraying",
+      "actor_count": 11
+    },
+    {
+      "attack_id": "T1550.002",
+      "name": "Pass the Hash",
+      "actor_count": 11
+    },
+    {
+      "attack_id": "T1539",
+      "name": "Steal Web Session Cookie",
+      "actor_count": 8
+    }
+  ],
+  "top_threat_actors": [
+    {
+      "attack_id": "G0016",
+      "name": "APT29",
+      "technique_count": 11
+    },
+    {
+      "attack_id": "G0007",
+      "name": "APT28",
+      "technique_count": 9
+    },
+    {
+      "attack_id": "G1015",
+      "name": "Scattered Spider",
+      "technique_count": 7
+    },
+    {
+      "attack_id": "G1055",
+      "name": "VOID MANTICORE",
+      "technique_count": 7
+    },
+    {
+      "attack_id": "G0096",
+      "name": "APT41",
+      "technique_count": 6
+    },
+    {
+      "attack_id": "G1004",
+      "name": "LAPSUS$",
+      "technique_count": 6
+    },
+    {
+      "attack_id": "G1057",
+      "name": "ShinyHunters",
+      "technique_count": 6
+    },
+    {
+      "attack_id": "G0049",
+      "name": "OilRig",
+      "technique_count": 5
+    },
+    {
+      "attack_id": "G0064",
+      "name": "APT33",
+      "technique_count": 5
+    },
+    {
+      "attack_id": "G0094",
+      "name": "Kimsuky",
+      "technique_count": 5
+    }
+  ],
+  "methodology": {
+    "technique_ranking": "Number of distinct ATT&CK groups associated with each selected technique.",
+    "actor_ranking": "Number of distinct selected identity techniques documented for each ATT&CK group."
+  },
+  "limitations": [
+    "Rankings reflect ATT&CK documentation coverage.",
+    "Rankings do not measure real-world attack frequency.",
+    "Rankings do not establish threat actor severity.",
+    "The dataset contains a curated identity-related subset."
+  ]
+}

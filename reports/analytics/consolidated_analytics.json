@@ -1,0 +1,550 @@
+{
+  "project": "Identity Threat Intelligence Analytics Platform",
+  "report_type": "Consolidated Analytics Report",
+  "version": "1.0",
+  "overview": {
+    "project": "Identity Threat Intelligence Analytics Platform",
+    "data_source": "MITRE ATT&CK Enterprise",
+    "metrics": {
+      "total_techniques": 29,
+      "total_threat_actors": 89,
+      "total_relationships": 224,
+      "distinct_actor_technique_pairs": 224,
+      "techniques_with_actors": 27,
+      "actors_with_techniques": 89,
+      "technique_coverage_percent": 93.1,
+      "actor_coverage_percent": 100.0,
+      "average_techniques_per_actor": 2.52
+    },
+    "top_techniques": [
+      {
+        "attack_id": "T1078",
+        "name": "Valid Accounts",
+        "actor_count": 47
+      },
+      {
+        "attack_id": "T1555.003",
+        "name": "Credentials from Web Browsers",
+        "actor_count": 23
+      },
+      {
+        "attack_id": "T1078.002",
+        "name": "Domain Accounts",
+        "actor_count": 20
+      },
+      {
+        "attack_id": "T1110",
+        "name": "Brute Force",
+        "actor_count": 16
+      },
+      {
+        "attack_id": "T1078.003",
+        "name": "Local Accounts",
+        "actor_count": 12
+      },
+      {
+        "attack_id": "T1078.004",
+        "name": "Cloud Accounts",
+        "actor_count": 12
+      },
+      {
+        "attack_id": "T1555",
+        "name": "Credentials from Password Stores",
+        "actor_count": 12
+      },
+      {
+        "attack_id": "T1110.003",
+        "name": "Password Spraying",
+        "actor_count": 11
+      },
+      {
+        "attack_id": "T1550.002",
+        "name": "Pass the Hash",
+        "actor_count": 11
+      },
+      {
+        "attack_id": "T1539",
+        "name": "Steal Web Session Cookie",
+        "actor_count": 8
+      }
+    ],
+    "top_threat_actors": [
+      {
+        "attack_id": "G0016",
+        "name": "APT29",
+        "technique_count": 11
+      },
+      {
+        "attack_id": "G0007",
+        "name": "APT28",
+        "technique_count": 9
+      },
+      {
+        "attack_id": "G1015",
+        "name": "Scattered Spider",
+        "technique_count": 7
+      },
+      {
+        "attack_id": "G1055",
+        "name": "VOID MANTICORE",
+        "technique_count": 7
+      },
+      {
+        "attack_id": "G0096",
+        "name": "APT41",
+        "technique_count": 6
+      },
+      {
+        "attack_id": "G1004",
+        "name": "LAPSUS$",
+        "technique_count": 6
+      },
+      {
+        "attack_id": "G1057",
+        "name": "ShinyHunters",
+        "technique_count": 6
+      },
+      {
+        "attack_id": "G0049",
+        "name": "OilRig",
+        "technique_count": 5
+      },
+      {
+        "attack_id": "G0064",
+        "name": "APT33",
+        "technique_count": 5
+      },
+      {
+        "attack_id": "G0094",
+        "name": "Kimsuky",
+        "technique_count": 5
+      }
+    ],
+    "methodology": {
+      "technique_ranking": "Number of distinct ATT&CK groups associated with each selected technique.",
+      "actor_ranking": "Number of distinct selected identity techniques documented for each ATT&CK group."
+    },
+    "limitations": [
+      "Rankings reflect ATT&CK documentation coverage.",
+      "Rankings do not measure real-world attack frequency.",
+      "Rankings do not establish threat actor severity.",
+      "The dataset contains a curated identity-related subset."
+    ]
+  },
+  "shared_techniques": {
+    "analysis": "Shared Identity Techniques",
+    "source": "MITRE ATT&CK Enterprise",
+    "total_techniques": 29,
+    "techniques_with_multiple_actors": 24,
+    "techniques_with_one_actor": 3,
+    "techniques_without_actors": 2,
+    "technique_distribution": [
+      {
+        "technique_id": "T1078",
+        "technique_name": "Valid Accounts",
+        "actor_count": 47
+      },
+      {
+        "technique_id": "T1555.003",
+        "technique_name": "Credentials from Web Browsers",
+        "actor_count": 23
+      },
+      {
+        "technique_id": "T1078.002",
+        "technique_name": "Domain Accounts",
+        "actor_count": 20
+      },
+      {
+        "technique_id": "T1110",
+        "technique_name": "Brute Force",
+        "actor_count": 16
+      },
+      {
+        "technique_id": "T1078.003",
+        "technique_name": "Local Accounts",
+        "actor_count": 12
+      },
+      {
+        "technique_id": "T1078.004",
+        "technique_name": "Cloud Accounts",
+        "actor_count": 12
+      },
+      {
+        "technique_id": "T1555",
+        "technique_name": "Credentials from Password Stores",
+        "actor_count": 12
+      },
+      {
+        "technique_id": "T1110.003",
+        "technique_name": "Password Spraying",
+        "actor_count": 11
+      },
+      {
+        "technique_id": "T1550.002",
+        "technique_name": "Pass the Hash",
+        "actor_count": 11
+      },
+      {
+        "technique_id": "T1539",
+        "technique_name": "Steal Web Session Cookie",
+        "actor_count": 8
+      },
+      {
+        "technique_id": "T1098.007",
+        "technique_name": "Additional Local or Domain Groups",
+        "actor_count": 7
+      },
+      {
+        "technique_id": "T1098",
+        "technique_name": "Account Manipulation",
+        "actor_count": 5
+      },
+      {
+        "technique_id": "T1078.001",
+        "technique_name": "Default Accounts",
+        "actor_count": 4
+      },
+      {
+        "technique_id": "T1528",
+        "technique_name": "Steal Application Access Token",
+        "actor_count": 4
+      },
+      {
+        "technique_id": "T1550.001",
+        "technique_name": "Application Access Token",
+        "actor_count": 4
+      },
+      {
+        "technique_id": "T1098.002",
+        "technique_name": "Additional Email Delegate Permissions",
+        "actor_count": 3
+      },
+      {
+        "technique_id": "T1098.003",
+        "technique_name": "Additional Cloud Roles",
+        "actor_count": 3
+      },
+      {
+        "technique_id": "T1098.004",
+        "technique_name": "SSH Authorized Keys",
+        "actor_count": 3
+      },
+      {
+        "technique_id": "T1110.001",
+        "technique_name": "Password Guessing",
+        "actor_count": 3
+      },
+      {
+        "technique_id": "T1136",
+        "technique_name": "Create Account",
+        "actor_count": 3
+      },
+      {
+        "technique_id": "T1550.003",
+        "technique_name": "Pass the Ticket",
+        "actor_count": 3
+      },
+      {
+        "technique_id": "T1621",
+        "technique_name": "Multi-Factor Authentication Request Generation",
+        "actor_count": 3
+      },
+      {
+        "technique_id": "T1110.004",
+        "technique_name": "Credential Stuffing",
+        "actor_count": 2
+      },
+      {
+        "technique_id": "T1136.003",
+        "technique_name": "Cloud Account",
+        "actor_count": 2
+      },
+      {
+        "technique_id": "T1098.001",
+        "technique_name": "Additional Cloud Credentials",
+        "actor_count": 1
+      },
+      {
+        "technique_id": "T1098.005",
+        "technique_name": "Device Registration",
+        "actor_count": 1
+      },
+      {
+        "technique_id": "T1550.004",
+        "technique_name": "Web Session Cookie",
+        "actor_count": 1
+      },
+      {
+        "technique_id": "T1098.006",
+        "technique_name": "Additional Container Cluster Roles",
+        "actor_count": 0
+      },
+      {
+        "technique_id": "T1550",
+        "technique_name": "Use Alternate Authentication Material",
+        "actor_count": 0
+      }
+    ],
+    "single_actor_techniques": [
+      {
+        "technique_id": "T1098.001",
+        "technique_name": "Additional Cloud Credentials",
+        "actor_id": "G1053",
+        "actor_name": "Storm-0501"
+      },
+      {
+        "technique_id": "T1098.005",
+        "technique_name": "Device Registration",
+        "actor_id": "G0016",
+        "actor_name": "APT29"
+      },
+      {
+        "technique_id": "T1550.004",
+        "technique_name": "Web Session Cookie",
+        "actor_id": "G1033",
+        "actor_name": "Star Blizzard"
+      }
+    ],
+    "limitations": [
+      "Associations represent documented ATT&CK relationships.",
+      "Single-actor associations do not imply exclusivity.",
+      "Technique counts do not measure attack frequency.",
+      "Results depend on the selected identity technique catalog."
+    ]
+  },
+  "identity_categories": {
+    "analysis": "Identity Attack Categories",
+    "taxonomy": "Project-defined identity threat taxonomy",
+    "coverage": {
+      "total_techniques": 29,
+      "classified_techniques": 29,
+      "total_mappings": 35,
+      "missing_techniques": [],
+      "unknown_techniques": [],
+      "valid": true
+    },
+    "categories": [
+      {
+        "category_id": "ACCOUNT_ABUSE",
+        "category_name": "Account Abuse",
+        "technique_count": 9,
+        "actor_count": 67
+      },
+      {
+        "category_id": "CRED_THEFT",
+        "category_name": "Credential Theft",
+        "technique_count": 3,
+        "actor_count": 27
+      },
+      {
+        "category_id": "TOKEN_ABUSE",
+        "category_name": "Token and Session Abuse",
+        "technique_count": 8,
+        "actor_count": 24
+      },
+      {
+        "category_id": "CRED_ATTACK",
+        "category_name": "Credential Attacks",
+        "technique_count": 4,
+        "actor_count": 23
+      },
+      {
+        "category_id": "PERMISSION_ABUSE",
+        "category_name": "Permission Manipulation",
+        "technique_count": 8,
+        "actor_count": 19
+      },
+      {
+        "category_id": "ACCOUNT_CREATION",
+        "category_name": "Account Creation",
+        "technique_count": 2,
+        "actor_count": 5
+      },
+      {
+        "category_id": "MFA_ABUSE",
+        "category_name": "MFA Abuse",
+        "technique_count": 1,
+        "actor_count": 3
+      },
+      {
+        "category_id": "IDENTITY_DISCOVERY",
+        "category_name": "Identity Discovery",
+        "technique_count": 0,
+        "actor_count": 0
+      }
+    ],
+    "limitations": [
+      "Categories are project-defined, not official ATT&CK labels.",
+      "Techniques may belong to multiple categories.",
+      "Group counts are distinct within each category.",
+      "Group counts must not be summed across categories.",
+      "Results reflect documented ATT&CK relationships.",
+      "Parent techniques and subtechniques are separate entries."
+    ]
+  },
+  "cooccurrence": {
+    "hierarchy_mode": "different_families",
+    "top_pairs": [
+      {
+        "technique_a": "T1078",
+        "technique_b": "T1110",
+        "hierarchy": "different_families",
+        "shared_actor_count": 9,
+        "shared_actors": [
+          "G0007",
+          "G0035",
+          "G0049",
+          "G0053",
+          "G0087",
+          "G0096",
+          "G0117",
+          "G1055",
+          "G1057"
+        ],
+        "support": 0.1011,
+        "jaccard_similarity": 0.1667
+      },
+      {
+        "technique_a": "T1078",
+        "technique_b": "T1555.003",
+        "hierarchy": "different_families",
+        "shared_actor_count": 7,
+        "shared_actors": [
+          "G0034",
+          "G0037",
+          "G0049",
+          "G0064",
+          "G0096",
+          "G1004",
+          "G1017"
+        ],
+        "support": 0.0787,
+        "jaccard_similarity": 0.1111
+      },
+      {
+        "technique_a": "T1078",
+        "technique_b": "T1110.003",
+        "hierarchy": "different_families",
+        "shared_actor_count": 6,
+        "shared_actors": [
+          "G0007",
+          "G0016",
+          "G0032",
+          "G0064",
+          "G0114",
+          "G0122"
+        ],
+        "support": 0.0674,
+        "jaccard_similarity": 0.1154
+      },
+      {
+        "technique_a": "T1078",
+        "technique_b": "T1555",
+        "hierarchy": "different_families",
+        "shared_actor_count": 6,
+        "shared_actors": [
+          "G0037",
+          "G0049",
+          "G0064",
+          "G0087",
+          "G0096",
+          "G1017"
+        ],
+        "support": 0.0674,
+        "jaccard_similarity": 0.1132
+      },
+      {
+        "technique_a": "T1078.002",
+        "technique_b": "T1555.003",
+        "hierarchy": "different_families",
+        "shared_actor_count": 5,
+        "shared_actors": [
+          "G0022",
+          "G0034",
+          "G0049",
+          "G0092",
+          "G1017"
+        ],
+        "support": 0.0562,
+        "jaccard_similarity": 0.1316
+      },
+      {
+        "technique_a": "T1078",
+        "technique_b": "T1550.002",
+        "hierarchy": "different_families",
+        "shared_actor_count": 5,
+        "shared_actors": [
+          "G0007",
+          "G0093",
+          "G0096",
+          "G0102",
+          "G0114"
+        ],
+        "support": 0.0562,
+        "jaccard_similarity": 0.0943
+      },
+      {
+        "technique_a": "T1078.004",
+        "technique_b": "T1528",
+        "hierarchy": "different_families",
+        "shared_actor_count": 4,
+        "shared_actors": [
+          "G0007",
+          "G0016",
+          "G1056",
+          "G1057"
+        ],
+        "support": 0.0449,
+        "jaccard_similarity": 0.3333
+      },
+      {
+        "technique_a": "T1078.004",
+        "technique_b": "T1550.001",
+        "hierarchy": "different_families",
+        "shared_actor_count": 4,
+        "shared_actors": [
+          "G0007",
+          "G0125",
+          "G1056",
+          "G1057"
+        ],
+        "support": 0.0449,
+        "jaccard_similarity": 0.3333
+      },
+      {
+        "technique_a": "T1078.004",
+        "technique_b": "T1098",
+        "hierarchy": "different_families",
+        "shared_actor_count": 4,
+        "shared_actors": [
+          "G0125",
+          "G1015",
+          "G1055",
+          "G1056"
+        ],
+        "support": 0.0449,
+        "jaccard_similarity": 0.3077
+      },
+      {
+        "technique_a": "T1078.004",
+        "technique_b": "T1110.003",
+        "hierarchy": "different_families",
+        "shared_actor_count": 4,
+        "shared_actors": [
+          "G0007",
+          "G0016",
+          "G0064",
+          "G0125"
+        ],
+        "support": 0.0449,
+        "jaccard_similarity": 0.2105
+      }
+    ]
+  },
+  "limitations": [
+    "Results reflect documented MITRE ATT&CK group-technique associations.",
+    "Technique co-occurrence does not establish temporal sequence or causality.",
+    "ATT&CK documentation coverage varies between adversary groups.",
+    "Analytical rankings are not direct measurements of attack prevalence or risk."
+  ]
+}

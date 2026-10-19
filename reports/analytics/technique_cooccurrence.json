@@ -1,0 +1,183 @@
+{
+  "analysis": "Identity Technique Co-occurrence",
+  "source": "MITRE ATT&CK Enterprise",
+  "total_techniques_with_actors": 27,
+  "total_actors_analyzed": 89,
+  "top_pairs": [
+    {
+      "technique_a": "T1078",
+      "technique_b": "T1078.002",
+      "shared_actor_count": 11,
+      "shared_actors": [
+        "G0034",
+        "G0049",
+        "G0102",
+        "G0114",
+        "G0119",
+        "G1017",
+        "G1021",
+        "G1040",
+        "G1043",
+        "G1055",
+        "G1057"
+      ],
+      "support": 0.1236,
+      "jaccard_similarity": 0.1964
+    },
+    {
+      "technique_a": "T1555",
+      "technique_b": "T1555.003",
+      "shared_actor_count": 10,
+      "shared_actors": [
+        "G0037",
+        "G0038",
+        "G0049",
+        "G0064",
+        "G0069",
+        "G0077",
+        "G0096",
+        "G1001",
+        "G1017",
+        "G1026"
+      ],
+      "support": 0.1124,
+      "jaccard_similarity": 0.4
+    },
+    {
+      "technique_a": "T1078",
+      "technique_b": "T1078.004",
+      "shared_actor_count": 9,
+      "shared_actors": [
+        "G0004",
+        "G0007",
+        "G0016",
+        "G0064",
+        "G1004",
+        "G1015",
+        "G1055",
+        "G1056",
+        "G1057"
+      ],
+      "support": 0.1011,
+      "jaccard_similarity": 0.18
+    },
+    {
+      "technique_a": "T1078",
+      "technique_b": "T1110",
+      "shared_actor_count": 9,
+      "shared_actors": [
+        "G0007",
+        "G0035",
+        "G0049",
+        "G0053",
+        "G0087",
+        "G0096",
+        "G0117",
+        "G1055",
+        "G1057"
+      ],
+      "support": 0.1011,
+      "jaccard_similarity": 0.1667
+    },
+    {
+      "technique_a": "T1078",
+      "technique_b": "T1555.003",
+      "shared_actor_count": 7,
+      "shared_actors": [
+        "G0034",
+        "G0037",
+        "G0049",
+        "G0064",
+        "G0096",
+        "G1004",
+        "G1017"
+      ],
+      "support": 0.0787,
+      "jaccard_similarity": 0.1111
+    },
+    {
+      "technique_a": "T1078",
+      "technique_b": "T1110.003",
+      "shared_actor_count": 6,
+      "shared_actors": [
+        "G0007",
+        "G0016",
+        "G0032",
+        "G0064",
+        "G0114",
+        "G0122"
+      ],
+      "support": 0.0674,
+      "jaccard_similarity": 0.1154
+    },
+    {
+      "technique_a": "T1078",
+      "technique_b": "T1555",
+      "shared_actor_count": 6,
+      "shared_actors": [
+        "G0037",
+        "G0049",
+        "G0064",
+        "G0087",
+        "G0096",
+        "G1017"
+      ],
+      "support": 0.0674,
+      "jaccard_similarity": 0.1132
+    },
+    {
+      "technique_a": "T1078.002",
+      "technique_b": "T1555.003",
+      "shared_actor_count": 5,
+      "shared_actors": [
+        "G0022",
+        "G0034",
+        "G0049",
+        "G0092",
+        "G1017"
+      ],
+      "support": 0.0562,
+      "jaccard_similarity": 0.1316
+    },
+    {
+      "technique_a": "T1078",
+      "technique_b": "T1550.002",
+      "shared_actor_count": 5,
+      "shared_actors": [
+        "G0007",
+        "G0093",
+        "G0096",
+        "G0102",
+        "G0114"
+      ],
+      "support": 0.0562,
+      "jaccard_similarity": 0.0943
+    },
+    {
+      "technique_a": "T1078",
+      "technique_b": "T1078.003",
+      "shared_actor_count": 5,
+      "shared_actors": [
+        "G0016",
+        "G0046",
+        "G0051",
+        "G1040",
+        "G1041"
+      ],
+      "support": 0.0562,
+      "jaccard_similarity": 0.0926
+    }
+  ],
+  "methodology": {
+    "cooccurrence": "Number of distinct ATT&CK groups associated with both techniques.",
+    "support": "Shared groups divided by the number of distinct groups with at least one selected technique.",
+    "jaccard": "Shared groups divided by groups associated with at least one of the two techniques."
+  },
+  "limitations": [
+    "Co-occurrence does not establish temporal sequence.",
+    "Co-occurrence does not prove use in the same incident.",
+    "Results reflect documented ATT&CK relationships.",
+    "Parent techniques and subtechniques are treated separately.",
+    "ATT&CK documentation coverage varies between groups."
+  ]
+}

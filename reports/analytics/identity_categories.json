@@ -1,0 +1,70 @@
+{
+  "analysis": "Identity Attack Categories",
+  "taxonomy": "Project-defined identity threat taxonomy",
+  "coverage": {
+    "total_techniques": 29,
+    "classified_techniques": 29,
+    "total_mappings": 35,
+    "missing_techniques": [],
+    "unknown_techniques": [],
+    "valid": true
+  },
+  "categories": [
+    {
+      "category_id": "ACCOUNT_ABUSE",
+      "category_name": "Account Abuse",
+      "technique_count": 9,
+      "actor_count": 67
+    },
+    {
+      "category_id": "CRED_THEFT",
+      "category_name": "Credential Theft",
+      "technique_count": 3,
+      "actor_count": 27
+    },
+    {
+      "category_id": "TOKEN_ABUSE",
+      "category_name": "Token and Session Abuse",
+      "technique_count": 8,
+      "actor_count": 24
+    },
+    {
+      "category_id": "CRED_ATTACK",
+      "category_name": "Credential Attacks",
+      "technique_count": 4,
+      "actor_count": 23
+    },
+    {
+      "category_id": "PERMISSION_ABUSE",
+      "category_name": "Permission Manipulation",
+      "technique_count": 8,
+      "actor_count": 19
+    },
+    {
+      "category_id": "ACCOUNT_CREATION",
+      "category_name": "Account Creation",
+      "technique_count": 2,
+      "actor_count": 5
+    },
+    {
+      "category_id": "MFA_ABUSE",
+      "category_name": "MFA Abuse",
+      "technique_count": 1,
+      "actor_count": 3
+    },
+    {
+      "category_id": "IDENTITY_DISCOVERY",
+      "category_name": "Identity Discovery",
+      "technique_count": 0,
+      "actor_count": 0
+    }
+  ],
+  "limitations": [
+    "Categories are project-defined, not official ATT&CK labels.",
+    "Techniques may belong to multiple categories.",
+    "Group counts are distinct within each category.",
+    "Group counts must not be summed across categories.",
+    "Results reflect documented ATT&CK relationships.",
+    "Parent techniques and subtechniques are separate entries."
+  ]
+}
