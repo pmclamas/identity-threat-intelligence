@@ -116,3 +116,49 @@ not real-world attack frequency.
 
 Parent techniques and subtechniques are currently
 treated as separate identifiers.
+
+## Technique Co-occurrence Analysis
+
+The platform identifies identity-related ATT&CK techniques
+documented for the same adversary groups.
+
+### Capabilities
+
+- Technique-to-actor association sets
+- Shared actor identification between two techniques
+- Technique pair co-occurrence rankings
+- Support calculation
+- Jaccard similarity calculation
+- JSON report generation
+
+### Methodology
+
+Co-occurrence counts distinct adversary groups associated
+with both selected techniques.
+
+Support is calculated as:
+
+Shared actors / Total actors with selected technique associations
+
+Jaccard similarity is calculated as:
+
+Shared actors / Actors associated with either technique
+
+### Interpretation
+
+Co-occurrence identifies overlapping documented
+group-technique associations.
+
+It does not establish:
+
+- Technique execution in the same incident
+- Temporal ordering
+- Causal relationships
+- Attack chains
+- Organization-specific risk
+
+Parent techniques and subtechniques are currently
+treated as separate identifiers.
+
+Results may be influenced by differences in
+ATT&CK documentation coverage.
