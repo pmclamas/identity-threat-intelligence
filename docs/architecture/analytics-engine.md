@@ -162,3 +162,33 @@ treated as separate identifiers.
 
 Results may be influenced by differences in
 ATT&CK documentation coverage.
+
+## Hierarchy-Aware Co-occurrence Analysis
+
+The platform supports three ATT&CK hierarchy modes:
+
+- `all`: Include all technique pairs.
+- `exclude_parent_child`: Exclude parent-subtechnique pairs.
+- `different_families`: Include only pairs from distinct ATT&CK families.
+
+### Purpose
+
+ATT&CK parent techniques and subtechniques may appear
+together in documented adversary behavior.
+
+This can influence co-occurrence rankings.
+
+Hierarchy-aware filtering allows analysts to distinguish
+relationships within the same technique family from
+associations between different technique families.
+
+### Methodological Considerations
+
+The default mode preserves the original analytical results.
+
+Filtering does not modify source data or STIX relationships.
+
+Technique hierarchy is inferred from ATT&CK identifiers.
+
+Different-family co-occurrence does not establish
+temporal sequence, causality, or use within the same incident.

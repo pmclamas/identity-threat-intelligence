@@ -11,6 +11,9 @@ from identity_threat_intelligence.analytics.metrics import (
     get_database_connection,
 )
 
+from identity_threat_intelligence.analytics.attack_hierarchy import (
+    classify_technique_pair,
+)
 
 def get_technique_actor_sets() -> dict[str, set[str]]:
     """Return distinct ATT&CK groups associated with each technique."""
@@ -108,12 +111,18 @@ def calculate_cooccurrence(
         "jaccard_similarity": round(jaccard, 4),
     }
 
-
 def get_top_cooccurring_pairs(
     limit: int = 10,
     min_shared: int = 2,
+    hierarchy_mode: str = "all",
 ) -> list[dict]:
-    """Rank technique pairs by their number of shared actors."""
+    """Rank technique pairs using optional ATT&CK hierarchy filters."""
+
+    valid_modes = {
+        "all",
+        "exclude_parent_child",
+        "different_families",
+    }
 
     if limit < 1:
         raise ValueError(
@@ -123,6 +132,11 @@ def get_top_cooccurring_pairs(
     if min_shared < 1:
         raise ValueError(
             "min_shared must be greater than zero."
+        )
+
+    if hierarchy_mode not in valid_modes:
+        raise ValueError(
+            f"Invalid hierarchy mode: {hierarchy_mode}"
         )
 
     technique_actors = get_technique_actor_sets()
@@ -140,6 +154,23 @@ def get_top_cooccurring_pairs(
         2,
     ):
 
+        classification = classify_technique_pair(
+            technique_a,
+            technique_b,
+        )
+
+        if (
+            hierarchy_mode == "exclude_parent_child"
+            and classification == "parent_child"
+        ):
+            continue
+
+        if (
+            hierarchy_mode == "different_families"
+            and classification != "different_families"
+        ):
+            continue
+
         actors_a = technique_actors[technique_a]
         actors_b = technique_actors[technique_b]
 
@@ -154,6 +185,7 @@ def get_top_cooccurring_pairs(
             {
                 "technique_a": technique_a,
                 "technique_b": technique_b,
+                "hierarchy": classification,
                 "shared_actor_count": len(shared),
                 "shared_actors": sorted(shared),
                 "support": round(
@@ -176,7 +208,6 @@ def get_top_cooccurring_pairs(
             item["technique_b"],
         ),
     )[:limit]
-
 
 def generate_cooccurrence_report() -> dict:
     """Generate a JSON-serializable co-occurrence report."""
