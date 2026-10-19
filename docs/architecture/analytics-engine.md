@@ -192,3 +192,56 @@ Technique hierarchy is inferred from ATT&CK identifiers.
 
 Different-family co-occurrence does not establish
 temporal sequence, causality, or use within the same incident.
+
+## Analytics Service Layer
+
+The Analytics Engine provides a centralized service interface
+through `AnalyticsService`.
+
+### Responsibilities
+
+- Expose overview analytics
+- Retrieve adversary group profiles
+- Rank adversary groups and techniques
+- Compare adversary behavior
+- Retrieve shared techniques
+- Analyze identity attack categories
+- Calculate technique co-occurrence
+- Apply ATT&CK hierarchy filters
+- Generate consolidated analytics reports
+
+### Architecture
+
+The service layer delegates analytical calculations to
+specialized modules.
+
+It does not reimplement statistical algorithms.
+
+This separation reduces coupling between the analytics
+implementation and future presentation interfaces.
+
+### API Integration
+
+The service is designed to be reused by the FastAPI layer.
+
+API endpoints will be responsible for HTTP request handling,
+response models, and status codes.
+
+The analytics service remains independent of HTTP.
+
+### Default Hierarchy Policy
+
+The service defaults to `different_families` when retrieving
+ranked technique co-occurrences.
+
+Other hierarchy modes remain available.
+
+### Error Handling
+
+The service validates basic input parameters.
+
+Invalid limits, empty identifiers, and unsupported hierarchy
+modes raise `ValueError`.
+
+Future API endpoints will translate these errors into
+appropriate HTTP responses.
