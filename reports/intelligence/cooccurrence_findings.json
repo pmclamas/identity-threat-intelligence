@@ -1,0 +1,520 @@
+[
+  {
+    "finding_id": "COOC-T1078-T1110",
+    "finding_type": "technique_cooccurrence",
+    "title": "Documented association overlap: T1078 and T1110",
+    "summary": "9 adversary groups have documented ATT&CK associations with both T1078 and T1110.",
+    "analytical_context": "This finding identifies overlapping group-technique associations across different ATT&CK technique families. The result can support further investigation of identity-related adversary behaviors.",
+    "techniques": [
+      "T1078",
+      "T1110"
+    ],
+    "actors": [
+      "G0007",
+      "G0035",
+      "G0049",
+      "G0053",
+      "G0087",
+      "G0096",
+      "G0117",
+      "G1055",
+      "G1057"
+    ],
+    "metrics": {
+      "shared_actor_count": 9,
+      "support": 0.1011,
+      "jaccard_similarity": 0.1667,
+      "hierarchy": "different_families"
+    },
+    "evidence": [
+      {
+        "source": "MITRE ATT&CK Enterprise",
+        "evidence_type": "documented_group_technique_association",
+        "actor_ids": [
+          "G0007",
+          "G0035",
+          "G0049",
+          "G0053",
+          "G0087",
+          "G0096",
+          "G0117",
+          "G1055",
+          "G1057"
+        ],
+        "technique_ids": [
+          "T1078",
+          "T1110"
+        ]
+      }
+    ],
+    "limitations": [
+      "The association does not establish use of both techniques in the same incident.",
+      "The association does not establish temporal ordering or causality.",
+      "ATT&CK documentation coverage varies between adversary groups."
+    ],
+    "recommended_actions": [
+      "Review the ATT&CK documentation for the identified techniques.",
+      "Investigate the underlying group-technique relationship evidence.",
+      "Assess whether relevant detection and monitoring capabilities exist."
+    ]
+  },
+  {
+    "finding_id": "COOC-T1078-T1555.003",
+    "finding_type": "technique_cooccurrence",
+    "title": "Documented association overlap: T1078 and T1555.003",
+    "summary": "7 adversary groups have documented ATT&CK associations with both T1078 and T1555.003.",
+    "analytical_context": "This finding identifies overlapping group-technique associations across different ATT&CK technique families. The result can support further investigation of identity-related adversary behaviors.",
+    "techniques": [
+      "T1078",
+      "T1555.003"
+    ],
+    "actors": [
+      "G0034",
+      "G0037",
+      "G0049",
+      "G0064",
+      "G0096",
+      "G1004",
+      "G1017"
+    ],
+    "metrics": {
+      "shared_actor_count": 7,
+      "support": 0.0787,
+      "jaccard_similarity": 0.1111,
+      "hierarchy": "different_families"
+    },
+    "evidence": [
+      {
+        "source": "MITRE ATT&CK Enterprise",
+        "evidence_type": "documented_group_technique_association",
+        "actor_ids": [
+          "G0034",
+          "G0037",
+          "G0049",
+          "G0064",
+          "G0096",
+          "G1004",
+          "G1017"
+        ],
+        "technique_ids": [
+          "T1078",
+          "T1555.003"
+        ]
+      }
+    ],
+    "limitations": [
+      "The association does not establish use of both techniques in the same incident.",
+      "The association does not establish temporal ordering or causality.",
+      "ATT&CK documentation coverage varies between adversary groups."
+    ],
+    "recommended_actions": [
+      "Review the ATT&CK documentation for the identified techniques.",
+      "Investigate the underlying group-technique relationship evidence.",
+      "Assess whether relevant detection and monitoring capabilities exist."
+    ]
+  },
+  {
+    "finding_id": "COOC-T1078-T1110.003",
+    "finding_type": "technique_cooccurrence",
+    "title": "Documented association overlap: T1078 and T1110.003",
+    "summary": "6 adversary groups have documented ATT&CK associations with both T1078 and T1110.003.",
+    "analytical_context": "This finding identifies overlapping group-technique associations across different ATT&CK technique families. The result can support further investigation of identity-related adversary behaviors.",
+    "techniques": [
+      "T1078",
+      "T1110.003"
+    ],
+    "actors": [
+      "G0007",
+      "G0016",
+      "G0032",
+      "G0064",
+      "G0114",
+      "G0122"
+    ],
+    "metrics": {
+      "shared_actor_count": 6,
+      "support": 0.0674,
+      "jaccard_similarity": 0.1154,
+      "hierarchy": "different_families"
+    },
+    "evidence": [
+      {
+        "source": "MITRE ATT&CK Enterprise",
+        "evidence_type": "documented_group_technique_association",
+        "actor_ids": [
+          "G0007",
+          "G0016",
+          "G0032",
+          "G0064",
+          "G0114",
+          "G0122"
+        ],
+        "technique_ids": [
+          "T1078",
+          "T1110.003"
+        ]
+      }
+    ],
+    "limitations": [
+      "The association does not establish use of both techniques in the same incident.",
+      "The association does not establish temporal ordering or causality.",
+      "ATT&CK documentation coverage varies between adversary groups."
+    ],
+    "recommended_actions": [
+      "Review the ATT&CK documentation for the identified techniques.",
+      "Investigate the underlying group-technique relationship evidence.",
+      "Assess whether relevant detection and monitoring capabilities exist."
+    ]
+  },
+  {
+    "finding_id": "COOC-T1078-T1555",
+    "finding_type": "technique_cooccurrence",
+    "title": "Documented association overlap: T1078 and T1555",
+    "summary": "6 adversary groups have documented ATT&CK associations with both T1078 and T1555.",
+    "analytical_context": "This finding identifies overlapping group-technique associations across different ATT&CK technique families. The result can support further investigation of identity-related adversary behaviors.",
+    "techniques": [
+      "T1078",
+      "T1555"
+    ],
+    "actors": [
+      "G0037",
+      "G0049",
+      "G0064",
+      "G0087",
+      "G0096",
+      "G1017"
+    ],
+    "metrics": {
+      "shared_actor_count": 6,
+      "support": 0.0674,
+      "jaccard_similarity": 0.1132,
+      "hierarchy": "different_families"
+    },
+    "evidence": [
+      {
+        "source": "MITRE ATT&CK Enterprise",
+        "evidence_type": "documented_group_technique_association",
+        "actor_ids": [
+          "G0037",
+          "G0049",
+          "G0064",
+          "G0087",
+          "G0096",
+          "G1017"
+        ],
+        "technique_ids": [
+          "T1078",
+          "T1555"
+        ]
+      }
+    ],
+    "limitations": [
+      "The association does not establish use of both techniques in the same incident.",
+      "The association does not establish temporal ordering or causality.",
+      "ATT&CK documentation coverage varies between adversary groups."
+    ],
+    "recommended_actions": [
+      "Review the ATT&CK documentation for the identified techniques.",
+      "Investigate the underlying group-technique relationship evidence.",
+      "Assess whether relevant detection and monitoring capabilities exist."
+    ]
+  },
+  {
+    "finding_id": "COOC-T1078.002-T1555.003",
+    "finding_type": "technique_cooccurrence",
+    "title": "Documented association overlap: T1078.002 and T1555.003",
+    "summary": "5 adversary groups have documented ATT&CK associations with both T1078.002 and T1555.003.",
+    "analytical_context": "This finding identifies overlapping group-technique associations across different ATT&CK technique families. The result can support further investigation of identity-related adversary behaviors.",
+    "techniques": [
+      "T1078.002",
+      "T1555.003"
+    ],
+    "actors": [
+      "G0022",
+      "G0034",
+      "G0049",
+      "G0092",
+      "G1017"
+    ],
+    "metrics": {
+      "shared_actor_count": 5,
+      "support": 0.0562,
+      "jaccard_similarity": 0.1316,
+      "hierarchy": "different_families"
+    },
+    "evidence": [
+      {
+        "source": "MITRE ATT&CK Enterprise",
+        "evidence_type": "documented_group_technique_association",
+        "actor_ids": [
+          "G0022",
+          "G0034",
+          "G0049",
+          "G0092",
+          "G1017"
+        ],
+        "technique_ids": [
+          "T1078.002",
+          "T1555.003"
+        ]
+      }
+    ],
+    "limitations": [
+      "The association does not establish use of both techniques in the same incident.",
+      "The association does not establish temporal ordering or causality.",
+      "ATT&CK documentation coverage varies between adversary groups."
+    ],
+    "recommended_actions": [
+      "Review the ATT&CK documentation for the identified techniques.",
+      "Investigate the underlying group-technique relationship evidence.",
+      "Assess whether relevant detection and monitoring capabilities exist."
+    ]
+  },
+  {
+    "finding_id": "COOC-T1078-T1550.002",
+    "finding_type": "technique_cooccurrence",
+    "title": "Documented association overlap: T1078 and T1550.002",
+    "summary": "5 adversary groups have documented ATT&CK associations with both T1078 and T1550.002.",
+    "analytical_context": "This finding identifies overlapping group-technique associations across different ATT&CK technique families. The result can support further investigation of identity-related adversary behaviors.",
+    "techniques": [
+      "T1078",
+      "T1550.002"
+    ],
+    "actors": [
+      "G0007",
+      "G0093",
+      "G0096",
+      "G0102",
+      "G0114"
+    ],
+    "metrics": {
+      "shared_actor_count": 5,
+      "support": 0.0562,
+      "jaccard_similarity": 0.0943,
+      "hierarchy": "different_families"
+    },
+    "evidence": [
+      {
+        "source": "MITRE ATT&CK Enterprise",
+        "evidence_type": "documented_group_technique_association",
+        "actor_ids": [
+          "G0007",
+          "G0093",
+          "G0096",
+          "G0102",
+          "G0114"
+        ],
+        "technique_ids": [
+          "T1078",
+          "T1550.002"
+        ]
+      }
+    ],
+    "limitations": [
+      "The association does not establish use of both techniques in the same incident.",
+      "The association does not establish temporal ordering or causality.",
+      "ATT&CK documentation coverage varies between adversary groups."
+    ],
+    "recommended_actions": [
+      "Review the ATT&CK documentation for the identified techniques.",
+      "Investigate the underlying group-technique relationship evidence.",
+      "Assess whether relevant detection and monitoring capabilities exist."
+    ]
+  },
+  {
+    "finding_id": "COOC-T1078.004-T1528",
+    "finding_type": "technique_cooccurrence",
+    "title": "Documented association overlap: T1078.004 and T1528",
+    "summary": "4 adversary groups have documented ATT&CK associations with both T1078.004 and T1528.",
+    "analytical_context": "This finding identifies overlapping group-technique associations across different ATT&CK technique families. The result can support further investigation of identity-related adversary behaviors.",
+    "techniques": [
+      "T1078.004",
+      "T1528"
+    ],
+    "actors": [
+      "G0007",
+      "G0016",
+      "G1056",
+      "G1057"
+    ],
+    "metrics": {
+      "shared_actor_count": 4,
+      "support": 0.0449,
+      "jaccard_similarity": 0.3333,
+      "hierarchy": "different_families"
+    },
+    "evidence": [
+      {
+        "source": "MITRE ATT&CK Enterprise",
+        "evidence_type": "documented_group_technique_association",
+        "actor_ids": [
+          "G0007",
+          "G0016",
+          "G1056",
+          "G1057"
+        ],
+        "technique_ids": [
+          "T1078.004",
+          "T1528"
+        ]
+      }
+    ],
+    "limitations": [
+      "The association does not establish use of both techniques in the same incident.",
+      "The association does not establish temporal ordering or causality.",
+      "ATT&CK documentation coverage varies between adversary groups."
+    ],
+    "recommended_actions": [
+      "Review the ATT&CK documentation for the identified techniques.",
+      "Investigate the underlying group-technique relationship evidence.",
+      "Assess whether relevant detection and monitoring capabilities exist."
+    ]
+  },
+  {
+    "finding_id": "COOC-T1078.004-T1550.001",
+    "finding_type": "technique_cooccurrence",
+    "title": "Documented association overlap: T1078.004 and T1550.001",
+    "summary": "4 adversary groups have documented ATT&CK associations with both T1078.004 and T1550.001.",
+    "analytical_context": "This finding identifies overlapping group-technique associations across different ATT&CK technique families. The result can support further investigation of identity-related adversary behaviors.",
+    "techniques": [
+      "T1078.004",
+      "T1550.001"
+    ],
+    "actors": [
+      "G0007",
+      "G0125",
+      "G1056",
+      "G1057"
+    ],
+    "metrics": {
+      "shared_actor_count": 4,
+      "support": 0.0449,
+      "jaccard_similarity": 0.3333,
+      "hierarchy": "different_families"
+    },
+    "evidence": [
+      {
+        "source": "MITRE ATT&CK Enterprise",
+        "evidence_type": "documented_group_technique_association",
+        "actor_ids": [
+          "G0007",
+          "G0125",
+          "G1056",
+          "G1057"
+        ],
+        "technique_ids": [
+          "T1078.004",
+          "T1550.001"
+        ]
+      }
+    ],
+    "limitations": [
+      "The association does not establish use of both techniques in the same incident.",
+      "The association does not establish temporal ordering or causality.",
+      "ATT&CK documentation coverage varies between adversary groups."
+    ],
+    "recommended_actions": [
+      "Review the ATT&CK documentation for the identified techniques.",
+      "Investigate the underlying group-technique relationship evidence.",
+      "Assess whether relevant detection and monitoring capabilities exist."
+    ]
+  },
+  {
+    "finding_id": "COOC-T1078.004-T1098",
+    "finding_type": "technique_cooccurrence",
+    "title": "Documented association overlap: T1078.004 and T1098",
+    "summary": "4 adversary groups have documented ATT&CK associations with both T1078.004 and T1098.",
+    "analytical_context": "This finding identifies overlapping group-technique associations across different ATT&CK technique families. The result can support further investigation of identity-related adversary behaviors.",
+    "techniques": [
+      "T1078.004",
+      "T1098"
+    ],
+    "actors": [
+      "G0125",
+      "G1015",
+      "G1055",
+      "G1056"
+    ],
+    "metrics": {
+      "shared_actor_count": 4,
+      "support": 0.0449,
+      "jaccard_similarity": 0.3077,
+      "hierarchy": "different_families"
+    },
+    "evidence": [
+      {
+        "source": "MITRE ATT&CK Enterprise",
+        "evidence_type": "documented_group_technique_association",
+        "actor_ids": [
+          "G0125",
+          "G1015",
+          "G1055",
+          "G1056"
+        ],
+        "technique_ids": [
+          "T1078.004",
+          "T1098"
+        ]
+      }
+    ],
+    "limitations": [
+      "The association does not establish use of both techniques in the same incident.",
+      "The association does not establish temporal ordering or causality.",
+      "ATT&CK documentation coverage varies between adversary groups."
+    ],
+    "recommended_actions": [
+      "Review the ATT&CK documentation for the identified techniques.",
+      "Investigate the underlying group-technique relationship evidence.",
+      "Assess whether relevant detection and monitoring capabilities exist."
+    ]
+  },
+  {
+    "finding_id": "COOC-T1078.004-T1110.003",
+    "finding_type": "technique_cooccurrence",
+    "title": "Documented association overlap: T1078.004 and T1110.003",
+    "summary": "4 adversary groups have documented ATT&CK associations with both T1078.004 and T1110.003.",
+    "analytical_context": "This finding identifies overlapping group-technique associations across different ATT&CK technique families. The result can support further investigation of identity-related adversary behaviors.",
+    "techniques": [
+      "T1078.004",
+      "T1110.003"
+    ],
+    "actors": [
+      "G0007",
+      "G0016",
+      "G0064",
+      "G0125"
+    ],
+    "metrics": {
+      "shared_actor_count": 4,
+      "support": 0.0449,
+      "jaccard_similarity": 0.2105,
+      "hierarchy": "different_families"
+    },
+    "evidence": [
+      {
+        "source": "MITRE ATT&CK Enterprise",
+        "evidence_type": "documented_group_technique_association",
+        "actor_ids": [
+          "G0007",
+          "G0016",
+          "G0064",
+          "G0125"
+        ],
+        "technique_ids": [
+          "T1078.004",
+          "T1110.003"
+        ]
+      }
+    ],
+    "limitations": [
+      "The association does not establish use of both techniques in the same incident.",
+      "The association does not establish temporal ordering or causality.",
+      "ATT&CK documentation coverage varies between adversary groups."
+    ],
+    "recommended_actions": [
+      "Review the ATT&CK documentation for the identified techniques.",
+      "Investigate the underlying group-technique relationship evidence.",
+      "Assess whether relevant detection and monitoring capabilities exist."
+    ]
+  }
+]
