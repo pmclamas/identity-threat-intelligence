@@ -70,3 +70,45 @@ operational threat assessments.
 - Evidence traceability
 - Intelligence reporting
 - Quality assurance
+
+## Unified Intelligence Findings Engine
+
+The Intelligence Layer supports three finding types:
+
+1. Technique co-occurrence
+2. Identity attack categories
+3. Adversary behavioral similarity
+
+### Architecture
+
+The IntelligenceEngine coordinates specialized
+finding generators.
+
+Each generator consumes analytical results through
+AnalyticsService.
+
+### Finding Identifiers
+
+- COOC: Technique co-occurrence
+- CAT: Identity attack category
+- SIM: Adversary behavioral similarity
+
+Finding identifiers are deterministic.
+
+### Interpretation
+
+Findings represent analytical observations derived
+from documented ATT&CK relationships.
+
+They do not establish operational collaboration,
+incident-level causality, or organization-specific risk.
+
+### Reports
+
+The unified engine generates a JSON report containing
+all supported finding types.
+
+### Future Improvements
+
+Step 10.3 will introduce detailed evidence traceability
+using STIX relationships and external references.

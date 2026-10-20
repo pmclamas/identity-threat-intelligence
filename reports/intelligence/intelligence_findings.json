@@ -1,0 +1,1239 @@
+{
+  "project": "Identity Threat Intelligence Analytics Platform",
+  "report_type": "Intelligence Findings Report",
+  "version": "1.0",
+  "total_findings": 28,
+  "finding_counts": {
+    "technique_cooccurrence": 10,
+    "identity_category": 8,
+    "actor_similarity": 10
+  },
+  "findings": [
+    {
+      "finding_id": "COOC-T1078-T1110",
+      "finding_type": "technique_cooccurrence",
+      "title": "Documented association overlap: T1078 and T1110",
+      "summary": "9 adversary groups have documented ATT&CK associations with both T1078 and T1110.",
+      "analytical_context": "This finding identifies overlapping group-technique associations across different ATT&CK technique families. The result can support further investigation of identity-related adversary behaviors.",
+      "techniques": [
+        "T1078",
+        "T1110"
+      ],
+      "actors": [
+        "G0007",
+        "G0035",
+        "G0049",
+        "G0053",
+        "G0087",
+        "G0096",
+        "G0117",
+        "G1055",
+        "G1057"
+      ],
+      "metrics": {
+        "shared_actor_count": 9,
+        "support": 0.1011,
+        "jaccard_similarity": 0.1667,
+        "hierarchy": "different_families"
+      },
+      "evidence": [
+        {
+          "source": "MITRE ATT&CK Enterprise",
+          "evidence_type": "documented_group_technique_association",
+          "actor_ids": [
+            "G0007",
+            "G0035",
+            "G0049",
+            "G0053",
+            "G0087",
+            "G0096",
+            "G0117",
+            "G1055",
+            "G1057"
+          ],
+          "technique_ids": [
+            "T1078",
+            "T1110"
+          ]
+        }
+      ],
+      "limitations": [
+        "The association does not establish use of both techniques in the same incident.",
+        "The association does not establish temporal ordering or causality.",
+        "ATT&CK documentation coverage varies between adversary groups."
+      ],
+      "recommended_actions": [
+        "Review the ATT&CK documentation for the identified techniques.",
+        "Investigate the underlying group-technique relationship evidence.",
+        "Assess whether relevant detection and monitoring capabilities exist."
+      ]
+    },
+    {
+      "finding_id": "COOC-T1078-T1555.003",
+      "finding_type": "technique_cooccurrence",
+      "title": "Documented association overlap: T1078 and T1555.003",
+      "summary": "7 adversary groups have documented ATT&CK associations with both T1078 and T1555.003.",
+      "analytical_context": "This finding identifies overlapping group-technique associations across different ATT&CK technique families. The result can support further investigation of identity-related adversary behaviors.",
+      "techniques": [
+        "T1078",
+        "T1555.003"
+      ],
+      "actors": [
+        "G0034",
+        "G0037",
+        "G0049",
+        "G0064",
+        "G0096",
+        "G1004",
+        "G1017"
+      ],
+      "metrics": {
+        "shared_actor_count": 7,
+        "support": 0.0787,
+        "jaccard_similarity": 0.1111,
+        "hierarchy": "different_families"
+      },
+      "evidence": [
+        {
+          "source": "MITRE ATT&CK Enterprise",
+          "evidence_type": "documented_group_technique_association",
+          "actor_ids": [
+            "G0034",
+            "G0037",
+            "G0049",
+            "G0064",
+            "G0096",
+            "G1004",
+            "G1017"
+          ],
+          "technique_ids": [
+            "T1078",
+            "T1555.003"
+          ]
+        }
+      ],
+      "limitations": [
+        "The association does not establish use of both techniques in the same incident.",
+        "The association does not establish temporal ordering or causality.",
+        "ATT&CK documentation coverage varies between adversary groups."
+      ],
+      "recommended_actions": [
+        "Review the ATT&CK documentation for the identified techniques.",
+        "Investigate the underlying group-technique relationship evidence.",
+        "Assess whether relevant detection and monitoring capabilities exist."
+      ]
+    },
+    {
+      "finding_id": "COOC-T1078-T1110.003",
+      "finding_type": "technique_cooccurrence",
+      "title": "Documented association overlap: T1078 and T1110.003",
+      "summary": "6 adversary groups have documented ATT&CK associations with both T1078 and T1110.003.",
+      "analytical_context": "This finding identifies overlapping group-technique associations across different ATT&CK technique families. The result can support further investigation of identity-related adversary behaviors.",
+      "techniques": [
+        "T1078",
+        "T1110.003"
+      ],
+      "actors": [
+        "G0007",
+        "G0016",
+        "G0032",
+        "G0064",
+        "G0114",
+        "G0122"
+      ],
+      "metrics": {
+        "shared_actor_count": 6,
+        "support": 0.0674,
+        "jaccard_similarity": 0.1154,
+        "hierarchy": "different_families"
+      },
+      "evidence": [
+        {
+          "source": "MITRE ATT&CK Enterprise",
+          "evidence_type": "documented_group_technique_association",
+          "actor_ids": [
+            "G0007",
+            "G0016",
+            "G0032",
+            "G0064",
+            "G0114",
+            "G0122"
+          ],
+          "technique_ids": [
+            "T1078",
+            "T1110.003"
+          ]
+        }
+      ],
+      "limitations": [
+        "The association does not establish use of both techniques in the same incident.",
+        "The association does not establish temporal ordering or causality.",
+        "ATT&CK documentation coverage varies between adversary groups."
+      ],
+      "recommended_actions": [
+        "Review the ATT&CK documentation for the identified techniques.",
+        "Investigate the underlying group-technique relationship evidence.",
+        "Assess whether relevant detection and monitoring capabilities exist."
+      ]
+    },
+    {
+      "finding_id": "COOC-T1078-T1555",
+      "finding_type": "technique_cooccurrence",
+      "title": "Documented association overlap: T1078 and T1555",
+      "summary": "6 adversary groups have documented ATT&CK associations with both T1078 and T1555.",
+      "analytical_context": "This finding identifies overlapping group-technique associations across different ATT&CK technique families. The result can support further investigation of identity-related adversary behaviors.",
+      "techniques": [
+        "T1078",
+        "T1555"
+      ],
+      "actors": [
+        "G0037",
+        "G0049",
+        "G0064",
+        "G0087",
+        "G0096",
+        "G1017"
+      ],
+      "metrics": {
+        "shared_actor_count": 6,
+        "support": 0.0674,
+        "jaccard_similarity": 0.1132,
+        "hierarchy": "different_families"
+      },
+      "evidence": [
+        {
+          "source": "MITRE ATT&CK Enterprise",
+          "evidence_type": "documented_group_technique_association",
+          "actor_ids": [
+            "G0037",
+            "G0049",
+            "G0064",
+            "G0087",
+            "G0096",
+            "G1017"
+          ],
+          "technique_ids": [
+            "T1078",
+            "T1555"
+          ]
+        }
+      ],
+      "limitations": [
+        "The association does not establish use of both techniques in the same incident.",
+        "The association does not establish temporal ordering or causality.",
+        "ATT&CK documentation coverage varies between adversary groups."
+      ],
+      "recommended_actions": [
+        "Review the ATT&CK documentation for the identified techniques.",
+        "Investigate the underlying group-technique relationship evidence.",
+        "Assess whether relevant detection and monitoring capabilities exist."
+      ]
+    },
+    {
+      "finding_id": "COOC-T1078.002-T1555.003",
+      "finding_type": "technique_cooccurrence",
+      "title": "Documented association overlap: T1078.002 and T1555.003",
+      "summary": "5 adversary groups have documented ATT&CK associations with both T1078.002 and T1555.003.",
+      "analytical_context": "This finding identifies overlapping group-technique associations across different ATT&CK technique families. The result can support further investigation of identity-related adversary behaviors.",
+      "techniques": [
+        "T1078.002",
+        "T1555.003"
+      ],
+      "actors": [
+        "G0022",
+        "G0034",
+        "G0049",
+        "G0092",
+        "G1017"
+      ],
+      "metrics": {
+        "shared_actor_count": 5,
+        "support": 0.0562,
+        "jaccard_similarity": 0.1316,
+        "hierarchy": "different_families"
+      },
+      "evidence": [
+        {
+          "source": "MITRE ATT&CK Enterprise",
+          "evidence_type": "documented_group_technique_association",
+          "actor_ids": [
+            "G0022",
+            "G0034",
+            "G0049",
+            "G0092",
+            "G1017"
+          ],
+          "technique_ids": [
+            "T1078.002",
+            "T1555.003"
+          ]
+        }
+      ],
+      "limitations": [
+        "The association does not establish use of both techniques in the same incident.",
+        "The association does not establish temporal ordering or causality.",
+        "ATT&CK documentation coverage varies between adversary groups."
+      ],
+      "recommended_actions": [
+        "Review the ATT&CK documentation for the identified techniques.",
+        "Investigate the underlying group-technique relationship evidence.",
+        "Assess whether relevant detection and monitoring capabilities exist."
+      ]
+    },
+    {
+      "finding_id": "COOC-T1078-T1550.002",
+      "finding_type": "technique_cooccurrence",
+      "title": "Documented association overlap: T1078 and T1550.002",
+      "summary": "5 adversary groups have documented ATT&CK associations with both T1078 and T1550.002.",
+      "analytical_context": "This finding identifies overlapping group-technique associations across different ATT&CK technique families. The result can support further investigation of identity-related adversary behaviors.",
+      "techniques": [
+        "T1078",
+        "T1550.002"
+      ],
+      "actors": [
+        "G0007",
+        "G0093",
+        "G0096",
+        "G0102",
+        "G0114"
+      ],
+      "metrics": {
+        "shared_actor_count": 5,
+        "support": 0.0562,
+        "jaccard_similarity": 0.0943,
+        "hierarchy": "different_families"
+      },
+      "evidence": [
+        {
+          "source": "MITRE ATT&CK Enterprise",
+          "evidence_type": "documented_group_technique_association",
+          "actor_ids": [
+            "G0007",
+            "G0093",
+            "G0096",
+            "G0102",
+            "G0114"
+          ],
+          "technique_ids": [
+            "T1078",
+            "T1550.002"
+          ]
+        }
+      ],
+      "limitations": [
+        "The association does not establish use of both techniques in the same incident.",
+        "The association does not establish temporal ordering or causality.",
+        "ATT&CK documentation coverage varies between adversary groups."
+      ],
+      "recommended_actions": [
+        "Review the ATT&CK documentation for the identified techniques.",
+        "Investigate the underlying group-technique relationship evidence.",
+        "Assess whether relevant detection and monitoring capabilities exist."
+      ]
+    },
+    {
+      "finding_id": "COOC-T1078.004-T1528",
+      "finding_type": "technique_cooccurrence",
+      "title": "Documented association overlap: T1078.004 and T1528",
+      "summary": "4 adversary groups have documented ATT&CK associations with both T1078.004 and T1528.",
+      "analytical_context": "This finding identifies overlapping group-technique associations across different ATT&CK technique families. The result can support further investigation of identity-related adversary behaviors.",
+      "techniques": [
+        "T1078.004",
+        "T1528"
+      ],
+      "actors": [
+        "G0007",
+        "G0016",
+        "G1056",
+        "G1057"
+      ],
+      "metrics": {
+        "shared_actor_count": 4,
+        "support": 0.0449,
+        "jaccard_similarity": 0.3333,
+        "hierarchy": "different_families"
+      },
+      "evidence": [
+        {
+          "source": "MITRE ATT&CK Enterprise",
+          "evidence_type": "documented_group_technique_association",
+          "actor_ids": [
+            "G0007",
+            "G0016",
+            "G1056",
+            "G1057"
+          ],
+          "technique_ids": [
+            "T1078.004",
+            "T1528"
+          ]
+        }
+      ],
+      "limitations": [
+        "The association does not establish use of both techniques in the same incident.",
+        "The association does not establish temporal ordering or causality.",
+        "ATT&CK documentation coverage varies between adversary groups."
+      ],
+      "recommended_actions": [
+        "Review the ATT&CK documentation for the identified techniques.",
+        "Investigate the underlying group-technique relationship evidence.",
+        "Assess whether relevant detection and monitoring capabilities exist."
+      ]
+    },
+    {
+      "finding_id": "COOC-T1078.004-T1550.001",
+      "finding_type": "technique_cooccurrence",
+      "title": "Documented association overlap: T1078.004 and T1550.001",
+      "summary": "4 adversary groups have documented ATT&CK associations with both T1078.004 and T1550.001.",
+      "analytical_context": "This finding identifies overlapping group-technique associations across different ATT&CK technique families. The result can support further investigation of identity-related adversary behaviors.",
+      "techniques": [
+        "T1078.004",
+        "T1550.001"
+      ],
+      "actors": [
+        "G0007",
+        "G0125",
+        "G1056",
+        "G1057"
+      ],
+      "metrics": {
+        "shared_actor_count": 4,
+        "support": 0.0449,
+        "jaccard_similarity": 0.3333,
+        "hierarchy": "different_families"
+      },
+      "evidence": [
+        {
+          "source": "MITRE ATT&CK Enterprise",
+          "evidence_type": "documented_group_technique_association",
+          "actor_ids": [
+            "G0007",
+            "G0125",
+            "G1056",
+            "G1057"
+          ],
+          "technique_ids": [
+            "T1078.004",
+            "T1550.001"
+          ]
+        }
+      ],
+      "limitations": [
+        "The association does not establish use of both techniques in the same incident.",
+        "The association does not establish temporal ordering or causality.",
+        "ATT&CK documentation coverage varies between adversary groups."
+      ],
+      "recommended_actions": [
+        "Review the ATT&CK documentation for the identified techniques.",
+        "Investigate the underlying group-technique relationship evidence.",
+        "Assess whether relevant detection and monitoring capabilities exist."
+      ]
+    },
+    {
+      "finding_id": "COOC-T1078.004-T1098",
+      "finding_type": "technique_cooccurrence",
+      "title": "Documented association overlap: T1078.004 and T1098",
+      "summary": "4 adversary groups have documented ATT&CK associations with both T1078.004 and T1098.",
+      "analytical_context": "This finding identifies overlapping group-technique associations across different ATT&CK technique families. The result can support further investigation of identity-related adversary behaviors.",
+      "techniques": [
+        "T1078.004",
+        "T1098"
+      ],
+      "actors": [
+        "G0125",
+        "G1015",
+        "G1055",
+        "G1056"
+      ],
+      "metrics": {
+        "shared_actor_count": 4,
+        "support": 0.0449,
+        "jaccard_similarity": 0.3077,
+        "hierarchy": "different_families"
+      },
+      "evidence": [
+        {
+          "source": "MITRE ATT&CK Enterprise",
+          "evidence_type": "documented_group_technique_association",
+          "actor_ids": [
+            "G0125",
+            "G1015",
+            "G1055",
+            "G1056"
+          ],
+          "technique_ids": [
+            "T1078.004",
+            "T1098"
+          ]
+        }
+      ],
+      "limitations": [
+        "The association does not establish use of both techniques in the same incident.",
+        "The association does not establish temporal ordering or causality.",
+        "ATT&CK documentation coverage varies between adversary groups."
+      ],
+      "recommended_actions": [
+        "Review the ATT&CK documentation for the identified techniques.",
+        "Investigate the underlying group-technique relationship evidence.",
+        "Assess whether relevant detection and monitoring capabilities exist."
+      ]
+    },
+    {
+      "finding_id": "COOC-T1078.004-T1110.003",
+      "finding_type": "technique_cooccurrence",
+      "title": "Documented association overlap: T1078.004 and T1110.003",
+      "summary": "4 adversary groups have documented ATT&CK associations with both T1078.004 and T1110.003.",
+      "analytical_context": "This finding identifies overlapping group-technique associations across different ATT&CK technique families. The result can support further investigation of identity-related adversary behaviors.",
+      "techniques": [
+        "T1078.004",
+        "T1110.003"
+      ],
+      "actors": [
+        "G0007",
+        "G0016",
+        "G0064",
+        "G0125"
+      ],
+      "metrics": {
+        "shared_actor_count": 4,
+        "support": 0.0449,
+        "jaccard_similarity": 0.2105,
+        "hierarchy": "different_families"
+      },
+      "evidence": [
+        {
+          "source": "MITRE ATT&CK Enterprise",
+          "evidence_type": "documented_group_technique_association",
+          "actor_ids": [
+            "G0007",
+            "G0016",
+            "G0064",
+            "G0125"
+          ],
+          "technique_ids": [
+            "T1078.004",
+            "T1110.003"
+          ]
+        }
+      ],
+      "limitations": [
+        "The association does not establish use of both techniques in the same incident.",
+        "The association does not establish temporal ordering or causality.",
+        "ATT&CK documentation coverage varies between adversary groups."
+      ],
+      "recommended_actions": [
+        "Review the ATT&CK documentation for the identified techniques.",
+        "Investigate the underlying group-technique relationship evidence.",
+        "Assess whether relevant detection and monitoring capabilities exist."
+      ]
+    },
+    {
+      "finding_id": "CAT-ACCOUNT_ABUSE",
+      "finding_type": "identity_category",
+      "title": "Identity attack category: Account Abuse",
+      "summary": "The Account Abuse category contains 9 mapped ATT&CK techniques associated with 67 documented adversary groups in the analyzed dataset.",
+      "analytical_context": "This finding describes the documented coverage of an identity attack category within the selected ATT&CK dataset. It can support prioritization of further investigation into identity-related adversary behaviors.",
+      "techniques": [],
+      "actors": [],
+      "metrics": {
+        "category_id": "ACCOUNT_ABUSE",
+        "technique_count": 9,
+        "actor_count": 67
+      },
+      "evidence": [
+        {
+          "source": "MITRE ATT&CK Enterprise",
+          "evidence_type": "identity_category_aggregation",
+          "category_id": "ACCOUNT_ABUSE",
+          "category_name": "Account Abuse"
+        }
+      ],
+      "limitations": [
+        "Category counts reflect documented ATT&CK associations and the project's custom identity taxonomy.",
+        "Higher counts do not necessarily indicate greater attack frequency or organizational risk.",
+        "A technique may belong to more than one identity attack category."
+      ],
+      "recommended_actions": [
+        "Review the techniques mapped to this identity attack category.",
+        "Assess the relevance of the category to the organization's identity environment.",
+        "Evaluate existing detection and monitoring coverage for relevant techniques."
+      ]
+    },
+    {
+      "finding_id": "CAT-CRED_THEFT",
+      "finding_type": "identity_category",
+      "title": "Identity attack category: Credential Theft",
+      "summary": "The Credential Theft category contains 3 mapped ATT&CK techniques associated with 27 documented adversary groups in the analyzed dataset.",
+      "analytical_context": "This finding describes the documented coverage of an identity attack category within the selected ATT&CK dataset. It can support prioritization of further investigation into identity-related adversary behaviors.",
+      "techniques": [],
+      "actors": [],
+      "metrics": {
+        "category_id": "CRED_THEFT",
+        "technique_count": 3,
+        "actor_count": 27
+      },
+      "evidence": [
+        {
+          "source": "MITRE ATT&CK Enterprise",
+          "evidence_type": "identity_category_aggregation",
+          "category_id": "CRED_THEFT",
+          "category_name": "Credential Theft"
+        }
+      ],
+      "limitations": [
+        "Category counts reflect documented ATT&CK associations and the project's custom identity taxonomy.",
+        "Higher counts do not necessarily indicate greater attack frequency or organizational risk.",
+        "A technique may belong to more than one identity attack category."
+      ],
+      "recommended_actions": [
+        "Review the techniques mapped to this identity attack category.",
+        "Assess the relevance of the category to the organization's identity environment.",
+        "Evaluate existing detection and monitoring coverage for relevant techniques."
+      ]
+    },
+    {
+      "finding_id": "CAT-TOKEN_ABUSE",
+      "finding_type": "identity_category",
+      "title": "Identity attack category: Token and Session Abuse",
+      "summary": "The Token and Session Abuse category contains 8 mapped ATT&CK techniques associated with 24 documented adversary groups in the analyzed dataset.",
+      "analytical_context": "This finding describes the documented coverage of an identity attack category within the selected ATT&CK dataset. It can support prioritization of further investigation into identity-related adversary behaviors.",
+      "techniques": [],
+      "actors": [],
+      "metrics": {
+        "category_id": "TOKEN_ABUSE",
+        "technique_count": 8,
+        "actor_count": 24
+      },
+      "evidence": [
+        {
+          "source": "MITRE ATT&CK Enterprise",
+          "evidence_type": "identity_category_aggregation",
+          "category_id": "TOKEN_ABUSE",
+          "category_name": "Token and Session Abuse"
+        }
+      ],
+      "limitations": [
+        "Category counts reflect documented ATT&CK associations and the project's custom identity taxonomy.",
+        "Higher counts do not necessarily indicate greater attack frequency or organizational risk.",
+        "A technique may belong to more than one identity attack category."
+      ],
+      "recommended_actions": [
+        "Review the techniques mapped to this identity attack category.",
+        "Assess the relevance of the category to the organization's identity environment.",
+        "Evaluate existing detection and monitoring coverage for relevant techniques."
+      ]
+    },
+    {
+      "finding_id": "CAT-CRED_ATTACK",
+      "finding_type": "identity_category",
+      "title": "Identity attack category: Credential Attacks",
+      "summary": "The Credential Attacks category contains 4 mapped ATT&CK techniques associated with 23 documented adversary groups in the analyzed dataset.",
+      "analytical_context": "This finding describes the documented coverage of an identity attack category within the selected ATT&CK dataset. It can support prioritization of further investigation into identity-related adversary behaviors.",
+      "techniques": [],
+      "actors": [],
+      "metrics": {
+        "category_id": "CRED_ATTACK",
+        "technique_count": 4,
+        "actor_count": 23
+      },
+      "evidence": [
+        {
+          "source": "MITRE ATT&CK Enterprise",
+          "evidence_type": "identity_category_aggregation",
+          "category_id": "CRED_ATTACK",
+          "category_name": "Credential Attacks"
+        }
+      ],
+      "limitations": [
+        "Category counts reflect documented ATT&CK associations and the project's custom identity taxonomy.",
+        "Higher counts do not necessarily indicate greater attack frequency or organizational risk.",
+        "A technique may belong to more than one identity attack category."
+      ],
+      "recommended_actions": [
+        "Review the techniques mapped to this identity attack category.",
+        "Assess the relevance of the category to the organization's identity environment.",
+        "Evaluate existing detection and monitoring coverage for relevant techniques."
+      ]
+    },
+    {
+      "finding_id": "CAT-PERMISSION_ABUSE",
+      "finding_type": "identity_category",
+      "title": "Identity attack category: Permission Manipulation",
+      "summary": "The Permission Manipulation category contains 8 mapped ATT&CK techniques associated with 19 documented adversary groups in the analyzed dataset.",
+      "analytical_context": "This finding describes the documented coverage of an identity attack category within the selected ATT&CK dataset. It can support prioritization of further investigation into identity-related adversary behaviors.",
+      "techniques": [],
+      "actors": [],
+      "metrics": {
+        "category_id": "PERMISSION_ABUSE",
+        "technique_count": 8,
+        "actor_count": 19
+      },
+      "evidence": [
+        {
+          "source": "MITRE ATT&CK Enterprise",
+          "evidence_type": "identity_category_aggregation",
+          "category_id": "PERMISSION_ABUSE",
+          "category_name": "Permission Manipulation"
+        }
+      ],
+      "limitations": [
+        "Category counts reflect documented ATT&CK associations and the project's custom identity taxonomy.",
+        "Higher counts do not necessarily indicate greater attack frequency or organizational risk.",
+        "A technique may belong to more than one identity attack category."
+      ],
+      "recommended_actions": [
+        "Review the techniques mapped to this identity attack category.",
+        "Assess the relevance of the category to the organization's identity environment.",
+        "Evaluate existing detection and monitoring coverage for relevant techniques."
+      ]
+    },
+    {
+      "finding_id": "CAT-ACCOUNT_CREATION",
+      "finding_type": "identity_category",
+      "title": "Identity attack category: Account Creation",
+      "summary": "The Account Creation category contains 2 mapped ATT&CK techniques associated with 5 documented adversary groups in the analyzed dataset.",
+      "analytical_context": "This finding describes the documented coverage of an identity attack category within the selected ATT&CK dataset. It can support prioritization of further investigation into identity-related adversary behaviors.",
+      "techniques": [],
+      "actors": [],
+      "metrics": {
+        "category_id": "ACCOUNT_CREATION",
+        "technique_count": 2,
+        "actor_count": 5
+      },
+      "evidence": [
+        {
+          "source": "MITRE ATT&CK Enterprise",
+          "evidence_type": "identity_category_aggregation",
+          "category_id": "ACCOUNT_CREATION",
+          "category_name": "Account Creation"
+        }
+      ],
+      "limitations": [
+        "Category counts reflect documented ATT&CK associations and the project's custom identity taxonomy.",
+        "Higher counts do not necessarily indicate greater attack frequency or organizational risk.",
+        "A technique may belong to more than one identity attack category."
+      ],
+      "recommended_actions": [
+        "Review the techniques mapped to this identity attack category.",
+        "Assess the relevance of the category to the organization's identity environment.",
+        "Evaluate existing detection and monitoring coverage for relevant techniques."
+      ]
+    },
+    {
+      "finding_id": "CAT-MFA_ABUSE",
+      "finding_type": "identity_category",
+      "title": "Identity attack category: MFA Abuse",
+      "summary": "The MFA Abuse category contains 1 mapped ATT&CK techniques associated with 3 documented adversary groups in the analyzed dataset.",
+      "analytical_context": "This finding describes the documented coverage of an identity attack category within the selected ATT&CK dataset. It can support prioritization of further investigation into identity-related adversary behaviors.",
+      "techniques": [],
+      "actors": [],
+      "metrics": {
+        "category_id": "MFA_ABUSE",
+        "technique_count": 1,
+        "actor_count": 3
+      },
+      "evidence": [
+        {
+          "source": "MITRE ATT&CK Enterprise",
+          "evidence_type": "identity_category_aggregation",
+          "category_id": "MFA_ABUSE",
+          "category_name": "MFA Abuse"
+        }
+      ],
+      "limitations": [
+        "Category counts reflect documented ATT&CK associations and the project's custom identity taxonomy.",
+        "Higher counts do not necessarily indicate greater attack frequency or organizational risk.",
+        "A technique may belong to more than one identity attack category."
+      ],
+      "recommended_actions": [
+        "Review the techniques mapped to this identity attack category.",
+        "Assess the relevance of the category to the organization's identity environment.",
+        "Evaluate existing detection and monitoring coverage for relevant techniques."
+      ]
+    },
+    {
+      "finding_id": "CAT-IDENTITY_DISCOVERY",
+      "finding_type": "identity_category",
+      "title": "Identity attack category: Identity Discovery",
+      "summary": "The Identity Discovery category contains 0 mapped ATT&CK techniques associated with 0 documented adversary groups in the analyzed dataset.",
+      "analytical_context": "This finding describes the documented coverage of an identity attack category within the selected ATT&CK dataset. It can support prioritization of further investigation into identity-related adversary behaviors.",
+      "techniques": [],
+      "actors": [],
+      "metrics": {
+        "category_id": "IDENTITY_DISCOVERY",
+        "technique_count": 0,
+        "actor_count": 0
+      },
+      "evidence": [
+        {
+          "source": "MITRE ATT&CK Enterprise",
+          "evidence_type": "identity_category_aggregation",
+          "category_id": "IDENTITY_DISCOVERY",
+          "category_name": "Identity Discovery"
+        }
+      ],
+      "limitations": [
+        "Category counts reflect documented ATT&CK associations and the project's custom identity taxonomy.",
+        "Higher counts do not necessarily indicate greater attack frequency or organizational risk.",
+        "A technique may belong to more than one identity attack category."
+      ],
+      "recommended_actions": [
+        "Review the techniques mapped to this identity attack category.",
+        "Assess the relevance of the category to the organization's identity environment.",
+        "Evaluate existing detection and monitoring coverage for relevant techniques."
+      ]
+    },
+    {
+      "finding_id": "SIM-G0038-G0069",
+      "finding_type": "actor_similarity",
+      "title": "Documented behavioral overlap: G0038 and G0069",
+      "summary": "Adversary groups G0038 and G0069 share 2 ATT&CK technique entries in the analyzed dataset, with a Jaccard similarity of 1.0000.",
+      "analytical_context": "This finding identifies overlap between the documented ATT&CK technique sets associated with two adversary groups. Similarity is calculated using the Jaccard coefficient. Parent techniques and subtechniques may both appear in the comparison, so the number of shared entries does not necessarily represent independent behavioral capabilities.",
+      "techniques": [
+        "T1555",
+        "T1555.003"
+      ],
+      "actors": [
+        "G0038",
+        "G0069"
+      ],
+      "metrics": {
+        "shared_techniques_count": 2,
+        "jaccard_similarity": 1.0
+      },
+      "evidence": [
+        {
+          "source": "MITRE ATT&CK Enterprise",
+          "evidence_type": "documented_actor_technique_overlap",
+          "actor_ids": [
+            "G0038",
+            "G0069"
+          ],
+          "technique_ids": [
+            "T1555",
+            "T1555.003"
+          ]
+        }
+      ],
+      "limitations": [
+        "Similarity reflects only the selected ATT&CK techniques in the analyzed dataset.",
+        "Behavioral similarity does not establish collaboration, shared attribution, or operational relationships.",
+        "Parent techniques and subtechniques may contribute overlapping information to the similarity calculation.",
+        "ATT&CK documentation coverage varies between adversary groups."
+      ],
+      "recommended_actions": [
+        "Review the ATT&CK documentation for both adversary groups.",
+        "Investigate the shared techniques and their underlying evidence.",
+        "Assess whether the shared behaviors are relevant to the organization's threat model."
+      ]
+    },
+    {
+      "finding_id": "SIM-G0038-G1026",
+      "finding_type": "actor_similarity",
+      "title": "Documented behavioral overlap: G0038 and G1026",
+      "summary": "Adversary groups G0038 and G1026 share 2 ATT&CK technique entries in the analyzed dataset, with a Jaccard similarity of 1.0000.",
+      "analytical_context": "This finding identifies overlap between the documented ATT&CK technique sets associated with two adversary groups. Similarity is calculated using the Jaccard coefficient. Parent techniques and subtechniques may both appear in the comparison, so the number of shared entries does not necessarily represent independent behavioral capabilities.",
+      "techniques": [
+        "T1555",
+        "T1555.003"
+      ],
+      "actors": [
+        "G0038",
+        "G1026"
+      ],
+      "metrics": {
+        "shared_techniques_count": 2,
+        "jaccard_similarity": 1.0
+      },
+      "evidence": [
+        {
+          "source": "MITRE ATT&CK Enterprise",
+          "evidence_type": "documented_actor_technique_overlap",
+          "actor_ids": [
+            "G0038",
+            "G1026"
+          ],
+          "technique_ids": [
+            "T1555",
+            "T1555.003"
+          ]
+        }
+      ],
+      "limitations": [
+        "Similarity reflects only the selected ATT&CK techniques in the analyzed dataset.",
+        "Behavioral similarity does not establish collaboration, shared attribution, or operational relationships.",
+        "Parent techniques and subtechniques may contribute overlapping information to the similarity calculation.",
+        "ATT&CK documentation coverage varies between adversary groups."
+      ],
+      "recommended_actions": [
+        "Review the ATT&CK documentation for both adversary groups.",
+        "Investigate the shared techniques and their underlying evidence.",
+        "Assess whether the shared behaviors are relevant to the organization's threat model."
+      ]
+    },
+    {
+      "finding_id": "SIM-G0046-G0051",
+      "finding_type": "actor_similarity",
+      "title": "Documented behavioral overlap: G0046 and G0051",
+      "summary": "Adversary groups G0046 and G0051 share 2 ATT&CK technique entries in the analyzed dataset, with a Jaccard similarity of 1.0000.",
+      "analytical_context": "This finding identifies overlap between the documented ATT&CK technique sets associated with two adversary groups. Similarity is calculated using the Jaccard coefficient. Parent techniques and subtechniques may both appear in the comparison, so the number of shared entries does not necessarily represent independent behavioral capabilities.",
+      "techniques": [
+        "T1078",
+        "T1078.003"
+      ],
+      "actors": [
+        "G0046",
+        "G0051"
+      ],
+      "metrics": {
+        "shared_techniques_count": 2,
+        "jaccard_similarity": 1.0
+      },
+      "evidence": [
+        {
+          "source": "MITRE ATT&CK Enterprise",
+          "evidence_type": "documented_actor_technique_overlap",
+          "actor_ids": [
+            "G0046",
+            "G0051"
+          ],
+          "technique_ids": [
+            "T1078",
+            "T1078.003"
+          ]
+        }
+      ],
+      "limitations": [
+        "Similarity reflects only the selected ATT&CK techniques in the analyzed dataset.",
+        "Behavioral similarity does not establish collaboration, shared attribution, or operational relationships.",
+        "Parent techniques and subtechniques may contribute overlapping information to the similarity calculation.",
+        "ATT&CK documentation coverage varies between adversary groups."
+      ],
+      "recommended_actions": [
+        "Review the ATT&CK documentation for both adversary groups.",
+        "Investigate the shared techniques and their underlying evidence.",
+        "Assess whether the shared behaviors are relevant to the organization's threat model."
+      ]
+    },
+    {
+      "finding_id": "SIM-G0046-G1041",
+      "finding_type": "actor_similarity",
+      "title": "Documented behavioral overlap: G0046 and G1041",
+      "summary": "Adversary groups G0046 and G1041 share 2 ATT&CK technique entries in the analyzed dataset, with a Jaccard similarity of 1.0000.",
+      "analytical_context": "This finding identifies overlap between the documented ATT&CK technique sets associated with two adversary groups. Similarity is calculated using the Jaccard coefficient. Parent techniques and subtechniques may both appear in the comparison, so the number of shared entries does not necessarily represent independent behavioral capabilities.",
+      "techniques": [
+        "T1078",
+        "T1078.003"
+      ],
+      "actors": [
+        "G0046",
+        "G1041"
+      ],
+      "metrics": {
+        "shared_techniques_count": 2,
+        "jaccard_similarity": 1.0
+      },
+      "evidence": [
+        {
+          "source": "MITRE ATT&CK Enterprise",
+          "evidence_type": "documented_actor_technique_overlap",
+          "actor_ids": [
+            "G0046",
+            "G1041"
+          ],
+          "technique_ids": [
+            "T1078",
+            "T1078.003"
+          ]
+        }
+      ],
+      "limitations": [
+        "Similarity reflects only the selected ATT&CK techniques in the analyzed dataset.",
+        "Behavioral similarity does not establish collaboration, shared attribution, or operational relationships.",
+        "Parent techniques and subtechniques may contribute overlapping information to the similarity calculation.",
+        "ATT&CK documentation coverage varies between adversary groups."
+      ],
+      "recommended_actions": [
+        "Review the ATT&CK documentation for both adversary groups.",
+        "Investigate the shared techniques and their underlying evidence.",
+        "Assess whether the shared behaviors are relevant to the organization's threat model."
+      ]
+    },
+    {
+      "finding_id": "SIM-G0051-G1041",
+      "finding_type": "actor_similarity",
+      "title": "Documented behavioral overlap: G0051 and G1041",
+      "summary": "Adversary groups G0051 and G1041 share 2 ATT&CK technique entries in the analyzed dataset, with a Jaccard similarity of 1.0000.",
+      "analytical_context": "This finding identifies overlap between the documented ATT&CK technique sets associated with two adversary groups. Similarity is calculated using the Jaccard coefficient. Parent techniques and subtechniques may both appear in the comparison, so the number of shared entries does not necessarily represent independent behavioral capabilities.",
+      "techniques": [
+        "T1078",
+        "T1078.003"
+      ],
+      "actors": [
+        "G0051",
+        "G1041"
+      ],
+      "metrics": {
+        "shared_techniques_count": 2,
+        "jaccard_similarity": 1.0
+      },
+      "evidence": [
+        {
+          "source": "MITRE ATT&CK Enterprise",
+          "evidence_type": "documented_actor_technique_overlap",
+          "actor_ids": [
+            "G0051",
+            "G1041"
+          ],
+          "technique_ids": [
+            "T1078",
+            "T1078.003"
+          ]
+        }
+      ],
+      "limitations": [
+        "Similarity reflects only the selected ATT&CK techniques in the analyzed dataset.",
+        "Behavioral similarity does not establish collaboration, shared attribution, or operational relationships.",
+        "Parent techniques and subtechniques may contribute overlapping information to the similarity calculation.",
+        "ATT&CK documentation coverage varies between adversary groups."
+      ],
+      "recommended_actions": [
+        "Review the ATT&CK documentation for both adversary groups.",
+        "Investigate the shared techniques and their underlying evidence.",
+        "Assess whether the shared behaviors are relevant to the organization's threat model."
+      ]
+    },
+    {
+      "finding_id": "SIM-G0053-G0117",
+      "finding_type": "actor_similarity",
+      "title": "Documented behavioral overlap: G0053 and G0117",
+      "summary": "Adversary groups G0053 and G0117 share 2 ATT&CK technique entries in the analyzed dataset, with a Jaccard similarity of 1.0000.",
+      "analytical_context": "This finding identifies overlap between the documented ATT&CK technique sets associated with two adversary groups. Similarity is calculated using the Jaccard coefficient. Parent techniques and subtechniques may both appear in the comparison, so the number of shared entries does not necessarily represent independent behavioral capabilities.",
+      "techniques": [
+        "T1078",
+        "T1110"
+      ],
+      "actors": [
+        "G0053",
+        "G0117"
+      ],
+      "metrics": {
+        "shared_techniques_count": 2,
+        "jaccard_similarity": 1.0
+      },
+      "evidence": [
+        {
+          "source": "MITRE ATT&CK Enterprise",
+          "evidence_type": "documented_actor_technique_overlap",
+          "actor_ids": [
+            "G0053",
+            "G0117"
+          ],
+          "technique_ids": [
+            "T1078",
+            "T1110"
+          ]
+        }
+      ],
+      "limitations": [
+        "Similarity reflects only the selected ATT&CK techniques in the analyzed dataset.",
+        "Behavioral similarity does not establish collaboration, shared attribution, or operational relationships.",
+        "Parent techniques and subtechniques may contribute overlapping information to the similarity calculation.",
+        "ATT&CK documentation coverage varies between adversary groups."
+      ],
+      "recommended_actions": [
+        "Review the ATT&CK documentation for both adversary groups.",
+        "Investigate the shared techniques and their underlying evidence.",
+        "Assess whether the shared behaviors are relevant to the organization's threat model."
+      ]
+    },
+    {
+      "finding_id": "SIM-G0069-G1026",
+      "finding_type": "actor_similarity",
+      "title": "Documented behavioral overlap: G0069 and G1026",
+      "summary": "Adversary groups G0069 and G1026 share 2 ATT&CK technique entries in the analyzed dataset, with a Jaccard similarity of 1.0000.",
+      "analytical_context": "This finding identifies overlap between the documented ATT&CK technique sets associated with two adversary groups. Similarity is calculated using the Jaccard coefficient. Parent techniques and subtechniques may both appear in the comparison, so the number of shared entries does not necessarily represent independent behavioral capabilities.",
+      "techniques": [
+        "T1555",
+        "T1555.003"
+      ],
+      "actors": [
+        "G0069",
+        "G1026"
+      ],
+      "metrics": {
+        "shared_techniques_count": 2,
+        "jaccard_similarity": 1.0
+      },
+      "evidence": [
+        {
+          "source": "MITRE ATT&CK Enterprise",
+          "evidence_type": "documented_actor_technique_overlap",
+          "actor_ids": [
+            "G0069",
+            "G1026"
+          ],
+          "technique_ids": [
+            "T1555",
+            "T1555.003"
+          ]
+        }
+      ],
+      "limitations": [
+        "Similarity reflects only the selected ATT&CK techniques in the analyzed dataset.",
+        "Behavioral similarity does not establish collaboration, shared attribution, or operational relationships.",
+        "Parent techniques and subtechniques may contribute overlapping information to the similarity calculation.",
+        "ATT&CK documentation coverage varies between adversary groups."
+      ],
+      "recommended_actions": [
+        "Review the ATT&CK documentation for both adversary groups.",
+        "Investigate the shared techniques and their underlying evidence.",
+        "Assess whether the shared behaviors are relevant to the organization's threat model."
+      ]
+    },
+    {
+      "finding_id": "SIM-G1021-G1043",
+      "finding_type": "actor_similarity",
+      "title": "Documented behavioral overlap: G1021 and G1043",
+      "summary": "Adversary groups G1021 and G1043 share 2 ATT&CK technique entries in the analyzed dataset, with a Jaccard similarity of 1.0000.",
+      "analytical_context": "This finding identifies overlap between the documented ATT&CK technique sets associated with two adversary groups. Similarity is calculated using the Jaccard coefficient. Parent techniques and subtechniques may both appear in the comparison, so the number of shared entries does not necessarily represent independent behavioral capabilities.",
+      "techniques": [
+        "T1078",
+        "T1078.002"
+      ],
+      "actors": [
+        "G1021",
+        "G1043"
+      ],
+      "metrics": {
+        "shared_techniques_count": 2,
+        "jaccard_similarity": 1.0
+      },
+      "evidence": [
+        {
+          "source": "MITRE ATT&CK Enterprise",
+          "evidence_type": "documented_actor_technique_overlap",
+          "actor_ids": [
+            "G1021",
+            "G1043"
+          ],
+          "technique_ids": [
+            "T1078",
+            "T1078.002"
+          ]
+        }
+      ],
+      "limitations": [
+        "Similarity reflects only the selected ATT&CK techniques in the analyzed dataset.",
+        "Behavioral similarity does not establish collaboration, shared attribution, or operational relationships.",
+        "Parent techniques and subtechniques may contribute overlapping information to the similarity calculation.",
+        "ATT&CK documentation coverage varies between adversary groups."
+      ],
+      "recommended_actions": [
+        "Review the ATT&CK documentation for both adversary groups.",
+        "Investigate the shared techniques and their underlying evidence.",
+        "Assess whether the shared behaviors are relevant to the organization's threat model."
+      ]
+    },
+    {
+      "finding_id": "SIM-G0049-G1017",
+      "finding_type": "actor_similarity",
+      "title": "Documented behavioral overlap: G0049 and G1017",
+      "summary": "Adversary groups G0049 and G1017 share 4 ATT&CK technique entries in the analyzed dataset, with a Jaccard similarity of 0.8000.",
+      "analytical_context": "This finding identifies overlap between the documented ATT&CK technique sets associated with two adversary groups. Similarity is calculated using the Jaccard coefficient. Parent techniques and subtechniques may both appear in the comparison, so the number of shared entries does not necessarily represent independent behavioral capabilities.",
+      "techniques": [
+        "T1078",
+        "T1078.002",
+        "T1555",
+        "T1555.003"
+      ],
+      "actors": [
+        "G0049",
+        "G1017"
+      ],
+      "metrics": {
+        "shared_techniques_count": 4,
+        "jaccard_similarity": 0.8
+      },
+      "evidence": [
+        {
+          "source": "MITRE ATT&CK Enterprise",
+          "evidence_type": "documented_actor_technique_overlap",
+          "actor_ids": [
+            "G0049",
+            "G1017"
+          ],
+          "technique_ids": [
+            "T1078",
+            "T1078.002",
+            "T1555",
+            "T1555.003"
+          ]
+        }
+      ],
+      "limitations": [
+        "Similarity reflects only the selected ATT&CK techniques in the analyzed dataset.",
+        "Behavioral similarity does not establish collaboration, shared attribution, or operational relationships.",
+        "Parent techniques and subtechniques may contribute overlapping information to the similarity calculation.",
+        "ATT&CK documentation coverage varies between adversary groups."
+      ],
+      "recommended_actions": [
+        "Review the ATT&CK documentation for both adversary groups.",
+        "Investigate the shared techniques and their underlying evidence.",
+        "Assess whether the shared behaviors are relevant to the organization's threat model."
+      ]
+    },
+    {
+      "finding_id": "SIM-G0037-G1017",
+      "finding_type": "actor_similarity",
+      "title": "Documented behavioral overlap: G0037 and G1017",
+      "summary": "Adversary groups G0037 and G1017 share 3 ATT&CK technique entries in the analyzed dataset, with a Jaccard similarity of 0.7500.",
+      "analytical_context": "This finding identifies overlap between the documented ATT&CK technique sets associated with two adversary groups. Similarity is calculated using the Jaccard coefficient. Parent techniques and subtechniques may both appear in the comparison, so the number of shared entries does not necessarily represent independent behavioral capabilities.",
+      "techniques": [
+        "T1078",
+        "T1555",
+        "T1555.003"
+      ],
+      "actors": [
+        "G0037",
+        "G1017"
+      ],
+      "metrics": {
+        "shared_techniques_count": 3,
+        "jaccard_similarity": 0.75
+      },
+      "evidence": [
+        {
+          "source": "MITRE ATT&CK Enterprise",
+          "evidence_type": "documented_actor_technique_overlap",
+          "actor_ids": [
+            "G0037",
+            "G1017"
+          ],
+          "technique_ids": [
+            "T1078",
+            "T1555",
+            "T1555.003"
+          ]
+        }
+      ],
+      "limitations": [
+        "Similarity reflects only the selected ATT&CK techniques in the analyzed dataset.",
+        "Behavioral similarity does not establish collaboration, shared attribution, or operational relationships.",
+        "Parent techniques and subtechniques may contribute overlapping information to the similarity calculation.",
+        "ATT&CK documentation coverage varies between adversary groups."
+      ],
+      "recommended_actions": [
+        "Review the ATT&CK documentation for both adversary groups.",
+        "Investigate the shared techniques and their underlying evidence.",
+        "Assess whether the shared behaviors are relevant to the organization's threat model."
+      ]
+    }
+  ],
+  "methodology": "Findings are generated deterministically from MITRE ATT&CK analytical results.",
+  "limitations": [
+    "Findings describe documented ATT&CK associations.",
+    "They do not establish incident-level relationships, causality, or attack frequency.",
+    "Findings are not organization-specific risk assessments."
+  ]
+}
