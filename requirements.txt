@@ -1,7 +1,7 @@
 antlr4-python3-runtime==4.13.2
 certifi==2026.7.22
 charset-normalizer==3.5.2
--e git+ssh://git@github.com/pmclamas/identity-threat-intelligence.git@4c89f7f7153a81523a6bccd16c2df45488037b94#egg=identity_threat_intelligence
+-e .
 idna==3.20
 iniconfig==2.3.1
 packaging==26.3
