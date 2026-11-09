@@ -97,16 +97,16 @@ def run_pipeline() -> None:
         "Database verification passed: %s techniques stored.",
         database_count,
     )
-logger.info("Applying database migrations.")
-apply_migrations()
+    # Stage 9: Apply database migrations.
+    logger.info("Applying database migrations.")
+    apply_migrations()
 
-logger.info("Starting threat intelligence enrichment.")
-run_enrichment()
+    # Stage 10: Enrich threat intelligence data.
+    logger.info("Starting threat intelligence enrichment.")
+    run_enrichment()
 
-logger.info("Threat intelligence enrichment completed.")
-
-logger.info("Pipeline completed successfully.")
-
+    logger.info("Threat intelligence enrichment completed.")
+    logger.info("Pipeline completed successfully.")
 
 def main() -> None:
     """Run the pipeline and report failures."""
