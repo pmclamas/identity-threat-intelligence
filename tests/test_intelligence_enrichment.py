@@ -71,12 +71,19 @@ def test_enrichment_preserves_stix_relationship():
     assert records[0]["relationship_stix_id"]
 
 
-def test_category_mapping_is_explicitly_unsupported():
+def test_category_mapping_is_supported():
+    """Category findings must use the category evidence mapper."""
+
     finding = make_finding("identity_category")
+
+    finding.metrics["category_id"] = "ACCOUNT_ABUSE"
 
     enriched = enrich_finding(finding)
 
-    assert enriched["traceability"]["mapping_status"] == "not_supported"
+    assert enriched["traceability"]["mapping_status"] == "completed"
+    assert enriched["traceability"]["technique_count"] == 9
+    assert enriched["traceability"]["actor_count"] == 67
+    assert enriched["traceability"]["expected_associations"] == 110
 
 
 def test_original_finding_is_not_modified():
@@ -112,3 +119,31 @@ def test_enriched_report_consistency():
         + summary["missing_associations"]
         == summary["expected_associations"]
     )
+
+
+def test_enriched_report_maps_all_findings():
+    report = generate_enriched_report()
+
+    summary = report["traceability_summary"]
+
+    assert summary["total_findings"] == 28
+    assert summary["mapped_findings"] == 28
+    assert summary["unsupported_findings"] == 0
+
+
+def test_enriched_report_preserves_empty_categories():
+    report = generate_enriched_report()
+
+    summary = report["traceability_summary"]
+
+    assert summary["mapped_findings_without_associations"] == 1
+
+    category = next(
+        finding
+        for finding in report["findings"]
+        if finding["finding_id"] == "CAT-IDENTITY_DISCOVERY"
+    )
+
+    assert category["traceability"]["mapping_status"] == "completed"
+    assert category["traceability"]["expected_associations"] == 0
+    assert category["traceability"]["coverage_ratio"] is None

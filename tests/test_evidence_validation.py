@@ -119,3 +119,38 @@ def test_validator_detects_malformed_relationship_id():
     audit = validate_evidence_integrity(corrupted_report)
 
     assert audit["invalid_stix_id_count"] >= 1
+
+
+def test_category_evidence_integrity():
+    """Category evidence must pass association integrity checks."""
+
+    report = generate_enriched_report()
+
+    audit = validate_evidence_integrity(report)
+
+    assert audit["mismatched_association_count"] == 0
+    assert audit["missing_stix_id_count"] == 0
+    assert audit["invalid_stix_id_count"] == 0
+    assert audit["total_evidence_occurrences"] == 396
+
+
+def test_category_evidence_corruption_detected():
+    """A technique outside the category must be rejected."""
+
+    import copy
+
+    report = copy.deepcopy(generate_enriched_report())
+
+    category = next(
+        finding
+        for finding in report["findings"]
+        if finding["finding_id"] == "CAT-ACCOUNT_ABUSE"
+    )
+
+    category["traceability"]["evidence_records"][0][
+        "technique"
+    ]["attack_id"] = "T999999"
+
+    audit = validate_evidence_integrity(report)
+
+    assert audit["mismatched_association_count"] >= 1

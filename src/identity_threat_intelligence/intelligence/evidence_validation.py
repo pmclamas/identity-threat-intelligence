@@ -81,10 +81,27 @@ def validate_evidence_integrity(
             actor_id = record["actor"]["attack_id"]
             technique_id = record["technique"]["attack_id"]
 
-            if (
-                actor_id not in finding["actors"]
-                or technique_id not in finding["techniques"]
-            ):
+            if finding["finding_type"] == "identity_category":
+
+                allowed_techniques = {
+                    mapping["technique_id"]
+                    for mapping in traceability["technique_mappings"]
+                }
+
+                allowed_actors = set(traceability["actor_ids"])
+
+                association_valid = (
+                    technique_id in allowed_techniques
+                    and actor_id in allowed_actors
+                )
+
+            else:
+                association_valid = (
+                    actor_id in finding["actors"]
+                    and technique_id in finding["techniques"]
+                )
+
+            if not association_valid:
                 mismatched_associations.append(
                     {
                         "finding_id": finding["finding_id"],

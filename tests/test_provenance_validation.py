@@ -59,14 +59,15 @@ def assert_provenance_error(report, bundle, expected_error):
 
 
 def test_valid_evidence_matches_original_source(report, bundle):
-    """Current attached evidence must match the original STIX bundle."""
+    """All attached evidence must match the original STIX bundle."""
 
     result = validate_source_provenance(report, bundle)
 
-    assert result["checked_evidence_occurrences"] == 154
-    assert result["verified_evidence_occurrences"] == 154
+    assert result["checked_evidence_occurrences"] == 396
+    assert result["verified_evidence_occurrences"] == 396
     assert result["failed_evidence_occurrences"] == 0
-    assert result["unique_verified_relationships"] == 97
+    assert result["verification_ratio"] == 1.0
+    assert result["unique_verified_relationships"] == 224
     assert result["issues"] == []
 
 
@@ -201,3 +202,69 @@ def test_empty_evidence_report(bundle):
     assert result["verification_ratio"] is None
     assert result["unique_verified_relationships"] == 0
     assert result["issues"] == []
+
+
+def test_category_actor_substitution_detected(report, bundle):
+    """Reject a different valid category actor for a STIX relationship."""
+
+    corrupted = deepcopy(report)
+
+    category = next(
+        finding
+        for finding in corrupted["findings"]
+        if finding["finding_id"] == "CAT-ACCOUNT_ABUSE"
+    )
+
+    traceability = category["traceability"]
+    record = traceability["evidence_records"][0]
+
+    original_actor = record["actor"]["attack_id"]
+
+    replacement_actor = next(
+        actor_id
+        for actor_id in traceability["actor_ids"]
+        if actor_id != original_actor
+    )
+
+    # Both actors belong to the category, but only the original
+    # actor is identified by this relationship's source_ref.
+    record["actor"]["attack_id"] = replacement_actor
+
+    assert_provenance_error(
+        corrupted,
+        bundle,
+        "actor_attack_id_mismatch",
+    )
+
+
+def test_category_technique_substitution_detected(report, bundle):
+    """Reject a different classified technique for a STIX relationship."""
+
+    corrupted = deepcopy(report)
+
+    category = next(
+        finding
+        for finding in corrupted["findings"]
+        if finding["finding_id"] == "CAT-ACCOUNT_ABUSE"
+    )
+
+    traceability = category["traceability"]
+    record = traceability["evidence_records"][0]
+
+    original_technique = record["technique"]["attack_id"]
+
+    replacement_technique = next(
+        technique_id
+        for technique_id in traceability["technique_ids"]
+        if technique_id != original_technique
+    )
+
+    # The replacement is classified in the same category,
+    # but it is not the target of this STIX relationship.
+    record["technique"]["attack_id"] = replacement_technique
+
+    assert_provenance_error(
+        corrupted,
+        bundle,
+        "technique_attack_id_mismatch",
+    )

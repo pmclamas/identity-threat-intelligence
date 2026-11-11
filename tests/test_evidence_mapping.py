@@ -130,7 +130,7 @@ def test_unsupported_finding_mapping():
 
     finding = IntelligenceFinding(
         finding_id="TEST-CAT",
-        finding_type="identity_category",
+        finding_type="unknown_finding_type",
         title="Test",
         summary="Test",
         analytical_context="Test",
@@ -170,3 +170,49 @@ def test_missing_pair_identifiers():
             "technique_id": "T999999",
         }
     ]
+
+
+def test_identity_category_finding_mapping():
+    """An identity category finding must retrieve documented evidence."""
+
+    finding = IntelligenceFinding(
+        finding_id="CAT-ACCOUNT_ABUSE",
+        finding_type="identity_category",
+        title="Account Abuse",
+        summary="Test",
+        analytical_context="Test",
+        metrics={"category_id": "ACCOUNT_ABUSE"},
+    )
+
+    result = map_finding_evidence(finding)
+
+    assert result["mapping_status"] == "completed"
+    assert result["technique_count"] == 9
+    assert result["actor_count"] == 67
+    assert result["expected_associations"] == 110
+    assert result["covered_associations"] == 110
+    assert result["missing_associations"] == 0
+    assert result["coverage_ratio"] == 1.0
+    assert len(result["evidence_records"]) == 110
+
+
+def test_empty_identity_category_finding_mapping():
+    """An empty category must remain mapped without artificial coverage."""
+
+    finding = IntelligenceFinding(
+        finding_id="CAT-IDENTITY_DISCOVERY",
+        finding_type="identity_category",
+        title="Identity Discovery",
+        summary="Test",
+        analytical_context="Test",
+        metrics={"category_id": "IDENTITY_DISCOVERY"},
+    )
+
+    result = map_finding_evidence(finding)
+
+    assert result["mapping_status"] == "completed"
+    assert result["technique_count"] == 0
+    assert result["actor_count"] == 0
+    assert result["expected_associations"] == 0
+    assert result["evidence_records"] == []
+    assert result["coverage_ratio"] is None

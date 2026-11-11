@@ -49,13 +49,12 @@ A documented ATT&CK relationship does not establish:
 - Organizational exposure
 - Confirmed operational risk
 
-## Future Development
+## Planned Improvements
 
-- Evidence coverage validation
-- Evidence mapping to intelligence findings
-- STIX relationship provenance
-- Dataset version tracking
-- External reference quality assessment
+- Embed dataset checksums, code revision, taxonomy version and execution parameters in report metadata (AR-04).
+- Establish and validate a versioned report schema (AR-04).
+- Define snapshot-consistent generation and source-refresh reconciliation (AR-04/AR-05).
+- Assess external citation accessibility and claim support separately from STIX provenance.
 
 ## Evidence Mapping
 
@@ -66,10 +65,11 @@ with documented MITRE ATT&CK STIX relationships.
 
 - Technique co-occurrence
 - Actor behavioral similarity
+- Identity attack categories (using taxonomy membership and actual documented pairs)
 
-Identity category findings will require additional
-mapping logic because the current category analytics
-return aggregated counts without individual identifiers.
+For category findings, evidence is retrieved from documented actor-technique
+relationships associated with category-member techniques. A Cartesian product
+between all category actors and techniques is **not** used.
 
 ### Association Coverage
 
@@ -107,9 +107,11 @@ Supported finding types:
 
 - Technique co-occurrence
 - Actor behavioral similarity
+- Identity attack categories
 
-Identity category findings currently return an explicit
-`not_supported` mapping status.
+All 28 current findings have an implemented evidence mapping. A completed
+mapping does not mean that the category has supporting associations:
+`IDENTITY_DISCOVERY` has none, and its individual coverage ratio is `null`.
 
 ### Traceability Metrics
 
@@ -119,7 +121,10 @@ Identity category findings currently return an explicit
 - Evidence record count
 - Coverage ratio
 
-Coverage is calculated only for supported finding types.
+The report-wide coverage ratio is calculated across expected documented
+actor-technique association **occurrences** for findings with implemented
+mapping; findings with zero associations contribute no pairs. It is not an
+independent measure of dataset completeness, citation quality or confidence.
 
 ### Evidence Preservation
 
@@ -169,18 +174,20 @@ Validation checks include:
 - Evidence description consistency
 - External reference consistency
 
-### Validated Baseline
+### Current Validated Baseline — 2026-11-11 (AR-03)
 
-- Evidence occurrences: 154
-- Verified occurrences: 154
-- Unique verified STIX relationships: 97
-- Failed occurrences: 0
-- Verification ratio: 1.0
+- Intelligence findings: 28 (10 co-occurrence, 10 actor similarity, 8 categories)
+- Findings with implemented mapping: 28
+- Evidence occurrences checked against the supplied bundle: 396
+- Verified evidence occurrences: 396
+- Unique verified STIX relationships: 224
+- Failed evidence occurrences: 0
+- Verification ratio over checked occurrences: 1.0
+- Findings with no documented associations: 1 (`IDENTITY_DISCOVERY`)
 
-These results apply to the 20 currently supported
-intelligence findings.
-
-The eight identity-category findings are not yet covered.
+The previous AR-02 baseline covered only 20 findings: 154 evidence
+occurrences and 97 unique relationships. Those counts are historical,
+not the current report-wide totals.
 
 ### Limitations
 
@@ -192,3 +199,71 @@ reliability, or factual correctness of external citations.
 
 A successful validation does not imply analytical
 confidence, threat severity, or organizational risk.
+
+
+## Identity Category Evidence Mapping
+
+The platform provides evidence traceability for all eight
+project-defined identity attack categories.
+
+### Methodology
+
+Category membership is derived from:
+
+- `data/reference/identity_attack_categories.csv`
+- `data/reference/identity_technique_categories.csv`
+
+Each technique-category mapping preserves its classification
+rationale.
+
+Actor-technique associations are retrieved exclusively from
+documented MITRE ATT&CK relationships stored in SQLite.
+
+A Cartesian product of actors and techniques is not used.
+
+### Validated Results
+
+- Intelligence findings: 28
+- Findings with implemented evidence mapping: 28
+- Unsupported findings: 0
+- Evidence occurrences: 396
+- Unique STIX relationships: 224
+- Missing associations among expected documented pairs: 0
+- Source provenance validation failures: 0
+- Categories reconciled with Analytics Engine: 8/8
+- Taxonomy mappings verified: 35/35
+
+### Empty Categories
+
+`IDENTITY_DISCOVERY` currently has zero selected techniques
+and zero documented associations.
+
+Its mapping is implemented, but its coverage ratio is null.
+
+This does not establish that adversaries do not perform
+identity discovery activities.
+
+### Evidence Interpretation
+
+The 396 evidence occurrences include relationships reused
+across multiple intelligence findings.
+
+The 224 distinct STIX relationships do not represent
+224 observed attacks or incidents.
+
+Evidence coverage measures retrieval of the associations selected by the
+current methodology. Source provenance validation separately checks attached
+records against the supplied STIX bundle. Neither metric establishes
+completeness of ATT&CK coverage, threat prevalence, analytical confidence,
+or organizational risk.
+
+### Validation
+
+The following validation scripts are available:
+
+- `scripts/validation/reconcile_categories.py`
+- `scripts/validation/validate_all_findings_mapping.py`
+- `scripts/validation/validate_category_taxonomy_traceability.py`
+- `scripts/validation/validate_source_provenance.py`
+
+Automated regression tests are maintained under `tests/`.

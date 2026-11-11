@@ -10,6 +10,9 @@ from identity_threat_intelligence.intelligence.models import (
     IntelligenceFinding,
 )
 
+from identity_threat_intelligence.intelligence.category_evidence import (
+    get_category_evidence,
+)
 
 def map_actor_technique_evidence(
     actor_ids: list[str],
@@ -69,6 +72,22 @@ def map_finding_evidence(
     finding: IntelligenceFinding,
 ) -> dict[str, Any]:
     """Map a finding to its supporting STIX relationships."""
+
+    if finding.finding_type == "identity_category":
+        category_id = finding.metrics.get("category_id")
+
+        if not isinstance(category_id, str) or not category_id:
+            raise ValueError(
+                f"Missing category_id in finding {finding.finding_id}"
+            )
+
+        mapping = get_category_evidence(category_id)
+
+        return {
+            "finding_id": finding.finding_id,
+            "finding_type": finding.finding_type,
+            **mapping,
+        }
 
     supported_types = {
         "technique_cooccurrence",

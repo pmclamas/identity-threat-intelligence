@@ -84,12 +84,19 @@ def generate_enriched_report(
         for finding in supported
     )
 
+    empty_mappings = [
+        finding
+        for finding in supported
+        if finding["traceability"]["expected_associations"] == 0
+    ]
+
     report["findings"] = enriched_findings
 
     report["traceability_summary"] = {
         "total_findings": len(enriched_findings),
         "mapped_findings": len(supported),
         "unsupported_findings": len(unsupported),
+        "mapped_findings_without_associations": len(empty_mappings),
         "expected_associations": expected,
         "covered_associations": covered,
         "missing_associations": missing,
@@ -100,8 +107,10 @@ def generate_enriched_report(
             else None
         ),
         "coverage_scope": (
-            "Supported finding types only. "
-            "Identity category findings are excluded."
+            "All finding types with implemented mapping. "
+            "Coverage measures documented association retrieval, "
+            "not source completeness or analytical confidence. "
+            "Findings without associations contribute no pairs."
         ),
     }
 
