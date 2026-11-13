@@ -147,3 +147,92 @@ def test_enriched_report_preserves_empty_categories():
     assert category["traceability"]["mapping_status"] == "completed"
     assert category["traceability"]["expected_associations"] == 0
     assert category["traceability"]["coverage_ratio"] is None
+
+
+def test_enriched_report_generates_findings_only_once(monkeypatch):
+    """Enriched report must not trigger duplicate finding generation."""
+
+    from identity_threat_intelligence.intelligence.engine import (
+        IntelligenceEngine,
+    )
+
+    original_generate = IntelligenceEngine.generate_findings
+    calls = []
+
+    def tracked_generate(self, *args, **kwargs):
+        calls.append((args, kwargs))
+        return original_generate(self, *args, **kwargs)
+
+    monkeypatch.setattr(
+        IntelligenceEngine,
+        "generate_findings",
+        tracked_generate,
+    )
+
+    report = generate_enriched_report()
+
+    assert len(calls) == 1
+    assert report["total_findings"] == len(report["findings"])
+    assert report["traceability_summary"]["total_findings"] == len(
+        report["findings"]
+    )
+    assert report["total_findings"] == 28
+
+
+
+def test_enriched_report_includes_provenance():
+    """Enriched reports must expose source and execution metadata."""
+
+    report = generate_enriched_report()
+    provenance = report["provenance"]
+
+    assert report["total_findings"] == 28
+    assert report["traceability_summary"]["mapped_findings"] == 28
+
+    assert provenance["generated_at"]
+    assert provenance["source_dataset"]["manifest_status"] == "matched"
+    assert len(provenance["source_dataset"]["sha256"]) == 64
+    assert len(provenance["taxonomy_sha256"]) == 3
+
+    assert provenance["database"]["exists"] is True
+    assert provenance["database"]["source_lineage_verified"] is False
+
+    assert provenance["generation_parameters"] == {
+        "cooccurrence_limit": 10,
+        "similarity_limit": 10,
+        "min_shared": 2,
+    }
+
+
+def test_enriched_report_preserves_custom_generation_parameters(
+    monkeypatch,
+):
+    """Custom report parameters must be preserved in provenance."""
+
+    from identity_threat_intelligence.intelligence import enrichment
+
+    captured = {}
+
+    def fake_provenance(**kwargs):
+        captured.update(kwargs)
+        return {"generation_parameters": kwargs}
+
+    monkeypatch.setattr(
+        enrichment,
+        "generate_report_provenance",
+        fake_provenance,
+    )
+
+    report = enrichment.generate_enriched_report(
+        cooccurrence_limit=5,
+        similarity_limit=7,
+        min_shared=3,
+    )
+
+    assert captured == {
+        "cooccurrence_limit": 5,
+        "similarity_limit": 7,
+        "min_shared": 3,
+    }
+
+    assert report["provenance"]["generation_parameters"] == captured

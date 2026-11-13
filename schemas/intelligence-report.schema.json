@@ -1,0 +1,373 @@
+
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/identity-threat-intelligence/schemas/intelligence-report.schema.json",
+  "title": "Identity Threat Intelligence Enriched Report",
+  "description": "Structural contract for enriched intelligence reports.",
+  "type": "object",
+  "required": [
+    "project",
+    "report_type",
+    "version",
+    "schema_version",
+    "total_findings",
+    "finding_counts",
+    "findings",
+    "methodology",
+    "limitations",
+    "traceability_summary",
+    "provenance"
+  ],
+  "properties": {
+    "project": {
+      "const": "Identity Threat Intelligence Analytics Platform"
+    },
+    "report_type": {
+      "const": "Intelligence Findings Report"
+    },
+    "version": {
+      "const": "1.0"
+    },
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "total_findings": {
+      "$ref": "#/$defs/nonNegativeInteger"
+    },
+    "finding_counts": {
+      "type": "object",
+      "required": [
+        "technique_cooccurrence",
+        "identity_category",
+        "actor_similarity"
+      ],
+      "properties": {
+        "technique_cooccurrence": {"$ref": "#/$defs/nonNegativeInteger"},
+        "identity_category": {"$ref": "#/$defs/nonNegativeInteger"},
+        "actor_similarity": {"$ref": "#/$defs/nonNegativeInteger"}
+      }
+    },
+    "findings": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/finding"}
+    },
+    "methodology": {
+      "type": "string"
+    },
+    "limitations": {
+      "$ref": "#/$defs/stringArray"
+    },
+    "traceability_summary": {
+      "$ref": "#/$defs/traceabilitySummary"
+    },
+    "provenance": {
+      "$ref": "#/$defs/provenance"
+    }
+  },
+  "$defs": {
+    "nonNegativeInteger": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "ratio": {
+      "type": ["number", "null"],
+      "minimum": 0,
+      "maximum": 1
+    },
+    "stringArray": {
+      "type": "array",
+      "items": {"type": "string"}
+    },
+    "evidenceRecord": {
+      "type": "object",
+      "required": [
+        "relationship_db_id",
+        "relationship_stix_id",
+        "actor",
+        "technique",
+        "description",
+        "external_references",
+        "source"
+      ],
+      "properties": {
+        "relationship_db_id": {
+          "type": "integer"
+        },
+        "relationship_stix_id": {
+          "type": "string",
+          "pattern": "^relationship--"
+        },
+        "actor": {
+          "type": "object",
+          "required": ["attack_id", "name", "stix_id"],
+          "properties": {
+            "attack_id": {"type": "string"},
+            "name": {"type": "string"},
+            "stix_id": {"type": "string"}
+          }
+        },
+        "technique": {
+          "type": "object",
+          "required": ["attack_id", "name", "url"],
+          "properties": {
+            "attack_id": {"type": "string"},
+            "name": {"type": "string"},
+            "url": {"type": "string"}
+          }
+        },
+        "description": {
+          "type": "string"
+        },
+        "external_references": {
+          "type": "array",
+          "items": {"type": "object"}
+        },
+        "source": {
+          "type": "string"
+        }
+      }
+    },
+    "traceability": {
+      "type": "object",
+      "required": [
+        "finding_id",
+        "finding_type",
+        "mapping_status",
+        "expected_associations",
+        "covered_associations",
+        "missing_associations",
+        "coverage_ratio",
+        "evidence_records",
+        "missing_pairs"
+      ],
+      "properties": {
+        "finding_id": {"type": "string"},
+        "finding_type": {"type": "string"},
+        "mapping_status": {
+          "const": "completed"
+        },
+        "expected_associations": {
+          "$ref": "#/$defs/nonNegativeInteger"
+        },
+        "covered_associations": {
+          "$ref": "#/$defs/nonNegativeInteger"
+        },
+        "missing_associations": {
+          "$ref": "#/$defs/nonNegativeInteger"
+        },
+        "coverage_ratio": {
+          "$ref": "#/$defs/ratio"
+        },
+        "evidence_records": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/evidenceRecord"}
+        },
+        "missing_pairs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["actor_id", "technique_id"],
+            "properties": {
+              "actor_id": {"type": "string"},
+              "technique_id": {"type": "string"}
+            }
+          }
+        },
+        "category_id": {"type": "string"},
+        "category_name": {"type": "string"},
+        "category_description": {"type": "string"},
+        "actor_ids": {"$ref": "#/$defs/stringArray"},
+        "technique_ids": {"$ref": "#/$defs/stringArray"},
+        "actor_count": {"$ref": "#/$defs/nonNegativeInteger"},
+        "technique_count": {"$ref": "#/$defs/nonNegativeInteger"},
+        "technique_mappings": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["technique_id", "rationale"],
+            "properties": {
+              "technique_id": {"type": "string"},
+              "rationale": {"type": "string"}
+            }
+          }
+        },
+        "techniques_without_actors": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "methodology": {"type": "string"}
+      }
+    },
+    "finding": {
+      "type": "object",
+      "required": [
+        "finding_id",
+        "finding_type",
+        "title",
+        "summary",
+        "analytical_context",
+        "techniques",
+        "actors",
+        "metrics",
+        "evidence",
+        "limitations",
+        "recommended_actions",
+        "traceability"
+      ],
+      "properties": {
+        "finding_id": {"type": "string"},
+        "finding_type": {
+          "enum": [
+            "technique_cooccurrence",
+            "identity_category",
+            "actor_similarity"
+          ]
+        },
+        "title": {"type": "string"},
+        "summary": {"type": "string"},
+        "analytical_context": {"type": "string"},
+        "techniques": {"$ref": "#/$defs/stringArray"},
+        "actors": {"$ref": "#/$defs/stringArray"},
+        "metrics": {"type": "object"},
+        "evidence": {
+          "type": "array",
+          "items": {"type": "object"}
+        },
+        "limitations": {"$ref": "#/$defs/stringArray"},
+        "recommended_actions": {"$ref": "#/$defs/stringArray"},
+        "traceability": {"$ref": "#/$defs/traceability"}
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "finding_type": {"const": "identity_category"}
+            },
+            "required": ["finding_type"]
+          },
+          "then": {
+            "properties": {
+              "traceability": {
+                "required": [
+                  "category_id",
+                  "category_name",
+                  "category_description",
+                  "actor_ids",
+                  "technique_ids",
+                  "actor_count",
+                  "technique_count",
+                  "technique_mappings",
+                  "techniques_without_actors",
+                  "methodology"
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    "traceabilitySummary": {
+      "type": "object",
+      "required": [
+        "total_findings",
+        "mapped_findings",
+        "unsupported_findings",
+        "mapped_findings_without_associations",
+        "expected_associations",
+        "covered_associations",
+        "missing_associations",
+        "evidence_records",
+        "coverage_ratio",
+        "coverage_scope"
+      ],
+      "properties": {
+        "total_findings": {"$ref": "#/$defs/nonNegativeInteger"},
+        "mapped_findings": {"$ref": "#/$defs/nonNegativeInteger"},
+        "unsupported_findings": {"$ref": "#/$defs/nonNegativeInteger"},
+        "mapped_findings_without_associations": {"$ref": "#/$defs/nonNegativeInteger"},
+        "expected_associations": {"$ref": "#/$defs/nonNegativeInteger"},
+        "covered_associations": {"$ref": "#/$defs/nonNegativeInteger"},
+        "missing_associations": {"$ref": "#/$defs/nonNegativeInteger"},
+        "evidence_records": {"$ref": "#/$defs/nonNegativeInteger"},
+        "coverage_ratio": {"$ref": "#/$defs/ratio"},
+        "coverage_scope": {"type": "string"}
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "required": [
+        "generated_at",
+        "source_dataset",
+        "taxonomy_sha256",
+        "database",
+        "code",
+        "generation_parameters"
+      ],
+      "properties": {
+        "generated_at": {"type": "string"},
+        "source_dataset": {
+          "type": "object",
+          "required": ["name", "sha256", "manifest_status"],
+          "properties": {
+            "name": {"type": "string"},
+            "sha256": {"type": "string"},
+            "manifest_status": {
+              "enum": ["matched", "mismatched", "missing"]
+            },
+            "manifest_sha256": {"type": ["string", "null"]},
+            "bundle_id_from_manifest": {"type": ["string", "null"]},
+            "manifest_generated_at": {"type": ["string", "null"]}
+          }
+        },
+        "taxonomy_sha256": {
+          "type": "object",
+          "required": [
+            "identity_attack_categories.csv",
+            "identity_technique_categories.csv",
+            "identity_technique_selection.csv"
+          ],
+          "properties": {
+            "identity_attack_categories.csv": {"type": "string"},
+            "identity_technique_categories.csv": {"type": "string"},
+            "identity_technique_selection.csv": {"type": "string"}
+          }
+        },
+        "database": {
+          "type": "object",
+          "required": [
+            "name",
+            "exists",
+            "source_lineage_verified",
+            "lineage_status"
+          ],
+          "properties": {
+            "name": {"type": "string"},
+            "exists": {"type": "boolean"},
+            "source_lineage_verified": {"type": "boolean"},
+            "lineage_status": {"type": "string"}
+          }
+        },
+        "code": {
+          "type": "object",
+          "required": ["revision", "working_tree_dirty"],
+          "properties": {
+            "revision": {"type": ["string", "null"]},
+            "working_tree_dirty": {"type": ["boolean", "null"]}
+          }
+        },
+        "generation_parameters": {
+          "type": "object",
+          "required": [
+            "cooccurrence_limit",
+            "similarity_limit",
+            "min_shared"
+          ],
+          "properties": {
+            "cooccurrence_limit": {"type": "integer"},
+            "similarity_limit": {"type": "integer"},
+            "min_shared": {"type": "integer"}
+          }
+        }
+      }
+    }
+  }
+}

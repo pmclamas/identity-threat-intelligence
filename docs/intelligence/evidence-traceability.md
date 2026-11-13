@@ -267,3 +267,128 @@ The following validation scripts are available:
 - `scripts/validation/validate_source_provenance.py`
 
 Automated regression tests are maintained under `tests/`.
+
+
+## Integrated Report Validation — AR-04
+
+### Purpose
+
+The platform provides an integrated validation mechanism
+for enriched intelligence reports.
+
+The integrated audit combines four independent validation
+layers:
+
+1. JSON Schema Validation
+2. Report Consistency Validation
+3. Evidence Integrity Validation
+4. STIX Source Provenance Validation
+
+The objective is to detect structural inconsistencies,
+incorrect analytical metrics, evidence integrity problems,
+and discrepancies between attached evidence and the
+supplied STIX source bundle.
+
+### Validation Components
+
+| Validation | Module | Purpose |
+|---|---|---|
+| JSON Schema | `report_validation.py` | Validate report structure and schema version |
+| Report Consistency | `report_consistency.py` | Reconcile findings, associations and summary metrics |
+| Evidence Integrity | `evidence_validation.py` | Check evidence identifiers and association consistency |
+| Source Provenance | `provenance_validation.py` | Verify attached evidence against the original STIX bundle |
+
+The orchestration module is:
+
+`src/identity_threat_intelligence/intelligence/integrated_validation.py`
+
+### Execution
+
+Run the integrated audit from the project root with
+the Python virtual environment activated:
+
+```bash
+python3 -m identity_threat_intelligence.intelligence.integrated_validation
+```
+
+The command generates an enriched intelligence report,
+loads the original MITRE ATT&CK STIX bundle, and executes
+all four validation layers.
+
+The bundle is loaded once for the integrated audit.
+
+### Validation Results
+
+Each validation produces one of three statuses:
+
+- `passed`: the validation completed successfully.
+- `failed`: the validation completed but detected a problem.
+- `error`: the validation could not complete successfully.
+
+The overall audit passes only when all four validations
+have status `passed`.
+
+A failed or interrupted validation cannot be treated
+as a successful result.
+
+### Validated Baseline — 2026-11-13
+
+The following results were confirmed:
+
+| Metric | Result |
+|---|---:|
+| Automated tests | 228 passed |
+| Integrated validation checks | 4 passed |
+| Integrated validation failures | 0 |
+| Total intelligence findings | 28 |
+| Findings with implemented evidence mapping | 28 |
+| Evidence occurrences | 396 |
+| Distinct verified STIX relationships | 224 |
+
+These counts describe the validated dataset and default
+report generation parameters.
+
+They are not hardcoded requirements of the validators.
+
+### Reconciliation and Interpretation
+
+Evidence occurrences and unique STIX relationships
+represent different measurements.
+
+The same STIX relationship can support multiple findings.
+
+Similarly, association coverage and evidence record counts
+are not interchangeable.
+
+A documented actor-technique association can be supported
+by more than one STIX relationship.
+
+The Report Consistency Validator verifies internal
+reconciliation without assuming that one evidence record
+always corresponds to exactly one association.
+
+### Validation Limitations
+
+Integrated validation establishes:
+
+- Structural compliance with the report schema
+- Internal consistency of selected report metrics
+- Integrity checks on attached evidence
+- Consistency with the supplied STIX bundle
+
+It does not independently establish:
+
+- The factual accuracy of every ATT&CK claim
+- Incident-level attack execution
+- Causal relationships between techniques
+- Operational collaboration between threat actors
+- Historical ingestion lineage for the SQLite database
+- Completeness of the source intelligence
+
+The integrated audit validates the report against the
+supplied source material and implemented consistency rules.
+
+It does not replace independent intelligence assessment.
+
+Persistent ingestion lineage and refresh integrity
+validation are planned for AR-05.

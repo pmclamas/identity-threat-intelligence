@@ -62,19 +62,12 @@ class IntelligenceEngine:
 
         return findings
 
-    def generate_report(
-        self,
-        cooccurrence_limit: int = 10,
-        similarity_limit: int = 10,
-        min_shared: int = 2,
-    ) -> dict:
-        """Generate a structured report containing all findings."""
 
-        findings = self.generate_findings(
-            cooccurrence_limit=cooccurrence_limit,
-            similarity_limit=similarity_limit,
-            min_shared=min_shared,
-        )
+    def build_report(
+        self,
+        findings: list[IntelligenceFinding],
+    ) -> dict:
+        """Build a structured report from existing findings."""
 
         counts = {
             "technique_cooccurrence": 0,
@@ -114,6 +107,23 @@ class IntelligenceEngine:
                 ),
             ],
         }
+
+    def generate_report(
+        self,
+        cooccurrence_limit: int = 10,
+        similarity_limit: int = 10,
+        min_shared: int = 2,
+    ) -> dict:
+        """Generate findings once and build a structured report."""
+
+        findings = self.generate_findings(
+            cooccurrence_limit=cooccurrence_limit,
+            similarity_limit=similarity_limit,
+            min_shared=min_shared,
+        )
+
+        return self.build_report(findings)
+
 
 
 def main() -> None:

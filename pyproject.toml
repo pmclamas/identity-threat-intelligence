@@ -7,7 +7,9 @@ name = "identity-threat-intelligence"
 version = "0.1.0"
 description = "Identity-focused Cyber Threat Intelligence Analytics Platform"
 requires-python = ">=3.11"
-dependencies = []
+dependencies = [
+    "jsonschema>=4.26,<5",
+]
 
 [tool.setuptools.packages.find]
 where = ["src"]

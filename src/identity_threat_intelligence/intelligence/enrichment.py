@@ -12,7 +12,9 @@ from identity_threat_intelligence.intelligence.evidence_mapping import (
 from identity_threat_intelligence.intelligence.models import (
     IntelligenceFinding,
 )
-
+from identity_threat_intelligence.intelligence.report_provenance import (
+    generate_report_provenance,
+)
 
 def enrich_finding(
     finding: IntelligenceFinding,
@@ -35,17 +37,13 @@ def generate_enriched_report(
 
     engine = IntelligenceEngine()
 
-    report = engine.generate_report(
-        cooccurrence_limit=cooccurrence_limit,
-        similarity_limit=similarity_limit,
-        min_shared=min_shared,
-    )
-
     findings = engine.generate_findings(
         cooccurrence_limit=cooccurrence_limit,
         similarity_limit=similarity_limit,
         min_shared=min_shared,
     )
+
+    report = engine.build_report(findings)
 
     enriched_findings = [
         enrich_finding(finding)
@@ -113,6 +111,14 @@ def generate_enriched_report(
             "Findings without associations contribute no pairs."
         ),
     }
+
+    report["provenance"] = generate_report_provenance(
+        cooccurrence_limit=cooccurrence_limit,
+        similarity_limit=similarity_limit,
+        min_shared=min_shared,
+    )
+
+    report["schema_version"] = "1.0.0"
 
     return report
 
