@@ -46,8 +46,72 @@ def initialize_database() -> None:
     print(f"Database initialized: {DATABASE_FILE}")
 
 
+def import_techniques_from_records(
+    connection: sqlite3.Connection,
+    techniques: list[dict],
+) -> int:
+    """Upsert normalized techniques using a caller-owned connection.
+
+    This function does not commit or close the connection.
+    """
+
+    if not techniques:
+        raise ValueError("The technique dataset is empty.")
+
+    imported = 0
+
+    for technique in techniques:
+        flag = technique["is_subtechnique"]
+
+        if type(flag) is bool:
+            is_subtechnique = int(flag)
+        elif isinstance(flag, str) and flag.lower() in (
+            "true",
+            "false",
+        ):
+            is_subtechnique = int(flag.lower() == "true")
+        else:
+            raise ValueError(
+                "Invalid sub-technique flag for "
+                f"{technique['attack_id']}"
+            )
+
+        connection.execute(
+            """
+            INSERT INTO techniques (
+                attack_id,
+                name,
+                description,
+                tactics,
+                url,
+                is_subtechnique
+            )
+            VALUES (?, ?, ?, ?, ?, ?)
+            ON CONFLICT(attack_id) DO UPDATE SET
+                name = excluded.name,
+                description = excluded.description,
+                tactics = excluded.tactics,
+                url = excluded.url,
+                is_subtechnique = excluded.is_subtechnique
+            """,
+            (
+                technique["attack_id"],
+                technique["name"],
+                technique["description"],
+                technique["tactics"],
+                technique["url"],
+                is_subtechnique,
+            ),
+        )
+
+        imported += 1
+
+    return imported
+
+
 def import_techniques() -> int:
     """Import normalized ATT&CK techniques from the generated CSV."""
+
     if not TECHNIQUES_CSV.exists():
         raise FileNotFoundError(
             f"Technique dataset not found: {TECHNIQUES_CSV}\n"
@@ -62,38 +126,11 @@ def import_techniques() -> int:
     if not techniques:
         raise ValueError("The technique CSV contains no records.")
 
-    imported = 0
-
     with get_connection() as connection:
-        for technique in techniques:
-            connection.execute(
-                """
-                INSERT INTO techniques (
-                    attack_id,
-                    name,
-                    description,
-                    tactics,
-                    url,
-                    is_subtechnique
-                )
-                VALUES (?, ?, ?, ?, ?, ?)
-                ON CONFLICT(attack_id) DO UPDATE SET
-                    name = excluded.name,
-                    description = excluded.description,
-                    tactics = excluded.tactics,
-                    url = excluded.url,
-                    is_subtechnique = excluded.is_subtechnique
-                """,
-                (
-                    technique["attack_id"],
-                    technique["name"],
-                    technique["description"],
-                    technique["tactics"],
-                    technique["url"],
-                    int(technique["is_subtechnique"].lower() == "true"),
-                ),
-            )
-            imported += 1
+        imported = import_techniques_from_records(
+            connection,
+            techniques,
+        )
 
     print(f"Techniques imported or updated: {imported}")
 

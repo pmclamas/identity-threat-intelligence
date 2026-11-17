@@ -2,44 +2,58 @@
 
 ## Overview
 
-The Identity Threat Intelligence Analytics Platform is designed
-to collect, normalize, correlate and analyze cyber threat
-intelligence related to identity-based attacks.
+The Identity Threat Intelligence Analytics Platform is an open-source Cyber Threat Intelligence (CTI) project designed to collect, normalize, correlate, analyze, and report intelligence related to identity-based attacks.
+
+The platform currently uses the MITRE ATT&CK Enterprise STIX dataset as its primary intelligence source.
 
 ## Architecture
 
-The initial architecture consists of the following layers:
+The platform is organized into the following logical layers:
 
 1. CTI Sources
-2. Ingestion
-3. Normalization
+2. Ingestion and Normalization
+3. Data Validation and Provenance
 4. CTI Database
-5. Analytics
-6. Search and Correlation
-7. Intelligence Output
+5. Enrichment and Correlation
+6. Analytics
+7. Intelligence Reporting
+8. API and Dashboard (planned)
 
-## Initial Technology Stack
+The architecture separates source processing, database persistence, analytics, and intelligence reporting.
+
+## Technology Stack
+
+### Implemented
 
 - Python
 - SQLite
-- Pandas
-- MITRE ATT&CK
-- FastAPI
-- Streamlit
+- MITRE ATT&CK STIX
+- Pytest
+- Git / GitHub
+
+### Planned or Under Development
+
+- FastAPI — REST API
+- Streamlit — Interactive analytics dashboard
+
+Additional libraries, including Pandas, may support subsequent data processing and visualization components.
 
 ## Design Principles
 
-- Modular ingestion
-- Source-independent data model
+- Modular ingestion and processing
+- Source-independent CTI data model
 - Normalized CTI entities
 - Explicit relationships between entities
+- Transactional database updates
+- Data integrity and referential consistency
 - Reproducible analysis
-- Analyst-oriented outputs
+- Source provenance and ingestion traceability
+- Analyst-oriented intelligence outputs
+- Test-driven validation
 
 ## Initial CTI Focus
 
-The project initially focuses on identity-related attacks,
-including:
+The platform focuses on identity-related adversary activity, including:
 
 - Valid Accounts
 - Password Spraying
@@ -47,30 +61,156 @@ including:
 - Credentials from Password Stores
 - Phishing for Credentials
 
-## Ingestion Pipeline
+A curated technique selection catalog identifies the ATT&CK techniques included in the initial dataset.
 
-The ingestion pipeline coordinates the following stages:
+## Transactional Ingestion Pipeline
 
-1. Source dataset validation
-2. STIX JSON loading
-3. Identity-related technique extraction
-4. Data validation
-5. CSV normalization and export
-6. SQLite schema initialization
-7. Technique persistence
-8. Database verification
+The ingestion pipeline processes MITRE ATT&CK intelligence using a controlled refresh workflow.
 
-### Execution
+### Stage 1 — Source Snapshots
 
-Run the pipeline from the project root:
+The pipeline:
 
-```bash
-python -m identity_threat_intelligence.pipeline```
+1. Loads the Enterprise ATT&CK STIX dataset.
+2. Calculates the SHA-256 checksum of the exact source bytes parsed.
+3. Loads and validates the identity technique selection catalog.
+4. Calculates the checksum of the exact selection bytes parsed.
+5. Records checksums for the additional taxonomy reference files.
 
-### Current Source
-MITRE ATT&CK Enterprise STIX dataset
-#### Current limitations
-- Source download is performed separately.
-- The initial technique selection is curated.
-- Threat actor, campaign, report and IOC ingestion are not yet implemented.
-- Dataset version tracking is planned for a later interation.
+The selection snapshot is reused across the relevant extraction operations.
+
+The additional taxonomy checksums identify reference file versions; they do not, by themselves, prove that those files participated in technique extraction.
+
+### Stage 2 — Data Preparation
+
+The pipeline prepares the following MITRE ATT&CK entities:
+
+- Identity-related techniques
+- Relevant threat actors
+- Documented actor-technique STIX relationships
+
+Validation includes selected technique coverage, entity identifiers, duplicate detection, and relationship consistency.
+
+Preparation occurs before opening the database for the refresh transaction.
+
+### Stage 3 — Ingestion Provenance
+
+The pipeline prepares metadata containing:
+
+- Source dataset filename and SHA-256
+- Reference taxonomy checksums
+- Git revision
+- Git working-tree status
+- Technique count
+- Threat actor count
+- Relationship count
+
+Successful ingestion metadata is stored in the SQLite `ingestion_runs` table.
+
+### Stage 4 — Transactional SQLite Refresh
+
+The pipeline executes technique, threat actor, relationship, and ingestion history persistence within one SQLite transaction.
+
+The refresh:
+
+1. Starts a transaction.
+2. Checks for obsolete MITRE ATT&CK records.
+3. Inserts or updates the selected entities.
+4. Verifies persisted identifiers and content.
+5. Checks SQLite integrity and foreign key consistency.
+6. Records successful ingestion metadata.
+7. Commits the transaction.
+
+If a stage fails before commit, the transaction is rolled back.
+
+Obsolete MITRE records are not automatically deleted. Their detection blocks the refresh until an explicit reconciliation strategy is defined.
+
+### Stage 5 — Normalized CSV Publication
+
+The normalized technique dataset is written to a temporary CSV file before the database refresh.
+
+After a successful SQLite commit, the CSV is published using `os.replace()`.
+
+This preserves the previous destination file when the database refresh fails.
+
+SQLite transactions and filesystem replacement are not jointly atomic. A publication failure after the database commit is reported explicitly and requires recovery.
+
+### Stage 6 — Validation
+
+The pipeline has been validated using:
+
+- Unit tests
+- Integration tests
+- Temporary SQLite databases
+- Transaction rollback tests
+- Content integrity checks
+- Repeatability and idempotence tests
+- CSV publication and failure-recovery tests
+
+The validated dataset contains:
+
+| Entity | Count |
+|---|---:|
+| Identity techniques | 29 |
+| Relevant threat actors | 89 |
+| Documented STIX relationships | 224 |
+
+The November 17, 2026 validation baseline consists of 301 passing automated tests.
+
+## Database Initialization and Migrations
+
+Database initialization and schema migration are separate operations from the transactional refresh.
+
+The implemented migrations include:
+
+- `001_mitre_enrichment`
+- `002_ingestion_provenance`
+
+The ingestion pipeline requires an existing, appropriately migrated SQLite database.
+
+A consistent backup and integrity validation should be performed before applying schema migrations to an existing database.
+
+## Execution
+
+After the database has been initialized and migrated, run the pipeline from the project root with the Python environment configured:
+
+python3 -m identity_threat_intelligence.pipeline
+
+The command executes the transactional refresh and publishes the normalized CSV.
+
+It does not automatically initialize the database schema or apply pending migrations.
+
+## Intelligence and Analytics
+
+The SQLite intelligence dataset supports analyses including:
+
+- Threat actor activity across identity techniques
+- Shared techniques between adversary groups
+- Technique co-occurrence
+- Actor similarity
+- Intelligence findings and evidence traceability
+
+The intelligence reporting layer produces structured outputs and performs evidence integrity and STIX provenance validation.
+
+Report generation remains separate from database ingestion.
+
+## Current Limitations
+
+- ATT&CK source acquisition is performed separately.
+- The identity technique selection is curated.
+- Refreshes reject obsolete MITRE records; automated reconciliation is not implemented.
+- Campaign, IOC, and additional external CTI source ingestion remain outside the current ingestion workflow.
+- CSV publication and SQLite commit do not share a single atomic transaction.
+- Recovery after a failed CSV publication requires controlled reexecution.
+- Ingestion provenance records document successful refreshes but do not independently prove every aspect of historical database lineage.
+- Intelligence report provenance is not yet automatically reconciled with the persistent `ingestion_runs` history.
+- API and interactive dashboard development remain future project stages.
+
+## Related Documentation
+
+- `docs/architecture/data-model.md`
+- `docs/architecture/threat-intelligence-enrichment.md`
+- `docs/datasets/data-provenance.md`
+- `docs/intelligence/evidence-traceability.md`
+- `docs/intelligence/report-validation.md`
+- `docs/architecture/transactional-ingestion.md`

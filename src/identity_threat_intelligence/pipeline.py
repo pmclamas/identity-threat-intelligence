@@ -1,28 +1,25 @@
 """Orchestrate the Identity Threat Intelligence ingestion pipeline."""
 
 import logging
-import sqlite3
+from contextlib import closing
 
 from identity_threat_intelligence.database.database import (
     DATABASE_FILE,
-    import_techniques,
-    initialize_database,
+    get_connection,
+)
+from identity_threat_intelligence.ingestion.atomic_refresh import (
+    execute_atomic_refresh,
+)
+from identity_threat_intelligence.ingestion.refresh_inputs import (
+    prepare_refresh_inputs,
 )
 from identity_threat_intelligence.ingestion.mitre_attack import (
-    INPUT_FILE,
     OUTPUT_FILE,
-    extract_techniques,
-    load_attack_data,
-    save_techniques,
 )
-from identity_threat_intelligence.validation.techniques import (
-    validate_techniques,
-)
-from identity_threat_intelligence.database.migrate import (
-    apply_migrations,
-)
-from identity_threat_intelligence.enrichment.persistence import (
-    run_enrichment,
+from identity_threat_intelligence.ingestion.csv_publication import (
+    stage_techniques_csv,
+    publish_staged_csv,
+    discard_staged_csv,
 )
 
 logging.basicConfig(
@@ -35,78 +32,84 @@ logger = logging.getLogger(__name__)
 
 
 def run_pipeline() -> None:
-    """Execute the complete ATT&CK ingestion pipeline."""
+    """Execute the transactional ATT&CK ingestion pipeline."""
 
     logger.info("Starting Identity Threat Intelligence pipeline.")
 
-    # Stage 1: Check the source dataset.
-    if not INPUT_FILE.exists():
+    ingestion_id = run_refresh_pipeline()
+
+    logger.info(
+        "Pipeline completed successfully. Ingestion ID: %s",
+        ingestion_id,
+    )
+
+
+def run_refresh_pipeline() -> int:
+    """Refresh ATT&CK data and publish the normalized CSV.
+
+    The SQLite refresh is atomic. CSV publication happens after
+    commit and is not part of the SQLite transaction.
+    """
+
+    logger.info("Preparing ATT&CK refresh inputs.")
+
+    prepared, metadata = prepare_refresh_inputs()
+
+    if not DATABASE_FILE.is_file():
         raise FileNotFoundError(
-            f"ATT&CK dataset not found: {INPUT_FILE}. "
-            "Download the Enterprise ATT&CK dataset first."
-        )
-
-    logger.info("Loading MITRE ATT&CK dataset.")
-
-    # Stage 2: Load the source data.
-    bundle = load_attack_data(INPUT_FILE)
-    objects = bundle.get("objects", [])
-
-    if not objects:
-        raise ValueError("The ATT&CK bundle contains no objects.")
-
-    logger.info("Loaded %s STIX objects.", len(objects))
-
-    # Stage 3: Extract identity-related techniques.
-    techniques = extract_techniques(bundle)
-
-    logger.info(
-        "Extracted %s identity-related techniques.",
-        len(techniques),
-    )
-
-    # Stage 4: Validate the normalized records.
-    validate_techniques(techniques)
-
-    logger.info("Technique validation passed.")
-
-    # Stage 5: Save the normalized dataset.
-    save_techniques(techniques, OUTPUT_FILE)
-
-    logger.info("Normalized dataset saved to %s.", OUTPUT_FILE)
-
-    # Stage 6: Initialize the database schema.
-    initialize_database()
-
-    # Stage 7: Persist the normalized techniques.
-    imported = import_techniques()
-
-    # Stage 8: Verify the database contents.
-    with sqlite3.connect(DATABASE_FILE) as connection:
-        database_count = connection.execute(
-            "SELECT COUNT(*) FROM techniques"
-        ).fetchone()[0]
-
-    if database_count < imported:
-        raise RuntimeError(
-            "Database verification failed: "
-            "fewer techniques are stored than expected."
+            f"Refresh database not found: {DATABASE_FILE}. "
+            "Initialize and migrate the database separately."
         )
 
     logger.info(
-        "Database verification passed: %s techniques stored.",
-        database_count,
+        "Prepared refresh: %s techniques, %s actors, %s relationships.",
+        metadata["technique_count"],
+        metadata["actor_count"],
+        metadata["relationship_count"],
     )
-    # Stage 9: Apply database migrations.
-    logger.info("Applying database migrations.")
-    apply_migrations()
 
-    # Stage 10: Enrich threat intelligence data.
-    logger.info("Starting threat intelligence enrichment.")
-    run_enrichment()
+    staged_csv = stage_techniques_csv(
+        prepared["techniques"],
+        OUTPUT_FILE,
+    )
 
-    logger.info("Threat intelligence enrichment completed.")
-    logger.info("Pipeline completed successfully.")
+    try:
+        with closing(get_connection()) as connection:
+            ingestion_id = execute_atomic_refresh(
+                connection,
+                prepared,
+                metadata,
+            )
+
+        logger.info(
+            "ATT&CK refresh committed. Ingestion ID: %s",
+            ingestion_id,
+        )
+
+        try:
+            publish_staged_csv(
+                staged_csv,
+                OUTPUT_FILE,
+            )
+        except OSError as exc:
+            raise RuntimeError(
+                "SQLite refresh committed successfully "
+                f"(ingestion ID: {ingestion_id}), "
+                "but CSV publication failed. "
+                "Database and CSV may be inconsistent; "
+                "recovery is required."
+            ) from exc
+
+        logger.info(
+            "Normalized CSV published to %s.",
+            OUTPUT_FILE,
+        )
+
+        return ingestion_id
+
+    finally:
+        discard_staged_csv(staged_csv)
+
 
 def main() -> None:
     """Run the pipeline and report failures."""

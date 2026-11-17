@@ -34,16 +34,25 @@ Raw data is excluded from Git version control.
 
 ## Data Processing
 
-The ingestion pipeline:
+The transactional ingestion pipeline:
 
-1. Loads the MITRE ATT&CK Enterprise STIX bundle.
-2. Reads the project's curated identity technique catalog.
-3. Identifies matching ATT&CK attack-pattern objects.
-4. Excludes revoked and deprecated techniques.
-5. Extracts relevant fields.
-6. Validates the normalized records.
-7. Exports the results to CSV.
-8. Imports the records into SQLite.
+1. Loads the MITRE ATT&CK Enterprise STIX bundle and calculates the SHA-256 checksum of the exact bytes parsed.
+2. Loads and validates the curated identity technique selection catalog from a consistent snapshot.
+3. Records checksums for the additional taxonomy reference files.
+4. Extracts selected, active ATT&CK techniques.
+5. Extracts relevant threat actors and documented actor-technique STIX relationships.
+6. Validates normalized entities, identifiers, and relationships.
+7. Prepares ingestion provenance metadata.
+8. Stages the normalized technique CSV in a temporary file.
+9. Executes the MITRE data refresh and provenance recording in one SQLite transaction.
+10. Verifies persisted content, referential integrity, and database integrity before commit.
+11. Publishes the normalized CSV after a successful SQLite commit.
+
+Database schema initialization and migrations are performed separately from the transactional ingestion workflow.
+
+The pipeline rejects obsolete MITRE records instead of deleting them automatically.
+
+SQLite commit and CSV publication are not jointly atomic. A failure after database commit may require controlled reexecution.
 
 ## Curated Technique Catalog
 
@@ -108,6 +117,64 @@ match the checksum recorded in the manifest.
 
 It does not prove that the SQLite database was populated
 from that exact file.
+
+## Persistent Ingestion Provenance
+
+AR-05 introduced persistent ingestion metadata through the SQLite `ingestion_runs` table, created by migration `002_ingestion_provenance`.
+
+Each successful transactional refresh records:
+
+- Ingestion identifier
+- Completion timestamp
+- Source dataset filename
+- Source dataset SHA-256 checksum
+- SHA-256 checksums for the three taxonomy reference files
+- Git revision, when available
+- Git working-tree dirty status, when available
+- Number of techniques processed
+- Number of threat actors processed
+- Number of actor-technique relationships processed
+
+The ingestion record is inserted within the same SQLite transaction as the MITRE entities.
+
+If the transaction fails before commit, the ingestion metadata and the associated MITRE changes are rolled back together.
+
+A successful reexecution adds another ingestion history record while preserving entity idempotence.
+
+### Initial Operational Validation
+
+On November 17, 2026, the first refresh using the transactional ingestion pipeline completed successfully.
+
+The validated database contained:
+
+| Entity | Count |
+|---|---:|
+| Identity techniques | 29 |
+| Relevant threat actors | 89 |
+| Documented STIX relationships | 224 |
+| Successful ingestion records | 1 |
+
+The ingestion was recorded with ID `1`.
+
+The stored source and taxonomy checksums matched the corresponding files during post-refresh validation.
+
+SQLite integrity validation returned `ok`, with zero foreign key violations.
+
+The recorded Git working-tree status was dirty. Consequently, the stored Git revision alone is insufficient to reproduce the exact uncommitted code used for that execution.
+
+### Scope of Ingestion Provenance
+
+Persistent ingestion metadata provides an auditable history of successful MITRE refresh operations.
+
+It does not independently establish:
+
+- A complete historical snapshot of every database table
+- A cryptographic digest of the resulting database state
+- Historical reconstruction of uncommitted source code
+- The correctness of the original MITRE ATT&CK intelligence
+- Automatic linkage between an intelligence report and a specific ingestion run
+
+The additional taxonomy file checksums identify reference file versions. They do not, by themselves, demonstrate that those files participated in technique extraction.
 
 ## Report Provenance Metadata
 
@@ -192,31 +259,44 @@ claim documented by MITRE ATT&CK.
 
 ## Provenance Limitations
 
-The current implementation does not persist a complete ingestion
-lineage record linking each database refresh to:
+The platform implements several complementary provenance mechanisms.
 
-- The exact STIX source checksum
-- The taxonomy reference checksums
-- The ingestion execution timestamp
-- The ingestion software revision
-- The database state produced by that ingestion
+### Source Manifest Verification
 
-Consequently, a report with a matching source manifest
-and validated STIX evidence must not be interpreted as
-proof that the entire SQLite database was generated from
-the currently available source file.
+Source manifest verification compares the current MITRE ATT&CK dataset checksum with the checksum recorded in the saved source manifest.
 
-The provenance checks establish different properties:
+A match confirms checksum consistency between those two representations.
 
-1. Source checksum matching verifies consistency with the
-   saved source manifest.
-2. Evidence source validation verifies consistency of attached
-   evidence with the supplied STIX bundle.
-3. Database ingestion lineage remains unverified until
-   persistent ingestion metadata is implemented.
+It does not independently establish how the database was populated.
 
-Persistent ingestion lineage and refresh integrity verification
-are planned for AR-05.
+### Evidence Source Validation
+
+Evidence source validation verifies that attached intelligence evidence is consistent with the supplied STIX bundle.
+
+It does not independently establish the factual accuracy of the underlying intelligence claims.
+
+### Persistent Ingestion History
+
+The `ingestion_runs` table records successful MITRE data refreshes, including source checksums, taxonomy checksums, execution timestamps, code revision metadata, and entity counts.
+
+The refresh mechanism also validates the content of persisted MITRE entities before commit.
+
+However, this historical record does not include a complete snapshot or cryptographic digest of the resulting database state.
+
+### Report-to-Ingestion Lineage
+
+Automatic reconciliation between intelligence report provenance and the persistent ingestion history has not yet been implemented.
+
+The current report provenance generator continues to report:
+
+- `source_lineage_verified: false`
+- `lineage_status: not_recorded`
+
+These fields describe the current limitations of the report provenance implementation. They do not indicate that the `ingestion_runs` table is absent.
+
+Therefore, a report with matching source checksums and validated STIX evidence must not automatically be interpreted as proof that its underlying database state was produced by a particular recorded ingestion.
+
+Linking report generation to a verified ingestion record remains future work.
 
 ## Licensing and Attribution
 

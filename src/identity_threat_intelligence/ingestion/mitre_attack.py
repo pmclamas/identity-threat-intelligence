@@ -50,10 +50,14 @@ def get_attack_url(obj: dict) -> str:
     return ""
 
 
-def extract_techniques(bundle: dict) -> list[dict]:
+def extract_techniques(
+    bundle: dict,
+    selection: dict[str, dict[str, str]] | None = None,
+) -> list[dict]:
     """Extract selected, active identity-related ATT&CK techniques."""
 
-    selection = load_technique_selection()
+    if selection is None:
+        selection = load_technique_selection()
 
     techniques = []
 

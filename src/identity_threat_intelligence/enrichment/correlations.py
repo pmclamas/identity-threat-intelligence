@@ -14,12 +14,24 @@ from identity_threat_intelligence.ingestion.mitre_attack import (
 
 def extract_actor_technique_relationships(
     bundle: dict,
+    selection: dict[str, dict[str, str]] | None = None,
 ) -> list[dict]:
     """Extract documented group-to-technique ATT&CK relationships."""
 
     actors = extract_threat_actors(bundle)
 
-    techniques = extract_techniques(bundle)
+    if selection is None:
+        techniques = extract_techniques(bundle)
+    else:
+        techniques = extract_techniques(
+            bundle,
+            selection=selection,
+        )
+
+    actor_stix_ids = {
+        actor["stix_id"]: actor
+        for actor in actors
+    }
 
     actor_stix_ids = {
         actor["stix_id"]: actor

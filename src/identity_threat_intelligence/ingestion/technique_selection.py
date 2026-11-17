@@ -3,6 +3,8 @@
 import csv
 import re
 from pathlib import Path
+import hashlib
+import io
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[3]
@@ -23,24 +25,16 @@ REQUIRED_COLUMNS = {
 ATTACK_ID_PATTERN = re.compile(r"^T\d{4}(?:\.\d{3})?$")
 
 
-def load_technique_selection(
-    file_path: Path = SELECTION_FILE,
+def parse_technique_selection(
+    source_bytes: bytes,
 ) -> dict[str, dict[str, str]]:
-    """Load the curated list of identity-related ATT&CK techniques."""
-
-    if not file_path.is_file():
-        raise FileNotFoundError(
-            f"Technique selection catalog not found: {file_path}"
-        )
+    """Parse and validate a technique selection from source bytes."""
 
     selection = {}
 
-    with file_path.open(
-        "r",
-        encoding="utf-8-sig",
-        newline="",
-    ) as file:
+    text = source_bytes.decode("utf-8-sig")
 
+    with io.StringIO(text, newline="") as file:
         reader = csv.DictReader(file)
 
         if reader.fieldnames is None:
@@ -54,7 +48,6 @@ def load_technique_selection(
             )
 
         for row_number, row in enumerate(reader, start=2):
-
             if None in row:
                 raise ValueError(
                     f"Unexpected extra columns at row {row_number}."
@@ -71,7 +64,8 @@ def load_technique_selection(
 
             if not ATTACK_ID_PATTERN.fullmatch(attack_id):
                 raise ValueError(
-                    f"Invalid ATT&CK ID at row {row_number}: {attack_id}"
+                    f"Invalid ATT&CK ID at row {row_number}: "
+                    f"{attack_id}"
                 )
 
             if not category or not rationale:
@@ -90,6 +84,39 @@ def load_technique_selection(
             }
 
     if not selection:
-        raise ValueError("Technique selection catalog contains no entries.")
+        raise ValueError(
+            "Technique selection catalog contains no entries."
+        )
+
+    return selection
+
+
+def load_technique_selection_snapshot(
+    file_path: Path = SELECTION_FILE,
+) -> tuple[dict[str, dict[str, str]], str]:
+    """Load and hash the exact catalog bytes used for parsing."""
+
+    if not file_path.is_file():
+        raise FileNotFoundError(
+            f"Technique selection catalog not found: {file_path}"
+        )
+
+    source_bytes = file_path.read_bytes()
+
+    source_sha256 = hashlib.sha256(
+        source_bytes
+    ).hexdigest()
+
+    selection = parse_technique_selection(source_bytes)
+
+    return selection, source_sha256
+
+
+def load_technique_selection(
+    file_path: Path = SELECTION_FILE,
+) -> dict[str, dict[str, str]]:
+    """Load the curated identity ATT&CK technique selection."""
+
+    selection, _ = load_technique_selection_snapshot(file_path)
 
     return selection

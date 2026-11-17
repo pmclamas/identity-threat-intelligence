@@ -382,7 +382,7 @@ It does not independently establish:
 - Incident-level attack execution
 - Causal relationships between techniques
 - Operational collaboration between threat actors
-- Historical ingestion lineage for the SQLite database
+- Automatic verification of report-to-ingestion lineage against persistent SQLite ingestion history
 - Completeness of the source intelligence
 
 The integrated audit validates the report against the
@@ -390,5 +390,17 @@ supplied source material and implemented consistency rules.
 
 It does not replace independent intelligence assessment.
 
-Persistent ingestion lineage and refresh integrity
-validation are planned for AR-05.
+AR-05 introduced persistent ingestion history and transactional
+MITRE ATT&CK refresh integrity validation.
+
+Successful ingestion metadata is stored in the SQLite `ingestion_runs`
+table, including source checksums, taxonomy checksums, execution
+metadata, and entity counts.
+
+However, the integrated report validator does not automatically
+reconcile report provenance with a specific recorded ingestion.
+Complete historical database-state verification also remains
+outside the current implementation.
+
+See `docs/architecture/transactional-ingestion.md` for the
+refresh architecture and its limitations.

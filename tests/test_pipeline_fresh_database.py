@@ -1,5 +1,9 @@
 """Integration test for a fresh, isolated pipeline database."""
 
+import csv
+
+import pytest
+
 import hashlib
 import importlib
 import sqlite3
@@ -7,6 +11,7 @@ import sqlite3
 from identity_threat_intelligence.database import database
 from identity_threat_intelligence.database import migrate
 from identity_threat_intelligence.enrichment import persistence
+from identity_threat_intelligence.ingestion.mitre_attack import INPUT_FILE
 
 
 def file_sha256(path):
@@ -26,6 +31,7 @@ def get_database_counts(path):
                 "threat_actors",
                 "mitre_actor_technique_relationships",
                 "schema_migrations",
+                "ingestion_runs",
             )
         }
 
@@ -41,7 +47,7 @@ def get_database_counts(path):
 
 
 def test_fresh_database_pipeline(tmp_path, monkeypatch):
-    """Initialize and rerun the pipeline without touching production data."""
+    """Refresh an isolated, migrated database without touching production."""
 
     pipeline = importlib.import_module(
         "identity_threat_intelligence.pipeline"
@@ -53,7 +59,7 @@ def test_fresh_database_pipeline(tmp_path, monkeypatch):
     production_db = database.DATABASE_FILE
     production_csv = database.TECHNIQUES_CSV
 
-    assert pipeline.INPUT_FILE.is_file(), (
+    assert INPUT_FILE.is_file(), (
         "The local ATT&CK STIX source is required for this test."
     )
 
@@ -69,7 +75,7 @@ def test_fresh_database_pipeline(tmp_path, monkeypatch):
         else None
     )
 
-    # Redirect every identified database write path.
+    # Redirect database operations to an isolated temporary path.
     monkeypatch.setattr(
         database, "DATABASE_FILE", temporary_db
     )
@@ -77,49 +83,69 @@ def test_fresh_database_pipeline(tmp_path, monkeypatch):
         migrate, "DATABASE_FILE", temporary_db
     )
     monkeypatch.setattr(
-        persistence, "DATABASE_FILE", temporary_db
-    )
-    monkeypatch.setattr(
         pipeline, "DATABASE_FILE", temporary_db
     )
-
-    # Redirect the generated CSV and subsequent import.
     monkeypatch.setattr(
-        database, "TECHNIQUES_CSV", temporary_csv
-    )
-    monkeypatch.setattr(
-        pipeline, "OUTPUT_FILE", temporary_csv
+        pipeline, "OUTPUT_FILE", temporary_csv, raising=False,
     )
 
     assert not temporary_db.exists()
-    assert not temporary_csv.exists()
 
-    # First execution: fresh initialization.
-    pipeline.run_pipeline()
+    # Bootstrap is deliberately separate from the refresh.
+    database.initialize_database()
+    migrate.apply_migrations()
 
     assert temporary_db.is_file()
+
+    initial_counts = get_database_counts(temporary_db)
+
+    assert initial_counts["techniques"] == 0
+    assert initial_counts["threat_actors"] == 0
+    assert initial_counts[
+        "mitre_actor_technique_relationships"
+    ] == 0
+    assert initial_counts["ingestion_runs"] == 0
+    assert initial_counts["schema_migrations"] == 2
+
+    # First execution: transactional ingestion.
+    pipeline.run_pipeline()
+
     assert temporary_csv.is_file()
+    assert temporary_csv != production_csv
 
     first_counts = get_database_counts(temporary_db)
 
     assert first_counts["techniques"] == 29
     assert first_counts["threat_actors"] == 89
-    assert (
-        first_counts["mitre_actor_technique_relationships"]
-        == 224
-    )
-    assert first_counts["schema_migrations"] > 0
+    assert first_counts[
+        "mitre_actor_technique_relationships"
+    ] == 224
+
+    assert first_counts["schema_migrations"] == 2
+    assert first_counts["ingestion_runs"] == 1
     assert first_counts["integrity"] == "ok"
     assert first_counts["foreign_keys"] == []
 
-    # Second execution: check repeatability/idempotence.
+    # Second execution: entities must remain idempotent.
     pipeline.run_pipeline()
+
+    assert temporary_csv.is_file()
 
     second_counts = get_database_counts(temporary_db)
 
-    assert second_counts == first_counts
+    for table in (
+        "techniques",
+        "threat_actors",
+        "mitre_actor_technique_relationships",
+        "schema_migrations",
+    ):
+        assert second_counts[table] == first_counts[table]
 
-    # Verify that existing project artifacts were not changed.
+    assert second_counts["ingestion_runs"] == 2
+    assert second_counts["integrity"] == "ok"
+    assert second_counts["foreign_keys"] == []
+
+    # Existing production artifacts must remain unchanged.
     if original_db_hash is None:
         assert not production_db.exists()
     else:
@@ -129,4 +155,113 @@ def test_fresh_database_pipeline(tmp_path, monkeypatch):
         assert not production_csv.exists()
     else:
         assert file_sha256(production_csv) == original_csv_hash
- 
+
+
+def test_pipeline_recovers_after_csv_publication_failure(
+    tmp_path, monkeypatch
+):
+    """A rerun must recover CSV publication after a committed refresh."""
+
+    pipeline = importlib.import_module(
+        "identity_threat_intelligence.pipeline"
+    )
+
+    temporary_db = tmp_path / "recovery.db"
+    temporary_csv = tmp_path / "identity_techniques.csv"
+
+    temporary_csv.write_text(
+        "previous-version",
+        encoding="utf-8",
+    )
+
+    # Ensure every database and CSV write uses temporary paths.
+    monkeypatch.setattr(
+        database, "DATABASE_FILE", temporary_db
+    )
+    monkeypatch.setattr(
+        migrate, "DATABASE_FILE", temporary_db
+    )
+    monkeypatch.setattr(
+        pipeline, "DATABASE_FILE", temporary_db
+    )
+    monkeypatch.setattr(
+        pipeline, "OUTPUT_FILE", temporary_csv
+    )
+
+    database.initialize_database()
+    migrate.apply_migrations()
+
+    original_publish = pipeline.publish_staged_csv
+    publication_attempts = 0
+
+    def fail_once(staged, destination):
+        nonlocal publication_attempts
+        publication_attempts += 1
+
+        if publication_attempts == 1:
+            raise OSError("Simulated publication failure")
+
+        return original_publish(staged, destination)
+
+    monkeypatch.setattr(
+        pipeline,
+        "publish_staged_csv",
+        fail_once,
+    )
+
+    # First execution commits SQLite but fails to publish CSV.
+    with pytest.raises(
+        RuntimeError,
+        match="CSV publication failed",
+    ):
+        pipeline.run_pipeline()
+
+    first_counts = get_database_counts(temporary_db)
+
+    assert first_counts["techniques"] == 29
+    assert first_counts["threat_actors"] == 89
+    assert first_counts[
+        "mitre_actor_technique_relationships"
+    ] == 224
+    assert first_counts["ingestion_runs"] == 1
+
+    assert temporary_csv.read_text(
+        encoding="utf-8"
+    ) == "previous-version"
+
+    assert list(tmp_path.glob("*.tmp")) == []
+
+    # Second execution should refresh idempotently and publish.
+    pipeline.run_pipeline()
+
+    second_counts = get_database_counts(temporary_db)
+
+    for table in (
+        "techniques",
+        "threat_actors",
+        "mitre_actor_technique_relationships",
+        "schema_migrations",
+    ):
+        assert second_counts[table] == first_counts[table]
+
+    assert second_counts["ingestion_runs"] == 2
+    assert second_counts["integrity"] == "ok"
+    assert second_counts["foreign_keys"] == []
+
+    with temporary_csv.open(
+        "r",
+        encoding="utf-8",
+        newline="",
+    ) as file:
+        rows = list(csv.DictReader(file))
+
+    assert len(rows) == 29
+    assert {row["attack_id"] for row in rows} == {
+        row[0]
+        for row in sqlite3.connect(temporary_db).execute(
+            "SELECT attack_id FROM techniques"
+        ).fetchall()
+    }
+
+    assert publication_attempts == 2
+    assert list(tmp_path.glob("*.tmp")) == []

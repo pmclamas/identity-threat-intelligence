@@ -272,15 +272,17 @@ These metadata identify:
 - Git revision and working-tree status
 - Database identity and lineage status
 
-The current implementation does not record complete
-historical database ingestion lineage.
+The platform now records persistent ingestion metadata in the SQLite `ingestion_runs` table.
 
-Consequently, dataset checksum verification and
-STIX evidence verification must not be presented as
-proof that the SQLite database was generated from
-the currently available STIX file.
+This metadata includes source checksums, taxonomy checksums, execution timestamps, code revision information, and entity counts for successful MITRE refreshes.
 
-Persistent ingestion lineage is planned for AR-05.
+However, the current report provenance generator does not automatically query or reconcile these records.
+
+Consequently, report-level source lineage verification remains incomplete.
+
+Dataset checksum verification and STIX evidence validation must not be presented as proof that a particular intelligence report was generated from the database state produced by a specific ingestion run.
+
+Automatic report-to-ingestion lineage verification remains future work.
 
 ## Security and Reliability Considerations
 
@@ -319,8 +321,9 @@ threat assessment.
 
 Planned improvements include:
 
-- Persistent ingestion metadata and refresh integrity
-- Regression validation across dataset updates
+- Automatic reconciliation between report provenance and ingestion history
+- Historical database snapshot and state verification
+- Regression validation across future dataset updates
 - Validation integration with FastAPI
 - Validation status visibility in Streamlit
 - End-to-end integration tests

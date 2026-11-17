@@ -260,7 +260,8 @@ analyst interpretation.
 
 ## Planned Improvements
 
-- Persistent ingestion lineage and dataset refresh validation
+- Automatic reconciliation of report provenance with persistent ingestion history
+- Historical database-state verification across ingestion runs
 - Stronger reproducibility controls across processing stages
 - FastAPI access to intelligence and analytical results
 - Streamlit interface for interactive exploration
