@@ -3,6 +3,9 @@
 import sqlite3
 
 from identity_threat_intelligence.database.database import DATABASE_FILE
+from identity_threat_intelligence.database.readonly import (
+    open_readonly_connection,
+)
 
 
 def get_database_connection() -> sqlite3.Connection:
@@ -26,7 +29,7 @@ def get_database_connection() -> sqlite3.Connection:
 def get_overview_metrics() -> dict:
     """Calculate general metrics for the identity CTI dataset."""
 
-    with get_database_connection() as connection:
+    with open_readonly_connection() as connection:
 
         total_techniques = connection.execute(
             """

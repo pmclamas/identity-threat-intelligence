@@ -1,3 +1,4 @@
+
 [build-system]
 requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
@@ -9,6 +10,14 @@ description = "Identity-focused Cyber Threat Intelligence Analytics Platform"
 requires-python = ">=3.11"
 dependencies = [
     "jsonschema>=4.26,<5",
+    "fastapi==0.164.0",
+    "uvicorn==0.54.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest==9.1.1",
+    "httpx2>=2.0,<3",
 ]
 
 [tool.setuptools.packages.find]

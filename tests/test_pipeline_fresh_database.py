@@ -12,6 +12,7 @@ from identity_threat_intelligence.database import database
 from identity_threat_intelligence.database import migrate
 from identity_threat_intelligence.enrichment import persistence
 from identity_threat_intelligence.ingestion.mitre_attack import INPUT_FILE
+from contextlib import closing
 
 
 def file_sha256(path):
@@ -21,7 +22,7 @@ def file_sha256(path):
 
 def get_database_counts(path):
     """Read entity counts and integrity results from SQLite."""
-    with sqlite3.connect(path) as connection:
+    with closing(sqlite3.connect(path)) as connection:
         counts = {
             table: connection.execute(
                 f"SELECT COUNT(*) FROM {table}"
@@ -256,12 +257,21 @@ def test_pipeline_recovers_after_csv_publication_failure(
         rows = list(csv.DictReader(file))
 
     assert len(rows) == 29
-    assert {row["attack_id"] for row in rows} == {
-        row[0]
-        for row in sqlite3.connect(temporary_db).execute(
-            "SELECT attack_id FROM techniques"
-        ).fetchall()
+
+    with closing(sqlite3.connect(temporary_db)) as connection:
+        database_technique_ids = {
+            row[0]
+            for row in connection.execute(
+                "SELECT attack_id FROM techniques"
+            ).fetchall()
+        }
+
+    csv_technique_ids = {
+        row["attack_id"]
+        for row in rows
     }
+
+    assert csv_technique_ids == database_technique_ids
 
     assert publication_attempts == 2
     assert list(tmp_path.glob("*.tmp")) == []

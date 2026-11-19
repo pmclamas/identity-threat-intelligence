@@ -3,8 +3,10 @@
 import json
 
 from identity_threat_intelligence.analytics.metrics import (
-    get_database_connection,
     get_overview_metrics,
+)
+from identity_threat_intelligence.database.readonly import (
+    open_readonly_connection,
 )
 
 
@@ -32,7 +34,7 @@ def get_top_techniques(limit: int = 10) -> list[dict]:
     LIMIT ?
     """
 
-    with get_database_connection() as connection:
+    with open_readonly_connection() as connection:
         rows = connection.execute(query, (limit,)).fetchall()
 
     return [dict(row) for row in rows]
@@ -62,7 +64,7 @@ def get_top_actors(limit: int = 10) -> list[dict]:
     LIMIT ?
     """
 
-    with get_database_connection() as connection:
+    with open_readonly_connection() as connection:
         rows = connection.execute(query, (limit,)).fetchall()
 
     return [dict(row) for row in rows]
@@ -71,7 +73,7 @@ def get_top_actors(limit: int = 10) -> list[dict]:
 def get_actor_profile(attack_id: str) -> dict | None:
     """Return an actor profile and its documented identity techniques."""
 
-    with get_database_connection() as connection:
+    with open_readonly_connection() as connection:
 
         actor = connection.execute(
             """

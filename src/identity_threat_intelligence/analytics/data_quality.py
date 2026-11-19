@@ -1,15 +1,16 @@
 """Analyze the quality and provenance of CTI relationships."""
 
 import json
-import sqlite3
-
 from identity_threat_intelligence.database.database import DATABASE_FILE
+from identity_threat_intelligence.database.readonly import (
+    open_readonly_connection,
+)
 
 
 def analyze_relationship_references() -> dict:
     """Calculate external reference coverage for MITRE relationships."""
 
-    with sqlite3.connect(DATABASE_FILE) as connection:
+    with open_readonly_connection(DATABASE_FILE) as connection:
 
         rows = connection.execute(
             """

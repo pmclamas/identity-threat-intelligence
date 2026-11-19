@@ -3,6 +3,7 @@
 import csv
 import sqlite3
 from pathlib import Path
+from contextlib import closing
 
 PROJECT_ROOT = Path(__file__).resolve().parents[3]
 
@@ -28,7 +29,11 @@ def get_connection() -> sqlite3.Connection:
     DATABASE_FILE.parent.mkdir(parents=True, exist_ok=True)
 
     connection = sqlite3.connect(DATABASE_FILE)
-    connection.execute("PRAGMA foreign_keys = ON")
+    try:
+        connection.execute("PRAGMA foreign_keys = ON")
+    except BaseException:
+        connection.close()
+        raise
 
     return connection
 
@@ -40,8 +45,9 @@ def initialize_database() -> None:
 
     schema = SCHEMA_FILE.read_text(encoding="utf-8")
 
-    with get_connection() as connection:
-        connection.executescript(schema)
+    with closing(get_connection()) as connection:
+        with connection:
+            connection.executescript(schema)
 
     print(f"Database initialized: {DATABASE_FILE}")
 
@@ -126,7 +132,7 @@ def import_techniques() -> int:
     if not techniques:
         raise ValueError("The technique CSV contains no records.")
 
-    with get_connection() as connection:
+    with closing(get_connection()) as connection, connection:
         imported = import_techniques_from_records(
             connection,
             techniques,

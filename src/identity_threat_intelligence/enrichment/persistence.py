@@ -3,6 +3,7 @@
 import json
 import logging
 import sqlite3
+from contextlib import closing
 
 from identity_threat_intelligence.database.database import (
     DATABASE_FILE,
@@ -30,7 +31,11 @@ def get_connection() -> sqlite3.Connection:
 
     connection = sqlite3.connect(DATABASE_FILE)
 
-    connection.execute("PRAGMA foreign_keys = ON")
+    try:
+        connection.execute("PRAGMA foreign_keys = ON")
+    except BaseException:
+        connection.close()
+        raise
 
     return connection
 
@@ -193,17 +198,17 @@ def run_enrichment() -> None:
         len(correlations),
     )
 
-    with get_connection() as connection:
+    with closing(get_connection()) as connection:
+        with connection:
+            actor_count = import_threat_actors(
+                connection,
+                relevant_actors,
+            )
 
-        actor_count = import_threat_actors(
-            connection,
-            relevant_actors,
-        )
-
-        relationship_count = import_relationships(
-            connection,
-            correlations,
-        )
+            relationship_count = import_relationships(
+                connection,
+                correlations,
+            )
 
     logger.info(
         "Processed %s threat actors.",

@@ -5,8 +5,8 @@ import json
 from collections import defaultdict
 from pathlib import Path
 
-from identity_threat_intelligence.analytics.metrics import (
-    get_database_connection,
+from identity_threat_intelligence.database.readonly import (
+    open_readonly_connection,
 )
 
 
@@ -96,7 +96,7 @@ def validate_category_coverage() -> dict:
 
     mappings = load_technique_categories()
 
-    with get_database_connection() as connection:
+    with open_readonly_connection() as connection:
 
         rows = connection.execute(
             "SELECT attack_id FROM techniques"
@@ -157,7 +157,7 @@ def get_category_distribution() -> list[dict]:
         ON r.actor_id = ta.id
     """
 
-    with get_database_connection() as connection:
+    with open_readonly_connection() as connection:
         relationships = connection.execute(query).fetchall()
 
     technique_actors = defaultdict(set)

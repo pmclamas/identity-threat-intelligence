@@ -2,6 +2,7 @@
 
 import sqlite3
 from pathlib import Path
+from contextlib import closing
 
 from identity_threat_intelligence.database.database import (
     DATABASE_FILE,
@@ -44,7 +45,7 @@ def apply_migrations() -> None:
             f"Database not found: {DATABASE_FILE}"
         )
 
-    with sqlite3.connect(DATABASE_FILE) as connection:
+    with closing(sqlite3.connect(DATABASE_FILE)) as connection:
 
         connection.execute("PRAGMA foreign_keys = ON")
 

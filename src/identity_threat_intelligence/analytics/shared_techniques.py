@@ -6,8 +6,8 @@ adversary groups and identity-related techniques.
 
 import json
 
-from identity_threat_intelligence.analytics.metrics import (
-    get_database_connection,
+from identity_threat_intelligence.database.readonly import (
+    open_readonly_connection,
 )
 
 
@@ -38,7 +38,7 @@ def get_technique_distribution() -> list[dict]:
         t.attack_id ASC
     """
 
-    with get_database_connection() as connection:
+    with open_readonly_connection() as connection:
         rows = connection.execute(query).fetchall()
 
     return [dict(row) for row in rows]
@@ -67,7 +67,7 @@ def get_actors_by_technique(
     ORDER BY ta.name ASC, ta.attack_id ASC
     """
 
-    with get_database_connection() as connection:
+    with open_readonly_connection() as connection:
         rows = connection.execute(
             query,
             (technique_id,),
@@ -107,7 +107,7 @@ def get_shared_techniques_between_actors(
     ORDER BY t.attack_id ASC
     """
 
-    with get_database_connection() as connection:
+    with open_readonly_connection() as connection:
         rows = connection.execute(
             query,
             (actor_a, actor_b),
@@ -144,7 +144,7 @@ def get_single_actor_techniques() -> list[dict]:
     ORDER BY t.attack_id ASC
     """
 
-    with get_database_connection() as connection:
+    with open_readonly_connection() as connection:
         rows = connection.execute(query).fetchall()
 
     return [dict(row) for row in rows]

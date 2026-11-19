@@ -2,6 +2,7 @@
 
 import csv
 import sqlite3
+from contextlib import closing
 
 from identity_threat_intelligence.database.database import DATABASE_FILE
 
@@ -86,7 +87,7 @@ def test_database_matches_processed_dataset():
         for technique in techniques
     }
 
-    with sqlite3.connect(DATABASE_FILE) as connection:
+    with closing(sqlite3.connect(DATABASE_FILE)) as connection:
 
         rows = connection.execute(
             "SELECT attack_id FROM techniques"

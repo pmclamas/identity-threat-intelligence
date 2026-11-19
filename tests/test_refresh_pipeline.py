@@ -2,6 +2,7 @@
 """Safety tests for the new transactional refresh entry point."""
 
 import sqlite3
+from contextlib import closing
 
 import pytest
 
@@ -242,7 +243,7 @@ def test_csv_failure_reports_committed_database(
 
     database_file = tmp_path / "refresh.db"
 
-    with sqlite3.connect(database_file) as connection:
+    with closing(sqlite3.connect(database_file)) as connection, connection:
         connection.execute(
             "CREATE TABLE refresh_marker (id INTEGER PRIMARY KEY)"
         )
@@ -301,7 +302,7 @@ def test_csv_failure_reports_committed_database(
     ):
         pipeline.run_refresh_pipeline()
 
-    with sqlite3.connect(database_file) as connection:
+    with closing(sqlite3.connect(database_file)) as connection:
         assert connection.execute(
             "SELECT COUNT(*) FROM refresh_marker"
         ).fetchone()[0] == 1

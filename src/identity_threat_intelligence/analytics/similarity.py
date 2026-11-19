@@ -2,8 +2,8 @@
 
 from itertools import combinations
 
-from identity_threat_intelligence.analytics.metrics import (
-    get_database_connection,
+from identity_threat_intelligence.database.readonly import (
+    open_readonly_connection,
 )
 
 
@@ -29,7 +29,7 @@ def get_actor_technique_sets() -> dict[str, set[str]]:
     ORDER BY ta.attack_id, t.attack_id
     """
 
-    with get_database_connection() as connection:
+    with open_readonly_connection() as connection:
         rows = connection.execute(query).fetchall()
 
     actor_techniques = {}

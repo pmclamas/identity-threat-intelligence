@@ -1,8 +1,9 @@
 """Initial analytical queries for identity threat intelligence."""
 
-import sqlite3
-
 from identity_threat_intelligence.database.database import DATABASE_FILE
+from identity_threat_intelligence.database.readonly import (
+    open_readonly_connection,
+)
 
 
 def get_top_identity_threat_actors(limit: int = 10) -> list[tuple]:
@@ -29,7 +30,8 @@ def get_top_identity_threat_actors(limit: int = 10) -> list[tuple]:
     LIMIT ?
     """
 
-    with sqlite3.connect(DATABASE_FILE) as connection:
+    with open_readonly_connection(DATABASE_FILE) as connection:
+        connection.row_factory = None
         return connection.execute(query, (limit,)).fetchall()
 
 
@@ -57,7 +59,8 @@ def get_top_identity_techniques(limit: int = 10) -> list[tuple]:
     LIMIT ?
     """
 
-    with sqlite3.connect(DATABASE_FILE) as connection:
+    with open_readonly_connection(DATABASE_FILE) as connection:
+        connection.row_factory = None
         return connection.execute(query, (limit,)).fetchall()
 
 

@@ -2,6 +2,7 @@
 
 import sqlite3
 
+from contextlib import closing
 from identity_threat_intelligence.database.database import DATABASE_FILE
 
 
@@ -9,7 +10,11 @@ def get_connection():
     """Open the database with foreign key enforcement."""
 
     connection = sqlite3.connect(DATABASE_FILE)
-    connection.execute("PRAGMA foreign_keys = ON")
+    try:
+        connection.execute("PRAGMA foreign_keys = ON")
+    except BaseException:
+        connection.close()
+        raise
 
     return connection
 
@@ -17,7 +22,7 @@ def get_connection():
 def test_threat_actors_exist():
     """The database must contain imported threat actors."""
 
-    with get_connection() as connection:
+    with closing(get_connection()) as connection:
 
         count = connection.execute(
             "SELECT COUNT(*) FROM threat_actors"
@@ -29,7 +34,7 @@ def test_threat_actors_exist():
 def test_relationships_exist():
     """The database must contain documented STIX relationships."""
 
-    with get_connection() as connection:
+    with closing(get_connection()) as connection:
 
         count = connection.execute(
             """
@@ -44,7 +49,7 @@ def test_relationships_exist():
 def test_unique_threat_actor_ids():
     """MITRE ATT&CK group identifiers must be unique."""
 
-    with get_connection() as connection:
+    with closing(get_connection()) as connection:
 
         rows = connection.execute(
             """
@@ -62,7 +67,7 @@ def test_unique_threat_actor_ids():
 def test_unique_relationship_ids():
     """STIX relationship identifiers must be unique."""
 
-    with get_connection() as connection:
+    with closing(get_connection()) as connection:
 
         rows = connection.execute(
             """
@@ -79,7 +84,7 @@ def test_unique_relationship_ids():
 def test_relationship_referential_integrity():
     """All relationships must reference existing actors and techniques."""
 
-    with get_connection() as connection:
+    with closing(get_connection()) as connection:
 
         violations = connection.execute(
             "PRAGMA foreign_key_check"
@@ -91,7 +96,7 @@ def test_relationship_referential_integrity():
 def test_database_integrity():
     """SQLite database integrity must be valid."""
 
-    with get_connection() as connection:
+    with closing(get_connection()) as connection:
 
         result = connection.execute(
             "PRAGMA integrity_check"
@@ -103,7 +108,7 @@ def test_database_integrity():
 def test_relationship_sources():
     """Every MITRE relationship must identify its source."""
 
-    with get_connection() as connection:
+    with closing(get_connection()) as connection:
 
         rows = connection.execute(
             """

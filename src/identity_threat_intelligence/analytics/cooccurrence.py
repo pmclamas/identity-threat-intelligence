@@ -7,8 +7,8 @@ for the same adversary groups.
 import json
 from itertools import combinations
 
-from identity_threat_intelligence.analytics.metrics import (
-    get_database_connection,
+from identity_threat_intelligence.database.readonly import (
+    open_readonly_connection,
 )
 
 from identity_threat_intelligence.analytics.attack_hierarchy import (
@@ -37,7 +37,7 @@ def get_technique_actor_sets() -> dict[str, set[str]]:
     ORDER BY t.attack_id, ta.attack_id
     """
 
-    with get_database_connection() as connection:
+    with open_readonly_connection() as connection:
         rows = connection.execute(query).fetchall()
 
     technique_actors = {}
