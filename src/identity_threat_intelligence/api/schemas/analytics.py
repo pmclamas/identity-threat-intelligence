@@ -1,0 +1,59 @@
+
+"""Response schemas for CTI analytics endpoints."""
+
+from pydantic import BaseModel, ConfigDict, Field
+
+
+class AnalyticsResponseModel(BaseModel):
+    """Base configuration for analytics response schemas."""
+
+    model_config = ConfigDict(extra="forbid")
+
+
+class OverviewMetrics(AnalyticsResponseModel):
+    """Dataset coverage and relationship metrics."""
+
+    total_techniques: int = Field(ge=0)
+    total_threat_actors: int = Field(ge=0)
+    total_relationships: int = Field(ge=0)
+    distinct_actor_technique_pairs: int = Field(ge=0)
+    techniques_with_actors: int = Field(ge=0)
+    actors_with_techniques: int = Field(ge=0)
+    technique_coverage_percent: float = Field(ge=0, le=100)
+    actor_coverage_percent: float = Field(ge=0, le=100)
+    average_techniques_per_actor: float = Field(ge=0)
+
+
+class TopTechnique(AnalyticsResponseModel):
+    """Identity-related ATT&CK technique ranking entry."""
+
+    attack_id: str
+    name: str
+    actor_count: int = Field(ge=0)
+
+
+class TopThreatActor(AnalyticsResponseModel):
+    """Threat actor ranking entry."""
+
+    attack_id: str
+    name: str
+    technique_count: int = Field(ge=0)
+
+
+class OverviewMethodology(AnalyticsResponseModel):
+    """Methodological explanation of analytics rankings."""
+
+    technique_ranking: str
+    actor_ranking: str
+
+
+class AnalyticsOverviewResponse(AnalyticsResponseModel):
+    """Complete response for the analytics overview endpoint."""
+
+    project: str
+    data_source: str
+    metrics: OverviewMetrics
+    top_techniques: list[TopTechnique]
+    top_threat_actors: list[TopThreatActor]
+    methodology: OverviewMethodology
+    limitations: list[str]
