@@ -57,3 +57,23 @@ class AnalyticsOverviewResponse(AnalyticsResponseModel):
     top_threat_actors: list[TopThreatActor]
     methodology: OverviewMethodology
     limitations: list[str]
+
+
+class ActorTechnique(AnalyticsResponseModel):
+    """ATT&CK technique associated with a threat actor."""
+
+    attack_id: str
+    name: str
+    tactics: str
+
+
+class ThreatActorProfileResponse(AnalyticsResponseModel):
+    """Detailed identity-focused profile of a threat actor."""
+
+    attack_id: str
+    name: str
+    description: str
+    aliases: list[str]
+    source: str
+    techniques: list[ActorTechnique]
+    technique_count: int = Field(ge=0)
