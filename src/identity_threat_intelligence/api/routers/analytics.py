@@ -11,6 +11,7 @@ from identity_threat_intelligence.analytics.service import (
 from identity_threat_intelligence.api.schemas.analytics import (
     AnalyticsOverviewResponse,
     TopTechnique,
+    TopThreatActor,
 )
 from tests.test_provenance_validation import report
 
@@ -107,4 +108,50 @@ def get_top_techniques(
     return [
         TopTechnique.model_validate(technique)
         for technique in techniques
+    ]
+
+
+@router.get(
+    "/top-actors",
+    response_model=list[TopThreatActor],
+    summary="Get top identity-related threat actors",
+    responses={
+        503: {
+            "description": "Analytics database unavailable",
+            "content": {
+                "application/json": {
+                    "example": {
+                        "detail": "Analytics database unavailable"
+                    }
+                }
+            },
+        }
+    },
+)
+def get_top_actors(
+    service: Annotated[
+        AnalyticsService,
+        Depends(get_analytics_service),
+    ],
+    limit: Annotated[
+        int,
+        Query(
+            ge=1,
+            description="Maximum number of threat actors to return.",
+        ),
+    ] = 10,
+) -> list[TopThreatActor]:
+    """Return threat actors ranked by documented identity techniques."""
+
+    try:
+        actors = service.get_top_actors(limit=limit)
+    except FileNotFoundError as exc:
+        raise HTTPException(
+            status_code=503,
+            detail="Analytics database unavailable",
+        ) from exc
+
+    return [
+        TopThreatActor.model_validate(actor)
+        for actor in actors
     ]
