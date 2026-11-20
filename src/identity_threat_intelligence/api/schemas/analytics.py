@@ -77,3 +77,20 @@ class ThreatActorProfileResponse(AnalyticsResponseModel):
     source: str
     techniques: list[ActorTechnique]
     technique_count: int = Field(ge=0)
+
+
+class ActorSimilarityResponse(AnalyticsResponseModel):
+    """Similarity between two ATT&CK threat actors."""
+
+    actor_a: str
+    actor_b: str
+
+    techniques_actor_a: int = Field(ge=0)
+    techniques_actor_b: int = Field(ge=0)
+
+    shared_techniques_count: int = Field(ge=0)
+    union_techniques_count: int = Field(ge=0)
+
+    shared_techniques: list[str]
+
+    similarity_score: float = Field(ge=0, le=1)

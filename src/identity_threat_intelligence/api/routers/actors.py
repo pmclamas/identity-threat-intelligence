@@ -8,7 +8,7 @@
 
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, HTTPException, Path
+from fastapi import APIRouter, Depends, HTTPException, Path, Query
 
 from identity_threat_intelligence.analytics.service import (
     AnalyticsService,
@@ -17,6 +17,7 @@ from identity_threat_intelligence.api.routers.analytics import (
     get_analytics_service,
 )
 from identity_threat_intelligence.api.schemas.analytics import (
+    ActorSimilarityResponse,
     ThreatActorProfileResponse,
 )
 
@@ -26,6 +27,64 @@ router = APIRouter(
     tags=["Threat Actors"],
 )
 
+
+@router.get(
+    "/similarity",
+    response_model=ActorSimilarityResponse,
+    summary="Compare two threat actors by ATT&CK techniques",
+    responses={
+        404: {
+            "description": "Threat actor not found",
+        },
+        503: {
+            "description": "Analytics database unavailable",
+        },
+    },
+)
+def get_actor_similarity(
+    actor_a: Annotated[
+        str,
+        Query(
+            min_length=1,
+            pattern=r"^\S+$",
+            description="First MITRE ATT&CK threat actor identifier.",
+        ),
+    ],
+    actor_b: Annotated[
+        str,
+        Query(
+            min_length=1,
+            pattern=r"^\S+$",
+            description="Second MITRE ATT&CK threat actor identifier.",
+        ),
+    ],
+    service: Annotated[
+        AnalyticsService,
+        Depends(get_analytics_service),
+    ],
+) -> ActorSimilarityResponse:
+    """Compare documented identity techniques of two threat actors."""
+
+    try:
+        result = service.get_actor_similarity(actor_a, actor_b)
+    except FileNotFoundError as exc:
+        raise HTTPException(
+            status_code=503,
+            detail="Analytics database unavailable",
+        ) from exc
+    except ValueError as exc:
+        if str(exc).startswith("Unknown actor: "):
+            raise HTTPException(
+                status_code=404,
+                detail="Threat actor not found",
+            ) from exc
+
+        raise HTTPException(
+            status_code=422,
+            detail="Invalid threat actor identifier",
+        ) from exc
+
+    return ActorSimilarityResponse.model_validate(result)
 
 @router.get(
     "/{actor_id}",
