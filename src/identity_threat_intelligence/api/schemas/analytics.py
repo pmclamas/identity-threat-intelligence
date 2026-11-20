@@ -94,3 +94,15 @@ class ActorSimilarityResponse(AnalyticsResponseModel):
     shared_techniques: list[str]
 
     similarity_score: float = Field(ge=0, le=1)
+
+
+class SimilarActorPair(AnalyticsResponseModel):
+    """Ranked similarity result for a pair of ATT&CK threat actors."""
+
+    actor_a: str
+    actor_b: str
+
+    shared_techniques_count: int = Field(ge=0)
+    shared_techniques: list[str]
+
+    similarity_score: float = Field(ge=0, le=1)

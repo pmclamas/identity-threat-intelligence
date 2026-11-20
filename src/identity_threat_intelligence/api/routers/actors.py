@@ -18,6 +18,7 @@ from identity_threat_intelligence.api.routers.analytics import (
 )
 from identity_threat_intelligence.api.schemas.analytics import (
     ActorSimilarityResponse,
+    SimilarActorPair,
     ThreatActorProfileResponse,
 )
 
@@ -26,6 +27,62 @@ router = APIRouter(
     prefix="/api/v1/actors",
     tags=["Threat Actors"],
 )
+
+
+@router.get(
+    "/similar-pairs",
+    response_model=list[SimilarActorPair],
+    summary="Get the most similar threat actor pairs",
+    responses={
+        503: {
+            "description": "Analytics database unavailable",
+            "content": {
+                "application/json": {
+                    "example": {
+                        "detail": "Analytics database unavailable"
+                    }
+                }
+            },
+        }
+    },
+)
+def get_similar_actor_pairs(
+    service: Annotated[
+        AnalyticsService,
+        Depends(get_analytics_service),
+    ],
+    limit: Annotated[
+        int,
+        Query(
+            ge=1,
+            description="Maximum number of actor pairs to return.",
+        ),
+    ] = 10,
+    min_shared: Annotated[
+        int,
+        Query(
+            ge=1,
+            description="Minimum number of shared identity techniques.",
+        ),
+    ] = 2,
+) -> list[SimilarActorPair]:
+    """Rank pairs by similarity of documented identity techniques."""
+
+    try:
+        pairs = service.get_similar_actor_pairs(
+            limit=limit,
+            min_shared=min_shared,
+        )
+    except FileNotFoundError as exc:
+        raise HTTPException(
+            status_code=503,
+            detail="Analytics database unavailable",
+        ) from exc
+
+    return [
+        SimilarActorPair.model_validate(pair)
+        for pair in pairs
+    ]
 
 
 @router.get(
