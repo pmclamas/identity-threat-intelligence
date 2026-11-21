@@ -106,3 +106,37 @@ class SimilarActorPair(AnalyticsResponseModel):
     shared_techniques: list[str]
 
     similarity_score: float = Field(ge=0, le=1)
+
+
+class CategoryCoverage(AnalyticsResponseModel):
+    """Coverage and integrity of identity category mappings."""
+
+    total_techniques: int = Field(ge=0)
+    classified_techniques: int = Field(ge=0)
+    total_mappings: int = Field(ge=0)
+
+    missing_techniques: list[str]
+    unknown_techniques: list[str]
+
+    valid: bool
+
+
+class CategoryDistributionItem(AnalyticsResponseModel):
+    """Technique and threat actor coverage within one category."""
+
+    category_id: str
+    category_name: str
+
+    technique_count: int = Field(ge=0)
+    actor_count: int = Field(ge=0)
+
+
+class IdentityCategoriesResponse(AnalyticsResponseModel):
+    """Complete identity attack category analytics report."""
+
+    analysis: str
+    taxonomy: str
+
+    coverage: CategoryCoverage
+    categories: list[CategoryDistributionItem]
+    limitations: list[str]

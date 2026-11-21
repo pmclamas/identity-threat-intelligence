@@ -10,6 +10,8 @@ from identity_threat_intelligence.analytics.service import (
 )
 from identity_threat_intelligence.api.schemas.analytics import (
     AnalyticsOverviewResponse,
+    CategoryDistributionItem,
+    IdentityCategoriesResponse,
     TopTechnique,
     TopThreatActor,
 )
@@ -154,4 +156,69 @@ def get_top_actors(
     return [
         TopThreatActor.model_validate(actor)
         for actor in actors
+    ]
+
+# Este endpoint devolve o relatório de categorias de ataque de identidade, incluindo taxonomia, cobertura, distribuição e limitações.
+# Mensagem de erro 503 é genérica porque depende tanto da SQLite quanto do Neo4j, e não queremos expor detalhes de implementação.
+# A mensagem de erro genérica é suficiente para indicar que o serviço está indisponível.
+@router.get(
+    "/identity-categories",
+    response_model=IdentityCategoriesResponse,
+    summary="Get identity attack categories report",
+    responses={
+        503: {
+            "description": "Analytics database unavailable",
+        },
+    },
+)
+def get_identity_categories(
+    service: Annotated[
+        AnalyticsService,
+        Depends(get_analytics_service),
+    ],
+) -> IdentityCategoriesResponse:
+    """Return taxonomy, coverage, distribution, and limitations."""
+
+    try:
+        report = service.get_identity_categories()
+    except FileNotFoundError as exc:
+        raise HTTPException(
+            status_code=503,
+            detail="Analytics data source unavailable",
+        ) from exc
+
+    return IdentityCategoriesResponse.model_validate(report)
+
+# Para ambos os endpoints tratamos o FileNotFoundError de forma genérica, sem expor detalhes de implementação.
+# Erros de integridade da taxonomia, como categorias duplicadas ou mapeamentos desconhecidos, não são convertidos indiscriminadamente em 503.
+# Erros de integridade da taxonomia são tratados como erros de implementação, pois indicam que a taxonomia não está em conformidade com o modelo esperado.
+@router.get(
+    "/category-distribution",
+    response_model=list[CategoryDistributionItem],
+    summary="Get identity attack category distribution",
+    responses={
+        503: {
+            "description": "Analytics database unavailable",
+        },
+    },
+)
+def get_category_distribution(
+    service: Annotated[
+        AnalyticsService,
+        Depends(get_analytics_service),
+    ],
+) -> list[CategoryDistributionItem]:
+    """Return technique and actor coverage for each identity category."""
+
+    try:
+        distribution = service.get_category_distribution()
+    except FileNotFoundError as exc:
+        raise HTTPException(
+            status_code=503,
+            detail="Analytics data source unavailable",
+        ) from exc
+
+    return [
+        CategoryDistributionItem.model_validate(category)
+        for category in distribution
     ]
