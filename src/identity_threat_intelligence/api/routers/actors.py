@@ -18,6 +18,7 @@ from identity_threat_intelligence.api.routers.analytics import (
 )
 from identity_threat_intelligence.api.schemas.analytics import (
     ActorSimilarityResponse,
+    SharedTechniqueItem,
     SimilarActorPair,
     ThreatActorProfileResponse,
 )
@@ -142,6 +143,58 @@ def get_actor_similarity(
         ) from exc
 
     return ActorSimilarityResponse.model_validate(result)
+
+
+@router.get(
+    "/shared-techniques",
+    response_model=list[SharedTechniqueItem],
+    summary="Get techniques shared by two threat actors",
+    responses={
+        503: {
+            "description": "Analytics database unavailable",
+        },
+    },
+)
+def get_shared_techniques(
+    actor_a: Annotated[
+        str,
+        Query(
+            min_length=1,
+            pattern=r"^\S+$",
+            description="First MITRE ATT&CK threat actor identifier.",
+        ),
+    ],
+    actor_b: Annotated[
+        str,
+        Query(
+            min_length=1,
+            pattern=r"^\S+$",
+            description="Second MITRE ATT&CK threat actor identifier.",
+        ),
+    ],
+    service: Annotated[
+        AnalyticsService,
+        Depends(get_analytics_service),
+    ],
+) -> list[SharedTechniqueItem]:
+    """Return identity techniques documented for both actors."""
+
+    try:
+        techniques = service.get_shared_techniques(
+            actor_a,
+            actor_b,
+        )
+    except FileNotFoundError as exc:
+        raise HTTPException(
+            status_code=503,
+            detail="Analytics database unavailable",
+        ) from exc
+
+    return [
+        SharedTechniqueItem.model_validate(technique)
+        for technique in techniques
+    ]
+
 
 @router.get(
     "/{actor_id}",

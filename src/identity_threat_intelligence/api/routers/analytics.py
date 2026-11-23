@@ -14,6 +14,7 @@ from identity_threat_intelligence.api.schemas.analytics import (
     IdentityCategoriesResponse,
     TopTechnique,
     TopThreatActor,
+    SharedTechniqueReportResponse,
 )
 from tests.test_provenance_validation import report
 
@@ -222,3 +223,34 @@ def get_category_distribution(
         CategoryDistributionItem.model_validate(category)
         for category in distribution
     ]
+
+
+@router.get(
+    "/shared-techniques",
+    response_model=SharedTechniqueReportResponse,
+    summary="Get consolidated shared identity techniques report",
+    responses={
+        503: {
+            "description": "Analytics database unavailable",
+        },
+    },
+)
+def get_shared_technique_report(
+    service: Annotated[
+        AnalyticsService,
+        Depends(get_analytics_service),
+    ],
+) -> SharedTechniqueReportResponse:
+    """Return the consolidated shared-technique analytics report."""
+
+    try:
+        report = service.get_shared_technique_report()
+    except FileNotFoundError as exc:
+        raise HTTPException(
+            status_code=503,
+            detail="Analytics database unavailable",
+        ) from exc
+
+    return SharedTechniqueReportResponse.model_validate(
+        report
+    )

@@ -140,3 +140,81 @@ class IdentityCategoriesResponse(AnalyticsResponseModel):
     coverage: CategoryCoverage
     categories: list[CategoryDistributionItem]
     limitations: list[str]
+
+
+class SharedTechniqueItem(AnalyticsResponseModel):
+    """ATT&CK technique documented for two threat actors."""
+
+    technique_id: str
+    technique_name: str
+
+
+class TechniqueActorItem(AnalyticsResponseModel):
+    """Threat actor documented as using an ATT&CK technique."""
+
+    actor_id: str
+    actor_name: str
+
+
+class TechniqueDistributionItem(AnalyticsResponseModel):
+    """Number of documented actors associated with a technique."""
+
+    technique_id: str
+    technique_name: str
+    actor_count: int = Field(ge=0)
+
+
+class SingleActorTechniqueItem(AnalyticsResponseModel):
+    """Technique associated with exactly one documented actor."""
+
+    technique_id: str
+    technique_name: str
+    actor_id: str
+    actor_name: str
+
+
+class SharedTechniqueReportResponse(AnalyticsResponseModel):
+    """Consolidated analytics report for shared identity techniques."""
+
+    analysis: str
+    source: str
+
+    total_techniques: int = Field(ge=0)
+    techniques_with_multiple_actors: int = Field(ge=0)
+    techniques_with_one_actor: int = Field(ge=0)
+    techniques_without_actors: int = Field(ge=0)
+
+    technique_distribution: list[TechniqueDistributionItem]
+    single_actor_techniques: list[SingleActorTechniqueItem]
+    limitations: list[str]
+
+
+class TechniqueCooccurrenceResponse(AnalyticsResponseModel):
+    """Co-occurrence metrics for two MITRE ATT&CK techniques."""
+
+    technique_a: str
+    technique_b: str
+
+    actors_technique_a: int = Field(ge=0)
+    actors_technique_b: int = Field(ge=0)
+
+    shared_actor_count: int = Field(ge=0)
+    shared_actors: list[str]
+
+    support: float = Field(ge=0.0, le=1.0)
+    jaccard_similarity: float = Field(ge=0.0, le=1.0)
+
+
+class TopCooccurrenceItem(AnalyticsResponseModel):
+    """Ranked technique pair with hierarchy classification."""
+
+    technique_a: str
+    technique_b: str
+
+    hierarchy: str
+
+    shared_actor_count: int = Field(ge=0)
+    shared_actors: list[str]
+
+    support: float = Field(ge=0.0, le=1.0)
+    jaccard_similarity: float = Field(ge=0.0, le=1.0)

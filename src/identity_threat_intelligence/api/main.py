@@ -12,6 +12,9 @@ from identity_threat_intelligence.api.routers.analytics import (
 from identity_threat_intelligence.api.routers.actors import (
     router as actors_router,
 )
+from identity_threat_intelligence.api.routers.techniques import (
+    router as techniques_router,
+)
 
 
 def create_app() -> FastAPI:
@@ -29,6 +32,7 @@ def create_app() -> FastAPI:
     application.include_router(health_router)
     application.include_router(analytics_router)
     application.include_router(actors_router)
+    application.include_router(techniques_router)
     return application
 
 
