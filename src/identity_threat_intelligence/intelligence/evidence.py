@@ -1,11 +1,10 @@
 """Retrieve evidence supporting ATT&CK group-technique associations."""
 
 import json
-import sqlite3
 from typing import Any
 
-from identity_threat_intelligence.analytics.metrics import (
-    get_database_connection,
+from identity_threat_intelligence.database.readonly import (
+    open_readonly_connection,
 )
 
 
@@ -48,11 +47,7 @@ def get_relationship_evidence(
             "Technique ATT&CK ID must be a non-empty string."
         )
 
-    connection = get_database_connection()
-
-    try:
-        connection.row_factory = sqlite3.Row
-
+    with open_readonly_connection() as connection:
         cursor = connection.execute(
             """
             SELECT
@@ -124,6 +119,3 @@ def get_relationship_evidence(
             )
 
         return evidence
-
-    finally:
-        connection.close()

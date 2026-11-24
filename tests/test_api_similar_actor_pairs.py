@@ -167,7 +167,7 @@ def test_similar_pairs_returns_empty_list(api_context):
 
     response = client.get(
         PAIRS_PATH,
-        params={"min_shared": 999},
+        params={"min_shared": 100},
     )
 
     assert response.status_code == 200
@@ -310,3 +310,19 @@ def test_similar_pairs_openapi_contract(api_context):
     assert response_schema["items"]["$ref"] == (
         "#/components/schemas/SimilarActorPair"
     )
+
+
+def test_similar_pairs_rejects_min_shared_above_maximum(
+    api_context,
+):
+    """Values above the supported limit must return HTTP 422."""
+
+    client, calls = api_context
+
+    response = client.get(
+        PAIRS_PATH,
+        params={"min_shared": 101},
+    )
+
+    assert response.status_code == 422
+    assert calls == []

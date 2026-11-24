@@ -62,35 +62,45 @@ The validated MITRE ATT&CK identity dataset contains:
 
 These counts describe the currently validated dataset and may change when the ATT&CK source or curated technique selection is updated.
 
+
 ## Technology Stack
 
 **Implemented**
 
-- Python
+- Python 3.11+
 - SQLite
-- MITRE ATT&CK STIX
-- Pytest
+- MITRE ATT&CK Enterprise STIX
+- FastAPI — REST API
+- Pydantic — API data validation and response schemas
+- Uvicorn — ASGI server
+- Pytest — Automated testing
 - Git and GitHub
 
 **Planned**
 
-- FastAPI — REST API
 - Streamlit — Interactive analytics dashboard
+
+
 
 ## Project Status
 
-**Active development — ingestion, analytics, intelligence reporting, and validation implemented.**
+**Active development — FastAPI REST API implemented; API hardening and technical documentation in progress.**
 
-As of November 17, 2026:
+As of November 24, 2026:
 
-- 301 automated tests passing.
-- Transactional ingestion pipeline validated.
-- First production-database refresh completed successfully.
-- Ingestion provenance recorded and verified against current source files.
-- SQLite integrity checks passed.
-- Normalized CSV verified against persisted technique records.
+- 532 automated tests passing.
+- Transactional MITRE ATT&CK ingestion implemented and validated.
+- SQLite persistence, provenance tracking, and analytics implemented.
+- Evidence-backed intelligence reporting and validation implemented.
+- FastAPI REST API implemented with 14 GET endpoints.
+- ATT&CK identifier validation and query resource limits implemented.
+- Centralized HTTP error handling and environment-based API configuration.
+- Dedicated API logging.
+- Centralized read-only SQLite access for analytics and intelligence queries.
+- API security regression testing completed within the local V1 scope.
 
-API development, dashboard implementation, final documentation, and the professional CTI intelligence report remain on the project roadmap.
+The Streamlit dashboard, end-to-end application testing, final documentation review, and portfolio presentation remain on the roadmap.
+
 
 ## Architecture
 
@@ -103,9 +113,106 @@ The platform separates:
 5. Enrichment and correlation
 6. Analytics
 7. Intelligence reporting
-8. API and dashboard (planned)
+8. FastAPI REST API (implemented) and Streamlit dashboard (planned)
 
 See [System Architecture](docs/architecture/system-architecture.md).
+
+
+
+## REST API
+
+The platform includes a read-only REST API implemented with FastAPI.
+
+The API exposes 14 GET endpoints covering:
+
+- Service health.
+- Analytics overview and rankings.
+- Identity attack categories and distribution.
+- Shared ATT&CK techniques.
+- Threat actor profiles and similarity.
+- ATT&CK technique co-occurrence.
+- Actor-technique relationships.
+
+### Installation
+
+From the project root, create and activate a Python virtual environment:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+```
+
+Install the project with development dependencies:
+
+```bash
+python3 -m pip install -e ".[dev]"
+```
+
+### Running the API
+
+Start the Uvicorn development server:
+
+```bash
+python3 -m uvicorn identity_threat_intelligence.api.main:app \
+  --host 127.0.0.1 \
+  --port 8000
+```
+
+The API will be available at:
+
+- `http://127.0.0.1:8000/health`
+- `http://127.0.0.1:8000/docs`
+- `http://127.0.0.1:8000/openapi.json`
+
+The analytics endpoints require the existing project dataset and SQLite database. API startup does not initialize or populate the database.
+
+### Configuration
+
+The API supports environment-based configuration:
+
+| Variable | Default | Description |
+|---|---|---|
+| `ITI_API_LOG_LEVEL` | `INFO` | API logging level |
+| `ITI_API_DOCS_ENABLED` | `true` | Enable or disable interactive documentation and OpenAPI |
+
+Example:
+
+```bash
+ITI_API_LOG_LEVEL=WARNING \
+ITI_API_DOCS_ENABLED=false \
+python3 -m uvicorn identity_threat_intelligence.api.main:app \
+  --host 127.0.0.1 \
+  --port 8000
+```
+
+### Example Requests
+
+```bash
+curl http://127.0.0.1:8000/health
+```
+
+```bash
+curl "http://127.0.0.1:8000/api/v1/analytics/overview"
+```
+
+```bash
+curl "http://127.0.0.1:8000/api/v1/actors/G0016"
+```
+
+```bash
+curl "http://127.0.0.1:8000/api/v1/techniques/T1078/actors"
+```
+
+### Testing
+
+Run the complete test suite:
+
+```bash
+python3 -m pytest -q -W error
+```
+
+The API is intended for local, controlled development in V1. It does not currently implement authentication or rate limiting and should not be exposed publicly without additional deployment security controls.
+
 
 ## Pipeline Execution
 
@@ -136,6 +243,9 @@ Database backups and migration verification are recommended before running the p
 - [Intelligence Layer](docs/intelligence/intelligence-layer.md)
 - [Evidence Traceability](docs/intelligence/evidence-traceability.md)
 - [Report Validation](docs/intelligence/report-validation.md)
+- [REST API Reference](docs/api/README.md)
+- [REST API Architecture](docs/api/architecture.md)
+- [REST API Security](docs/api/security.md)
 
 ## Known Limitations
 
@@ -144,12 +254,13 @@ Database backups and migration verification are recommended before running the p
 - Obsolete MITRE records require explicit reconciliation.
 - SQLite commit and CSV publication are not jointly atomic.
 - Persistent ingestion metadata does not independently establish complete historical database lineage.
-- API and dashboard components are not yet implemented.
+- The FastAPI REST API is implemented, but the Streamlit dashboard remains under development.
+- The API is designed for local, controlled use and does not currently provide authentication or rate limiting.
 
 ## Roadmap
 
 - Extend historical ingestion verification and report-to-ingestion lineage.
-- Implement the FastAPI REST API.
+- Complete the FastAPI API documentation and final review.
 - Develop the Streamlit analytics dashboard.
 - Complete end-to-end application testing.
 - Produce the final professional CTI intelligence report.

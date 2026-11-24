@@ -7,6 +7,7 @@ from fastapi import APIRouter, Depends, HTTPException, Path, Query
 
 from identity_threat_intelligence.analytics.service import (
     AnalyticsService,
+    MAX_QUERY_LIMIT,
 )
 from identity_threat_intelligence.api.routers.analytics import (
     get_analytics_service,
@@ -15,6 +16,18 @@ from identity_threat_intelligence.api.schemas.analytics import (
     TechniqueActorItem,
     TechniqueCooccurrenceResponse,
     TopCooccurrenceItem,
+)
+from identity_threat_intelligence.api.errors import (
+    DATABASE_UNAVAILABLE,
+    INVALID_COOCCURRENCE_PARAMETERS,
+    INVALID_TECHNIQUE_COMPARISON,
+    SAME_TECHNIQUE_COMPARISON,
+    TECHNIQUE_NOT_FOUND,
+    database_unavailable,
+)
+from identity_threat_intelligence.api.validators import (
+    TECHNIQUE_ID_MAX_LENGTH,
+    TECHNIQUE_ID_PATTERN,
 )
 
 
@@ -30,10 +43,10 @@ router = APIRouter(
     summary="Calculate co-occurrence between two ATT&CK techniques",
     responses={
         404: {
-            "description": "Unknown or unassociated ATT&CK technique",
+            "description": TECHNIQUE_NOT_FOUND,
         },
         503: {
-            "description": "Analytics database unavailable",
+            "description": DATABASE_UNAVAILABLE,
         },
     },
 )
@@ -41,16 +54,18 @@ def get_technique_cooccurrence(
     technique_a: Annotated[
         str,
         Query(
-            min_length=1,
-            pattern=r"^\S+$",
+            min_length=5,
+            max_length=TECHNIQUE_ID_MAX_LENGTH,
+            pattern=TECHNIQUE_ID_PATTERN,
             description="First MITRE ATT&CK technique identifier.",
         ),
     ],
     technique_b: Annotated[
         str,
         Query(
-            min_length=1,
-            pattern=r"^\S+$",
+            min_length=5,
+            max_length=TECHNIQUE_ID_MAX_LENGTH,
+            pattern=TECHNIQUE_ID_PATTERN,
             description="Second MITRE ATT&CK technique identifier.",
         ),
     ],
@@ -64,7 +79,7 @@ def get_technique_cooccurrence(
     if technique_a == technique_b:
         raise HTTPException(
             status_code=422,
-            detail="Co-occurrence requires two different techniques.",
+            detail=SAME_TECHNIQUE_COMPARISON,
         )
 
     try:
@@ -73,21 +88,18 @@ def get_technique_cooccurrence(
             technique_b,
         )
     except FileNotFoundError as exc:
-        raise HTTPException(
-            status_code=503,
-            detail="Analytics database unavailable",
-        ) from exc
+        raise database_unavailable() from exc
     except ValueError as exc:
         if str(exc).startswith(
             "Unknown or unassociated technique:"
         ):
             raise HTTPException(
                 status_code=404,
-                detail="Unknown or unassociated ATT&CK technique",
+                detail=TECHNIQUE_NOT_FOUND,
             ) from exc
         raise HTTPException(
             status_code=422,
-            detail="Invalid technique comparison",
+            detail=INVALID_TECHNIQUE_COMPARISON,
         ) from exc
 
     return TechniqueCooccurrenceResponse.model_validate(
@@ -101,7 +113,7 @@ def get_technique_cooccurrence(
     summary="Get top co-occurring ATT&CK technique pairs",
     responses={
         503: {
-            "description": "Analytics database unavailable",
+            "description": DATABASE_UNAVAILABLE,
         },
     },
 )
@@ -114,6 +126,7 @@ def get_top_cooccurrences(
         int,
         Query(
             ge=1,
+            le=MAX_QUERY_LIMIT,
             description="Maximum number of technique pairs.",
         ),
     ] = 10,
@@ -121,6 +134,7 @@ def get_top_cooccurrences(
         int,
         Query(
             ge=1,
+            le=MAX_QUERY_LIMIT,
             description="Minimum number of shared threat actors.",
         ),
     ] = 2,
@@ -144,14 +158,11 @@ def get_top_cooccurrences(
             hierarchy_mode=hierarchy_mode,
         )
     except FileNotFoundError as exc:
-        raise HTTPException(
-            status_code=503,
-            detail="Analytics database unavailable",
-        ) from exc
+        raise database_unavailable() from exc
     except ValueError as exc:
         raise HTTPException(
             status_code=422,
-            detail="Invalid co-occurrence parameters",
+            detail=INVALID_COOCCURRENCE_PARAMETERS,
         ) from exc
 
     return [
@@ -166,7 +177,7 @@ def get_top_cooccurrences(
     summary="Get threat actors associated with an ATT&CK technique",
     responses={
         503: {
-            "description": "Analytics database unavailable",
+            "description": DATABASE_UNAVAILABLE,
         },
     },
 )
@@ -174,8 +185,9 @@ def get_actors_by_technique(
     technique_id: Annotated[
         str,
         Path(
-            min_length=1,
-            pattern=r"^\S+$",
+            min_length=5,
+            max_length=TECHNIQUE_ID_MAX_LENGTH,
+            pattern=TECHNIQUE_ID_PATTERN,
             description="MITRE ATT&CK technique identifier.",
         ),
     ],
@@ -191,10 +203,7 @@ def get_actors_by_technique(
             technique_id
         )
     except FileNotFoundError as exc:
-        raise HTTPException(
-            status_code=503,
-            detail="Analytics database unavailable",
-        ) from exc
+        raise database_unavailable() from exc
 
     return [
         TechniqueActorItem.model_validate(actor)

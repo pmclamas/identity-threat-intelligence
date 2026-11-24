@@ -1,8 +1,3 @@
-# response_model garante que a resposta da API esteja de acordo com o esquema definido, permitindo validação automática e documentação clara.
-# Depends(get_analytics_service) injeta a dependência do serviço de análise, facilitando o teste e a manutenção, sem aceder diretamente à implementação do serviço.
-# Path(pattern=r"^\S+$") valida o parâmetro de caminho 'actor_id' para garantir que não contenha espaços em branco, prevenindo erros de formatação e melhorando a robustez da API.
-# 404 distingue entre "actor not found" e "database unavailable", fornecendo mensagens de erro claras e específicas para diferentes falhas, melhorando a experiência do usuário e a depuração.
-# 503 trata a indisponibilidade da base de dados sem expor caminhos internos ou detalhes de implementação.
 
 """Read-only REST endpoints for threat actor profiles."""
 
@@ -12,6 +7,7 @@ from fastapi import APIRouter, Depends, HTTPException, Path, Query
 
 from identity_threat_intelligence.analytics.service import (
     AnalyticsService,
+    MAX_QUERY_LIMIT,
 )
 from identity_threat_intelligence.api.routers.analytics import (
     get_analytics_service,
@@ -21,6 +17,16 @@ from identity_threat_intelligence.api.schemas.analytics import (
     SharedTechniqueItem,
     SimilarActorPair,
     ThreatActorProfileResponse,
+)
+from identity_threat_intelligence.api.errors import (
+    ACTOR_NOT_FOUND,
+    DATABASE_UNAVAILABLE,
+    INVALID_ACTOR_IDENTIFIER,
+    database_unavailable,
+)
+from identity_threat_intelligence.api.validators import (
+    ACTOR_ID_MAX_LENGTH,
+    ACTOR_ID_PATTERN,
 )
 
 
@@ -36,11 +42,11 @@ router = APIRouter(
     summary="Get the most similar threat actor pairs",
     responses={
         503: {
-            "description": "Analytics database unavailable",
+            "description": DATABASE_UNAVAILABLE,
             "content": {
                 "application/json": {
                     "example": {
-                        "detail": "Analytics database unavailable"
+                        "detail": DATABASE_UNAVAILABLE
                     }
                 }
             },
@@ -56,6 +62,7 @@ def get_similar_actor_pairs(
         int,
         Query(
             ge=1,
+            le=MAX_QUERY_LIMIT,
             description="Maximum number of actor pairs to return.",
         ),
     ] = 10,
@@ -63,6 +70,7 @@ def get_similar_actor_pairs(
         int,
         Query(
             ge=1,
+            le=MAX_QUERY_LIMIT,
             description="Minimum number of shared identity techniques.",
         ),
     ] = 2,
@@ -75,10 +83,7 @@ def get_similar_actor_pairs(
             min_shared=min_shared,
         )
     except FileNotFoundError as exc:
-        raise HTTPException(
-            status_code=503,
-            detail="Analytics database unavailable",
-        ) from exc
+        raise database_unavailable() from exc
 
     return [
         SimilarActorPair.model_validate(pair)
@@ -92,10 +97,10 @@ def get_similar_actor_pairs(
     summary="Compare two threat actors by ATT&CK techniques",
     responses={
         404: {
-            "description": "Threat actor not found",
+            "description": ACTOR_NOT_FOUND,
         },
         503: {
-            "description": "Analytics database unavailable",
+            "description": DATABASE_UNAVAILABLE,
         },
     },
 )
@@ -103,16 +108,18 @@ def get_actor_similarity(
     actor_a: Annotated[
         str,
         Query(
-            min_length=1,
-            pattern=r"^\S+$",
+            min_length=ACTOR_ID_MAX_LENGTH,
+            max_length=ACTOR_ID_MAX_LENGTH,
+            pattern=ACTOR_ID_PATTERN,
             description="First MITRE ATT&CK threat actor identifier.",
         ),
     ],
     actor_b: Annotated[
         str,
         Query(
-            min_length=1,
-            pattern=r"^\S+$",
+            min_length=ACTOR_ID_MAX_LENGTH,
+            max_length=ACTOR_ID_MAX_LENGTH,
+            pattern=ACTOR_ID_PATTERN,
             description="Second MITRE ATT&CK threat actor identifier.",
         ),
     ],
@@ -126,20 +133,17 @@ def get_actor_similarity(
     try:
         result = service.get_actor_similarity(actor_a, actor_b)
     except FileNotFoundError as exc:
-        raise HTTPException(
-            status_code=503,
-            detail="Analytics database unavailable",
-        ) from exc
+        raise database_unavailable() from exc
     except ValueError as exc:
         if str(exc).startswith("Unknown actor: "):
             raise HTTPException(
                 status_code=404,
-                detail="Threat actor not found",
+                detail=ACTOR_NOT_FOUND,
             ) from exc
 
         raise HTTPException(
             status_code=422,
-            detail="Invalid threat actor identifier",
+            detail=INVALID_ACTOR_IDENTIFIER,
         ) from exc
 
     return ActorSimilarityResponse.model_validate(result)
@@ -151,7 +155,7 @@ def get_actor_similarity(
     summary="Get techniques shared by two threat actors",
     responses={
         503: {
-            "description": "Analytics database unavailable",
+            "description": DATABASE_UNAVAILABLE,
         },
     },
 )
@@ -159,16 +163,18 @@ def get_shared_techniques(
     actor_a: Annotated[
         str,
         Query(
-            min_length=1,
-            pattern=r"^\S+$",
+            min_length=ACTOR_ID_MAX_LENGTH,
+            max_length=ACTOR_ID_MAX_LENGTH,
+            pattern=ACTOR_ID_PATTERN,
             description="First MITRE ATT&CK threat actor identifier.",
         ),
     ],
     actor_b: Annotated[
         str,
         Query(
-            min_length=1,
-            pattern=r"^\S+$",
+            min_length=ACTOR_ID_MAX_LENGTH,
+            max_length=ACTOR_ID_MAX_LENGTH,
+            pattern=ACTOR_ID_PATTERN,
             description="Second MITRE ATT&CK threat actor identifier.",
         ),
     ],
@@ -185,10 +191,7 @@ def get_shared_techniques(
             actor_b,
         )
     except FileNotFoundError as exc:
-        raise HTTPException(
-            status_code=503,
-            detail="Analytics database unavailable",
-        ) from exc
+        raise database_unavailable() from exc
 
     return [
         SharedTechniqueItem.model_validate(technique)
@@ -202,10 +205,10 @@ def get_shared_techniques(
     summary="Get an identity-focused threat actor profile",
     responses={
         404: {
-            "description": "Threat actor not found",
+            "description": ACTOR_NOT_FOUND,
         },
         503: {
-            "description": "Analytics database unavailable",
+            "description": DATABASE_UNAVAILABLE,
         },
     },
 )
@@ -213,8 +216,9 @@ def get_actor_profile(
     actor_id: Annotated[
         str,
         Path(
-            min_length=1,
-            pattern=r"^\S+$",
+            min_length=ACTOR_ID_MAX_LENGTH,
+            max_length=ACTOR_ID_MAX_LENGTH,
+            pattern=ACTOR_ID_PATTERN,
             description="MITRE ATT&CK threat actor identifier.",
             examples=["G0016"],
         ),
@@ -229,15 +233,12 @@ def get_actor_profile(
     try:
         profile = service.get_actor_profile(actor_id)
     except FileNotFoundError as exc:
-        raise HTTPException(
-            status_code=503,
-            detail="Analytics database unavailable",
-        ) from exc
+        raise database_unavailable() from exc
 
     if profile is None:
         raise HTTPException(
             status_code=404,
-            detail="Threat actor not found",
+            detail=ACTOR_NOT_FOUND,
         )
 
     return ThreatActorProfileResponse.model_validate(profile)

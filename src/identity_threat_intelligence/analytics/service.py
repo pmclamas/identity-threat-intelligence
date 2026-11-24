@@ -16,17 +16,24 @@ from identity_threat_intelligence.analytics import (
     cooccurrence,
 )
 
+MAX_QUERY_LIMIT = 100
 
 class AnalyticsService:
     """Provide a unified interface to the analytics engine."""
 
+
     @staticmethod
     def _validate_limit(limit: int) -> None:
-        """Validate a positive integer result limit."""
+        """Validate a positive integer within the supported query limit."""
 
         if type(limit) is not int or limit < 1:
             raise ValueError(
                 "Limit must be a positive integer."
+            )
+
+        if limit > MAX_QUERY_LIMIT:
+            raise ValueError(
+                f"Limit must not exceed {MAX_QUERY_LIMIT}."
             )
 
     @staticmethod

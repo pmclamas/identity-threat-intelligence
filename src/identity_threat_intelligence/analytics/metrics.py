@@ -1,29 +1,9 @@
+
 """Core analytics metrics for the Identity Threat Intelligence Platform."""
 
-import sqlite3
-
-from identity_threat_intelligence.database.database import DATABASE_FILE
 from identity_threat_intelligence.database.readonly import (
     open_readonly_connection,
 )
-
-
-def get_database_connection() -> sqlite3.Connection:
-    """Create a read-only connection to the CTI database."""
-
-    if not DATABASE_FILE.is_file():
-        raise FileNotFoundError(
-            f"CTI database not found: {DATABASE_FILE}"
-        )
-
-    connection = sqlite3.connect(
-        DATABASE_FILE.as_uri() + "?mode=ro",
-        uri=True,
-    )
-
-    connection.row_factory = sqlite3.Row
-
-    return connection
 
 
 def get_overview_metrics() -> dict:

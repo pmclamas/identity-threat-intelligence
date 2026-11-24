@@ -1,5 +1,3 @@
-# Acrescenta 12 casos de teste, incluindo 5 casos parametrizados para parâmetros inválidos.
-# O teste 'test_similarity_does_not_shadow_actor_profile()' protege diretamente contra regressões no encaminhamento das duas routes.
 
 """HTTP contract tests for threat actor similarity."""
 
@@ -10,7 +8,10 @@ from identity_threat_intelligence.api.main import create_app
 from identity_threat_intelligence.api.routers.analytics import (
     get_analytics_service,
 )
-
+from identity_threat_intelligence.api.validators import (
+    ACTOR_ID_MAX_LENGTH,
+    ACTOR_ID_PATTERN,
+)
 
 SIMILARITY_PATH = "/api/v1/actors/similarity"
 PROFILE_PATH = "/api/v1/actors/G0016"
@@ -119,7 +120,7 @@ def test_similarity_returns_404_for_unknown_actor(client):
 
     response = client.get(
         SIMILARITY_PATH,
-        params={"actor_a": "G0016", "actor_b": "G999999"},
+        params={"actor_a": "G0016", "actor_b": "G9999"},
     )
 
     assert response.status_code == 404
@@ -201,7 +202,9 @@ def test_similarity_openapi_contract(client):
     for parameter in parameters.values():
         assert parameter["in"] == "query"
         assert parameter["required"] is True
-        assert parameter["schema"]["pattern"] == r"^\S+$"
+        assert parameter["schema"]["pattern"] == ACTOR_ID_PATTERN
+        assert parameter["schema"]["minLength"] == ACTOR_ID_MAX_LENGTH
+        assert parameter["schema"]["maxLength"] == ACTOR_ID_MAX_LENGTH
 
     assert {"200", "404", "422", "503"} <= set(
         operation["responses"]

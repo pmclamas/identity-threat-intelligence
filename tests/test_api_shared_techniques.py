@@ -1,4 +1,4 @@
-# 13 casos de teste, incluindo 5 cenários parametrizados para identificadores inválidos.
+
 """HTTP contract tests for shared threat actor techniques."""
 
 import pytest
@@ -7,6 +7,10 @@ from fastapi.testclient import TestClient
 from identity_threat_intelligence.api.main import create_app
 from identity_threat_intelligence.api.routers.analytics import (
     get_analytics_service,
+)
+from identity_threat_intelligence.api.validators import (
+    ACTOR_ID_MAX_LENGTH,
+    ACTOR_ID_PATTERN,
 )
 
 
@@ -41,7 +45,7 @@ def api_context(shared_data):
         def get_shared_techniques(self, actor_a, actor_b):
             calls.append((actor_a, actor_b))
 
-            if "G999999" in (actor_a, actor_b):
+            if "G9999" in (actor_a, actor_b):
                 return []
 
             return shared_data
@@ -137,7 +141,7 @@ def test_shared_techniques_returns_empty_for_unknown_actor(api_context):
 
     response = client.get(
         SHARED_PATH,
-        params={"actor_a": "G0016", "actor_b": "G999999"},
+        params={"actor_a": "G0016", "actor_b": "G9999"},
     )
 
     assert response.status_code == 200
@@ -261,7 +265,9 @@ def test_shared_techniques_openapi_contract(api_context):
     for parameter in parameters.values():
         assert parameter["in"] == "query"
         assert parameter["required"] is True
-        assert parameter["schema"]["pattern"] == r"^\S+$"
+        assert parameter["schema"]["pattern"] == ACTOR_ID_PATTERN
+        assert parameter["schema"]["minLength"] == ACTOR_ID_MAX_LENGTH
+        assert parameter["schema"]["maxLength"] == ACTOR_ID_MAX_LENGTH
 
     assert {"200", "422", "503"} <= set(
         operation["responses"]

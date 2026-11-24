@@ -17,7 +17,7 @@ The platform is organized into the following logical layers:
 5. Enrichment and Correlation
 6. Analytics
 7. Intelligence Reporting
-8. API and Dashboard (planned)
+8. FastAPI REST API (implemented) and Streamlit Dashboard (planned)
 
 The architecture separates source processing, database persistence, analytics, and intelligence reporting.
 
@@ -30,10 +30,10 @@ The architecture separates source processing, database persistence, analytics, a
 - MITRE ATT&CK STIX
 - Pytest
 - Git / GitHub
+- FastAPI — REST API
 
 ### Planned or Under Development
 
-- FastAPI — REST API
 - Streamlit — Interactive analytics dashboard
 
 Additional libraries, including Pandas, may support subsequent data processing and visualization components.
@@ -204,7 +204,8 @@ Report generation remains separate from database ingestion.
 - Recovery after a failed CSV publication requires controlled reexecution.
 - Ingestion provenance records document successful refreshes but do not independently prove every aspect of historical database lineage.
 - Intelligence report provenance is not yet automatically reconciled with the persistent `ingestion_runs` history.
-- API and interactive dashboard development remain future project stages.
+- The FastAPI REST API is implemented with 14 GET endpoints. The Streamlit dashboard and end-to-end application integration remain future project stages.
+- The API is intended for local, controlled development and does not currently implement authentication or rate limiting.
 
 ## Related Documentation
 

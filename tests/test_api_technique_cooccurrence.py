@@ -8,6 +8,10 @@ from identity_threat_intelligence.api.main import create_app
 from identity_threat_intelligence.api.routers.analytics import (
     get_analytics_service,
 )
+from identity_threat_intelligence.api.validators import (
+    TECHNIQUE_ID_MAX_LENGTH,
+    TECHNIQUE_ID_PATTERN,
+)
 
 
 COOCCURRENCE_PATH = "/api/v1/techniques/cooccurrence"
@@ -35,9 +39,9 @@ def api_context():
                 ("cooccurrence", technique_a, technique_b)
             )
 
-            if "T999999" in (technique_a, technique_b):
+            if "T9999" in (technique_a, technique_b):
                 raise ValueError(
-                    "Unknown or unassociated technique: T999999"
+                    "Unknown or unassociated technique: T9999"
                 )
 
             return {
@@ -158,7 +162,7 @@ def test_unknown_technique_returns_404(api_context):
         COOCCURRENCE_PATH,
         params={
             "technique_a": "T1078",
-            "technique_b": "T999999",
+            "technique_b": "T9999",
         },
     )
 

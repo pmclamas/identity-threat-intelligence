@@ -8,6 +8,10 @@ from identity_threat_intelligence.api.main import create_app
 from identity_threat_intelligence.api.routers.analytics import (
     get_analytics_service,
 )
+from identity_threat_intelligence.api.validators import (
+    TECHNIQUE_ID_MAX_LENGTH,
+    TECHNIQUE_ID_PATTERN,
+)
 
 
 TECHNIQUE_PATH = "/api/v1/techniques/{technique_id}/actors"
@@ -40,7 +44,7 @@ def api_context(actor_data):
         def get_actors_by_technique(self, technique_id):
             calls.append(technique_id)
 
-            if technique_id == "T999999":
+            if technique_id == "T9999":
                 return []
 
             return actor_data
@@ -110,12 +114,12 @@ def test_unknown_technique_returns_empty_list(api_context):
     client, calls = api_context
 
     response = client.get(
-        "/api/v1/techniques/T999999/actors"
+        "/api/v1/techniques/T9999/actors"
     )
 
     assert response.status_code == 200
     assert response.json() == []
-    assert calls == ["T999999"]
+    assert calls == ["T9999"]
 
 
 @pytest.mark.parametrize(
@@ -202,7 +206,15 @@ def test_actors_by_technique_openapi_contract(api_context):
     assert set(parameters) == {"technique_id"}
     assert parameters["technique_id"]["in"] == "path"
     assert parameters["technique_id"]["required"] is True
-    assert parameters["technique_id"]["schema"]["pattern"] == r"^\S+$"
+    technique_parameter = next(
+        parameter
+        for parameter in operation["parameters"]
+        if parameter["name"] == "technique_id"
+)
+
+    assert technique_parameter["schema"]["pattern"] == TECHNIQUE_ID_PATTERN
+    assert technique_parameter["schema"]["minLength"] == 5
+    assert technique_parameter["schema"]["maxLength"] == TECHNIQUE_ID_MAX_LENGTH
 
     assert {"200", "422", "503"} <= set(
         operation["responses"]

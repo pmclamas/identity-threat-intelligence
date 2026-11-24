@@ -80,7 +80,6 @@ Planned capabilities include:
 - Behavioral similarity analysis
 - Shared technique identification
 - Identity attack pattern analysis
-- REST API integration
 - Interactive dashboard
 
 ## Shared Technique Analysis
@@ -222,12 +221,19 @@ implementation and future presentation interfaces.
 
 ### API Integration
 
-The service is designed to be reused by the FastAPI layer.
+The analytics service is integrated with the FastAPI REST API.
 
-API endpoints will be responsible for HTTP request handling,
+FastAPI routers handle HTTP request validation, dependency injection,
 response models, and status codes.
 
-The analytics service remains independent of HTTP.
+The analytics service remains independent of HTTP-specific concerns.
+
+The API currently exposes 14 GET endpoints covering analytical
+summaries, threat actor analysis, identity categories, and
+MITRE ATT&CK technique relationships.
+
+For implementation details, see
+[REST API Architecture](../api/architecture.md).
 
 ### Default Hierarchy Policy
 
@@ -243,5 +249,9 @@ The service validates basic input parameters.
 Invalid limits, empty identifiers, and unsupported hierarchy
 modes raise `ValueError`.
 
-Future API endpoints will translate these errors into
-appropriate HTTP responses.
+The implemented FastAPI endpoints translate applicable service
+validation errors into appropriate HTTP responses.
+
+Malformed request parameters are rejected by FastAPI validation,
+while endpoint-specific service errors are handled through
+controlled HTTP exceptions.

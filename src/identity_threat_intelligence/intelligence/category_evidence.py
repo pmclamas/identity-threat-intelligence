@@ -1,15 +1,14 @@
 
 """Map identity attack categories to documented STIX evidence."""
 
-from contextlib import closing
 from typing import Any
 
 from identity_threat_intelligence.analytics.identity_categories import (
     load_categories,
     load_technique_categories,
 )
-from identity_threat_intelligence.analytics.metrics import (
-    get_database_connection,
+from identity_threat_intelligence.database.readonly import (
+    open_readonly_connection,
 )
 from identity_threat_intelligence.intelligence.evidence import (
     get_relationship_evidence,
@@ -47,7 +46,7 @@ def get_category_evidence(category_id: str) -> dict[str, Any]:
     })
 
     # Select only relationships documented in the database.
-    with closing(get_database_connection()) as connection:
+    with open_readonly_connection() as connection:
         if technique_ids:
             placeholders = ",".join("?" for _ in technique_ids)
 
