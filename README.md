@@ -18,7 +18,7 @@ The project is being developed as a technical cybersecurity portfolio project.
 - Analyze shared techniques, co-occurrence, and adversary similarity.
 - Produce structured intelligence findings supported by traceable STIX evidence.
 - Maintain source provenance and ingestion integrity.
-- Develop an analyst-oriented API and interactive dashboard.
+- Provide an analyst-oriented API and interactive dashboard.
 
 ## Current Capabilities
 
@@ -73,20 +73,18 @@ These counts describe the currently validated dataset and may change when the AT
 - FastAPI — REST API
 - Pydantic — API data validation and response schemas
 - Uvicorn — ASGI server
+- Streamlit — Interactive analytics dashboard
+- HTTPX — Server-side HTTP client for the Streamlit dashboard
 - Pytest — Automated testing
 - Git and GitHub
-
-**Planned**
-
-- Streamlit — Interactive analytics dashboard
 
 
 
 ## Project Status
 
-**Active development — FastAPI REST API implemented; API hardening and technical documentation in progress.**
+**V1 features implemented and validated locally; release documentation and publication in progress.**
 
-As of November 24, 2026:
+Historical API baseline (November 24, 2026):
 
 - 532 automated tests passing.
 - Transactional MITRE ATT&CK ingestion implemented and validated.
@@ -99,7 +97,7 @@ As of November 24, 2026:
 - Centralized read-only SQLite access for analytics and intelligence queries.
 - API security regression testing completed within the local V1 scope.
 
-The Streamlit dashboard, end-to-end application testing, final documentation review, and portfolio presentation remain on the roadmap.
+**V1 integration baseline (December 2, 2026):** 799 automated tests passing, 14 full-stack API smoke checks and 24 browser checks across four Streamlit pages. The updated local OpenAPI contract exposes 15 GET operations (including `/health`). These results establish local functional validation, not production readiness.
 
 
 ## Architecture
@@ -113,7 +111,7 @@ The platform separates:
 5. Enrichment and correlation
 6. Analytics
 7. Intelligence reporting
-8. FastAPI REST API (implemented) and Streamlit dashboard (planned)
+8. FastAPI REST API and Streamlit dashboard (implemented)
 
 See [System Architecture](docs/architecture/system-architecture.md).
 
@@ -123,7 +121,7 @@ See [System Architecture](docs/architecture/system-architecture.md).
 
 The platform includes a read-only REST API implemented with FastAPI.
 
-The API exposes 14 GET endpoints covering:
+The API exposes 15 GET endpoints (1 health and 14 versioned analytical endpoints) covering:
 
 - Service health.
 - Analytics overview and rankings.
@@ -214,6 +212,25 @@ python3 -m pytest -q -W error
 The API is intended for local, controlled development in V1. It does not currently implement authentication or rate limiting and should not be exposed publicly without additional deployment security controls.
 
 
+## Interactive Dashboard
+
+The implemented Streamlit dashboard provides four analyst workflows:
+
+- **Intelligence Overview** — metrics, threat actor and technique rankings, and identity category distribution.
+- **Threat Actor Analysis** — actor profiles, similarity comparisons, and similar actor pairs.
+- **Technique Correlation** — co-occurrence analysis, ranked technique pairs, and actor lookups.
+- **Identity Attack Categories** — taxonomy coverage, category distribution, and detailed technique mappings.
+
+Start FastAPI first (as described above), then launch Streamlit in a second terminal with the project's virtual environment activated:
+
+```bash
+python3 -m streamlit run src/identity_threat_intelligence/dashboard/app.py \
+  --server.address 127.0.0.1 \
+  --server.port 8501
+```
+
+Open `http://127.0.0.1:8501`. By default, the dashboard connects to `http://127.0.0.1:8000`; override the API origin with `ITI_DASHBOARD_API_URL` if needed. The existing SQLite database and reference datasets must be available to FastAPI. For full installation, usage, troubleshooting, and configuration instructions, see the [Dashboard Installation and User Guide](docs/dashboard/README.md).
+
 ## Pipeline Execution
 
 The ingestion pipeline requires an existing SQLite database with the necessary schema migrations applied.
@@ -243,6 +260,7 @@ Database backups and migration verification are recommended before running the p
 - [Intelligence Layer](docs/intelligence/intelligence-layer.md)
 - [Evidence Traceability](docs/intelligence/evidence-traceability.md)
 - [Report Validation](docs/intelligence/report-validation.md)
+- [Dashboard Installation and User Guide](docs/dashboard/README.md)
 - [REST API Reference](docs/api/README.md)
 - [REST API Architecture](docs/api/architecture.md)
 - [REST API Security](docs/api/security.md)
@@ -254,15 +272,14 @@ Database backups and migration verification are recommended before running the p
 - Obsolete MITRE records require explicit reconciliation.
 - SQLite commit and CSV publication are not jointly atomic.
 - Persistent ingestion metadata does not independently establish complete historical database lineage.
-- The FastAPI REST API is implemented, but the Streamlit dashboard remains under development.
+- The API and Streamlit dashboard have been validated locally but are not hardened for public deployment.
 - The API is designed for local, controlled use and does not currently provide authentication or rate limiting.
 
 ## Roadmap
 
 - Extend historical ingestion verification and report-to-ingestion lineage.
-- Complete the FastAPI API documentation and final review.
-- Develop the Streamlit analytics dashboard.
-- Complete end-to-end application testing.
+- Finalize V1 documentation and release review.
+- Publish and verify the V1 release.
 - Produce the final professional CTI intelligence report.
 - Prepare the public portfolio presentation and technical interview materials.
 

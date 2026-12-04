@@ -5,7 +5,7 @@
 
 The Identity Threat Intelligence REST API provides read-only access to identity-focused MITRE ATT&CK analytics, threat actor profiles, technique relationships, and intelligence reports.
 
-The API is implemented with FastAPI and exposes 14 GET endpoints.
+The API is implemented with FastAPI and exposes **15 GET endpoints**: one health endpoint and 14 versioned analytical endpoints.
 
 **Base URL:** `http://127.0.0.1:8000`
 
@@ -33,6 +33,7 @@ The health endpoint confirms that the HTTP application is operational. It does n
 | GET | `/api/v1/analytics/top-techniques` | Rank identity-related ATT&CK techniques |
 | GET | `/api/v1/analytics/top-actors` | Rank identity-related threat actors |
 | GET | `/api/v1/analytics/identity-categories` | Retrieve identity attack taxonomy and coverage report |
+| GET | `/api/v1/analytics/identity-categories/{category_id}/techniques` | Retrieve mapped techniques and rationales for one identity category |
 | GET | `/api/v1/analytics/category-distribution` | Retrieve identity attack category distribution |
 | GET | `/api/v1/analytics/shared-techniques` | Retrieve consolidated shared-technique analytics |
 
@@ -47,6 +48,20 @@ Example:
 ```bash
 curl "http://127.0.0.1:8000/api/v1/analytics/top-techniques?limit=10"
 ```
+
+#### Identity Category Technique Mappings
+
+`GET /api/v1/analytics/identity-categories/{category_id}/techniques`
+
+The path parameter is an identity taxonomy category ID, for example `ACCOUNT_ABUSE`. A successful response identifies the category, its technique count, and a list of mapped MITRE ATT&CK techniques. The list includes the category-to-technique mapping information used by the dashboard.
+
+Example:
+
+```bash
+curl "http://127.0.0.1:8000/api/v1/analytics/identity-categories/ACCOUNT_ABUSE/techniques"
+```
+
+A known category without mappings, such as `IDENTITY_DISCOVERY` in the current dataset, returns HTTP 200 with an empty `techniques` list. An unknown well-formed category ID returns HTTP 404; an invalid identifier returns HTTP 422; unavailable required data returns HTTP 503.
 
 ### Threat Actors
 
@@ -259,6 +274,8 @@ This configuration binds Uvicorn to the local loopback interface.
 
 The API requires the existing project SQLite database and reference datasets for analytics requests. The application does not initialize the database automatically.
 
+To start the API and the Streamlit dashboard together, see the [Dashboard Installation and User Guide](../dashboard/README.md).
+
 ## Testing
 
 Execute the complete test suite:
@@ -267,7 +284,9 @@ Execute the complete test suite:
 python3 -m pytest -q -W error
 ```
 
-Validated baseline as of November 24, 2026: **532 tests passing**.
+Historical baseline (November 24, 2026): **532 tests passing**.
+
+V1 integration baseline (December 2, 2026): **799 tests passing**, with **14/14 full-stack API smoke checks** and **24/24 Streamlit browser checks**. The smoke-check count is not the number of endpoints.
 
 ## Security Scope
 
@@ -285,6 +304,6 @@ Implemented controls include:
 
 Authentication and rate limiting are not currently implemented.
 
-CORS middleware is not configured. A future Streamlit dashboard is expected to communicate with the API through server-side Python requests; this integration has not yet been implemented or validated.
+CORS middleware is not configured. The implemented Streamlit dashboard uses a server-side Python `APIClient` (HTTPX) to call FastAPI; this local integration was validated on December 2, 2026. The current dashboard does not require browser-side cross-origin requests to FastAPI. CORS is not an authentication or authorization control.
 
 The API must not be exposed publicly without reviewing authentication, network access, HTTPS, rate limiting, operational logging, and deployment security.

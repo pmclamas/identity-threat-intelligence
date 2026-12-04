@@ -9,16 +9,16 @@ It exposes threat actor profiles, MITRE ATT&CK technique relationships, identity
 
 The API is built with FastAPI and uses the existing AnalyticsService instead of duplicating analytical logic inside HTTP endpoints.
 
-**Implementation status:** FastAPI implemented; Streamlit dashboard planned.
+**Implementation status (December 2026):** FastAPI and Streamlit dashboard implemented and validated for local V1 use.
 
-**Validated baseline (November 24, 2026):** 14 GET endpoints and 532 passing automated tests.
+**Validated baseline:** 15 GET endpoints (including `/health`) verified on December 4, 2026; 799 automated tests passed in the last full regression on December 2, 2026.
 
 ## 2. High-Level Architecture
 
 ```text
                  API Client
             (Swagger UI / curl /
-              future Streamlit)
+              Streamlit APIClient)
                       |
                       | HTTP GET
                       v
@@ -72,6 +72,8 @@ The API is built with FastAPI and uses the existing AnalyticsService instead of 
 The diagram represents the primary analytical request path. Individual operations can also consume reference datasets or precomputed analytical artifacts.
 
 The broader intelligence reporting and evidence-processing components remain separate application modules and are not all directly exposed as individual REST endpoints.
+
+The Streamlit dashboard sends requests from its Python process through `dashboard/api_client.py`. Browser-side JavaScript does not call FastAPI directly in the current design. The dashboard entry point is `dashboard/app.py`; see the [Dashboard Installation and User Guide](../dashboard/README.md).
 
 ## 3. Component Responsibilities
 
@@ -310,10 +312,10 @@ The application currently exposes:
 | Group | Endpoints |
 |---|---:|
 | Health | 1 |
-| Analytics | 6 |
+| Analytics | 7 |
 | Threat Actors | 4 |
 | ATT&CK Techniques | 3 |
-| **Total** | **14** |
+| **Total** | **15** |
 
 All documented business endpoints use GET.
 
@@ -379,7 +381,7 @@ Test coverage does not establish complete security assurance.
 
 **Decision:** Do not configure CORS middleware in the current API.
 
-**Rationale:** The planned Streamlit integration is expected to use server-side Python HTTP requests.
+**Rationale:** The implemented Streamlit dashboard uses server-side Python requests through `APIClient`, so its Python-to-FastAPI traffic does not require browser cross-origin permissions.
 
 **Review trigger:** Direct cross-origin requests from browser-side application code.
 
@@ -391,14 +393,14 @@ Test coverage does not establish complete security assurance.
 - No dedicated request correlation or structured JSON logging.
 - No distributed tracing or external monitoring integration.
 - No dedicated database readiness endpoint.
-- No implemented Streamlit dashboard.
+- Dashboard integration has been validated locally, but production deployment requirements remain unassessed.
 - Global logger settings are shared across application instances within the same process.
 
 The API should not be exposed publicly without a deployment-specific security review.
 
 ## 11. Future Evolution
 
-The immediate next application milestone is the Streamlit analytics dashboard.
+The local V1 includes the Streamlit analytics dashboard. Future work can extend its capabilities and deployment readiness.
 
 Future architectural improvements may include:
 

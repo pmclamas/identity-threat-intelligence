@@ -3,7 +3,7 @@
 
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, Query
+from fastapi import APIRouter, Depends, HTTPException, Path, Query
 
 from identity_threat_intelligence.api.errors import (
     DATABASE_UNAVAILABLE,
@@ -23,8 +23,11 @@ from identity_threat_intelligence.api.schemas.analytics import (
     TopTechnique,
     TopThreatActor,
     SharedTechniqueReportResponse,
+    CategoryTechniquesResponse,
 )
-
+from identity_threat_intelligence.analytics.identity_categories import (
+    UnknownIdentityCategoryError,
+)
 
 router = APIRouter(
     prefix="/api/v1/analytics",
@@ -213,6 +216,51 @@ def get_category_distribution(
         CategoryDistributionItem.model_validate(category)
         for category in distribution
     ]
+
+@router.get(
+    "/identity-categories/{category_id}/techniques",
+    response_model=CategoryTechniquesResponse,
+    summary="Get ATT&CK techniques mapped to an identity category",
+    responses={
+        404: {
+            "description": "Identity category not found.",
+        },
+        503: {
+            "description": DATA_SOURCE_UNAVAILABLE,
+        },
+    },
+)
+def get_identity_category_techniques(
+    service: Annotated[
+        AnalyticsService,
+        Depends(get_analytics_service),
+    ],
+    category_id: Annotated[
+        str,
+        Path(
+            min_length=1,
+            max_length=64,
+            pattern=r"^[A-Z][A-Z0-9_]*$",
+            description="Project-defined identity category identifier.",
+            examples=["ACCOUNT_ABUSE"],
+        ),
+    ],
+) -> CategoryTechniquesResponse:
+    """Return detailed ATT&CK mappings for one identity category."""
+
+    try:
+        result = service.get_category_techniques(category_id)
+
+    except UnknownIdentityCategoryError as exc:
+        raise HTTPException(
+            status_code=404,
+            detail="Identity category not found.",
+        ) from exc
+
+    except FileNotFoundError as exc:
+        raise data_source_unavailable() from exc
+
+    return CategoryTechniquesResponse.model_validate(result)
 
 
 @router.get(

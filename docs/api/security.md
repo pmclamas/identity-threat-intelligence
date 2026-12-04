@@ -7,10 +7,12 @@ This document describes the security controls, threat model, validation evidence
 
 The current implementation is intended for local, controlled development. It is not a production security baseline.
 
-**Assessment date:** November 24, 2026
-**API scope:** 14 documented GET endpoints
-**Automated test baseline:** 532 passing tests
+**Original security assessment date:** November 24, 2026
+**API scope at original assessment:** 14 documented GET endpoints
+**Original automated test baseline:** 532 passing tests
 **Status:** Security hardening completed within the defined local V1 scope.
+
+**V1 integration verification (December 2, 2026):** 15 GET endpoints confirmed against the local OpenAPI contract; 799 passing automated tests; 14 full-stack API smoke checks; 24 Streamlit browser checks. These later checks do not constitute a new security assessment or penetration test.
 
 This document distinguishes verified controls from assumptions, unimplemented safeguards, and future deployment requirements.
 
@@ -26,7 +28,6 @@ The security objectives of the V1 API are:
 6. Support configurable documentation exposure and logging.
 7. Keep the implemented API surface limited and testable.
 8. Preserve analytical results and evidence integrity during security refactoring.
-clear
 These objectives do not imply protection against every attack or failure mode.
 
 ## 3. Threat Model
@@ -55,6 +56,8 @@ Requests pass through:
 5. Read-only SQLite access, where applicable.
 
 HTTP clients are not trusted to supply valid identifiers or numerical parameters.
+
+The Streamlit dashboard runs in a separate Python process. Its HTTPX-based `APIClient` makes server-side requests to FastAPI; the browser interacts with the Streamlit UI rather than issuing direct cross-origin API requests in the current implementation.
 
 The existing datasets are treated as curated project inputs. Their provenance and validation are handled by separate pipeline components.
 
@@ -184,6 +187,8 @@ The API preserves endpoint-specific behavior for unknown but well-formed identif
 
 Some lookup endpoints return an empty list rather than HTTP 404.
 
+The identity category technique-mapping endpoint returns HTTP 200 with an empty mapping list for a known category with no techniques, HTTP 404 for an unknown valid category ID, HTTP 422 for invalid identifiers, and HTTP 503 when required data is unavailable.
+
 ### 6.2 Information Disclosure
 
 Controlled HTTP 503 responses use generic messages:
@@ -219,7 +224,7 @@ The implementation does not currently provide comprehensive sensitive-field reda
 
 ### 7.1 Methods
 
-The OpenAPI contract contains 14 paths, all documented with GET operations.
+The local OpenAPI audit on December 2, 2026 identified **15 GET operations**: **1 Health, 7 Analytics, 4 Threat Actors, and 3 ATT&CK Techniques**. FastAPI documentation routes are managed separately.
 
 Tests confirmed that POST and DELETE requests to `/health` return HTTP 405.
 
@@ -247,9 +252,7 @@ CORS middleware is not configured in V1.
 
 A baseline inspection found no `Access-Control-Allow-Origin` response header and an HTTP 405 response to a tested preflight OPTIONS request.
 
-The planned Streamlit dashboard is expected to communicate with FastAPI using server-side Python requests.
-
-This integration has not yet been implemented or verified.
+The implemented Streamlit dashboard communicates with FastAPI through server-side Python HTTPX requests. The local integration passed full-stack API and browser validation on December 2, 2026. The current request path does not require cross-origin browser access to FastAPI.
 
 CORS is a browser security mechanism, not an authentication or authorization control.
 
@@ -297,6 +300,8 @@ Security-related tests cover:
 
 The complete project test suite reported 532 passing tests on November 24, 2026.
 
+On December 2, 2026, the completed dashboard integration had 799 passing automated tests, 14 full-stack API smoke checks, and 24 browser checks. These results validate tested behavior and integration, not production security readiness.
+
 This is a regression-testing baseline, not a penetration-test result or independent security certification.
 
 ## 10. Residual Risks
@@ -312,7 +317,6 @@ This is a regression-testing baseline, not a penetration-test result or independ
 | No comprehensive sensitive-data log redaction | Not implemented | Review logging before production |
 | No dependency vulnerability scanning evidence | Not established by this audit | Add a dependency review and scanning workflow |
 | No resource-exhaustion testing | Not established by existing checks | Add load and resilience testing |
-| No implemented dashboard integration | Pending | Validate Streamlit-to-FastAPI communication |
 
 These risks must be reassessed when the deployment model changes.
 
@@ -361,9 +365,9 @@ A successful local test suite is not sufficient evidence of production readiness
 
 ### SEC-005 — No CORS Middleware in Local V1
 
-**Decision:** Defer CORS configuration until the Streamlit integration requirements are verified.
+**Decision:** Do not configure CORS middleware for the implemented server-side Streamlit-to-FastAPI integration in local V1.
 
-**Rationale:** Avoid adding unnecessary cross-origin browser permissions.
+**Rationale:** The Streamlit Python process makes HTTPX requests; the current workflow does not require browser cross-origin access to FastAPI. Reassess CORS if a direct browser-side API client is added.
 
 ### SEC-006 — No Public Deployment in Current Scope
 

@@ -17,7 +17,7 @@ The platform is organized into the following logical layers:
 5. Enrichment and Correlation
 6. Analytics
 7. Intelligence Reporting
-8. FastAPI REST API (implemented) and Streamlit Dashboard (planned)
+8. FastAPI REST API and Streamlit Dashboard (implemented)
 
 The architecture separates source processing, database persistence, analytics, and intelligence reporting.
 
@@ -31,10 +31,8 @@ The architecture separates source processing, database persistence, analytics, a
 - Pytest
 - Git / GitHub
 - FastAPI — REST API
-
-### Planned or Under Development
-
 - Streamlit — Interactive analytics dashboard
+- HTTPX — Server-side dashboard API client
 
 Additional libraries, including Pandas, may support subsequent data processing and visualization components.
 
@@ -194,6 +192,14 @@ The intelligence reporting layer produces structured outputs and performs eviden
 
 Report generation remains separate from database ingestion.
 
+## Interactive Application Layer
+
+The local V1 provides four Streamlit pages: Intelligence Overview, Threat Actor Analysis, Technique Correlation, and Identity Attack Categories.
+
+The dashboard makes server-side HTTP requests using `dashboard/api_client.py` to access FastAPI analytical endpoints. The API delegates business logic to `AnalyticsService` and uses read-only SQLite access for analytical queries. The HTTP interface exposes 15 GET endpoints, including `/health`.
+
+The dashboard-to-API integration passed a local full-stack smoke test and four-page browser validation. See the [Dashboard Installation and User Guide](../dashboard/README.md) for setup, configuration, and usage.
+
 ## Current Limitations
 
 - ATT&CK source acquisition is performed separately.
@@ -204,7 +210,7 @@ Report generation remains separate from database ingestion.
 - Recovery after a failed CSV publication requires controlled reexecution.
 - Ingestion provenance records document successful refreshes but do not independently prove every aspect of historical database lineage.
 - Intelligence report provenance is not yet automatically reconciled with the persistent `ingestion_runs` history.
-- The FastAPI REST API is implemented with 14 GET endpoints. The Streamlit dashboard and end-to-end application integration remain future project stages.
+- The Streamlit dashboard has been validated for local use only; public or production deployment has not been assessed.
 - The API is intended for local, controlled development and does not currently implement authentication or rate limiting.
 
 ## Related Documentation

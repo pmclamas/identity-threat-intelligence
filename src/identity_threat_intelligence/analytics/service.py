@@ -157,6 +157,18 @@ class AnalyticsService:
 
         return identity_categories.get_category_distribution()
 
+    def get_category_techniques(
+        self,
+        category_id: str,
+    ) -> dict:
+        """Return techniques mapped to an identity attack category."""
+
+        self._validate_identifier(category_id)
+
+        return identity_categories.get_category_techniques(
+            category_id
+        )
+
     def get_technique_cooccurrence(
         self,
         technique_a: str,

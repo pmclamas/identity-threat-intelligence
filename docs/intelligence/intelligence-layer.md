@@ -258,13 +258,30 @@ of every underlying intelligence claim.
 Findings are intended to support further investigation and
 analyst interpretation.
 
+## API and Dashboard Integration (V1)
+
+The implemented Streamlit dashboard provides interactive exploration
+of intelligence-related analytics through server-side HTTPX requests
+to FastAPI. Its four pages cover Intelligence Overview, Threat Actor
+Analysis, Technique Correlation, and Identity Attack Categories.
+
+These views present analytical summaries and relationships. They do
+not replace the separate enriched intelligence report generation,
+evidence validation, or integrated report-validation workflow.
+
+The local dashboard/API integration was verified on December 2, 2026
+with 14 full-stack smoke checks and 24 browser checks. Those checks
+are not an independent security assessment or a comprehensive
+validation of all possible intelligence reports.
+
+See the [Dashboard Installation and User Guide](../dashboard/README.md).
+
 ## Planned Improvements
 
 - Automatic reconciliation of report provenance with persistent ingestion history
 - Historical database-state verification across ingestion runs
 - Stronger reproducibility controls across processing stages
-- FastAPI access to intelligence and analytical results
-- Streamlit interface for interactive exploration
-- End-to-end validation
+- Expanded API coverage for enriched findings and evidence-backed reports
+- Broader end-to-end testing of report generation and validation workflows
 - Final analyst-oriented CTI report
 - Portfolio documentation and release preparation

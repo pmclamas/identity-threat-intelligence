@@ -19,6 +19,10 @@ CATEGORIES_FILE = REFERENCE_DIR / "identity_attack_categories.csv"
 MAPPINGS_FILE = REFERENCE_DIR / "identity_technique_categories.csv"
 
 
+class UnknownIdentityCategoryError(ValueError):
+    """Raised when an identity category does not exist."""
+
+
 def load_categories() -> dict[str, dict]:
     """Load the project identity attack taxonomy."""
 
@@ -203,6 +207,93 @@ def get_category_distribution() -> list[dict]:
             item["category_id"],
         ),
     )
+
+
+def get_category_techniques(category_id: str) -> dict:
+    """Return ATT&CK techniques mapped to an identity category."""
+
+    categories = load_categories()
+
+    if category_id not in categories:
+        raise UnknownIdentityCategoryError(
+            f"Unknown identity category: {category_id}"
+        )
+
+    category = categories[category_id]
+    mappings = load_technique_categories()
+
+    selected_mappings = [
+        mapping
+        for mapping in mappings
+        if mapping["category_id"] == category_id
+    ]
+
+    # An existing category may legitimately have no mappings.
+    if not selected_mappings:
+        return {
+            "category_id": category_id,
+            "category_name": category["category_name"],
+            "technique_count": 0,
+            "techniques": [],
+        }
+
+    technique_ids = [
+        mapping["technique_id"]
+        for mapping in selected_mappings
+    ]
+
+    # Use SQL parameters rather than interpolating ATT&CK IDs.
+    placeholders = ", ".join(
+        "?" for _ in technique_ids
+    )
+
+    query = f"""
+        SELECT attack_id, name
+        FROM techniques
+        WHERE attack_id IN ({placeholders})
+    """
+
+    with open_readonly_connection() as connection:
+        rows = connection.execute(
+            query,
+            technique_ids,
+        ).fetchall()
+
+    technique_names = {
+        row["attack_id"]: row["name"]
+        for row in rows
+    }
+
+    # Reject references absent from the current technique catalog.
+    missing_ids = set(technique_ids) - set(technique_names)
+
+    if missing_ids:
+        raise ValueError(
+            "Category mappings reference unknown techniques: "
+            + ", ".join(sorted(missing_ids))
+        )
+
+    techniques = [
+        {
+            "technique_id": mapping["technique_id"],
+            "technique_name": technique_names[
+                mapping["technique_id"]
+            ],
+            "rationale": mapping["rationale"],
+        }
+        for mapping in selected_mappings
+    ]
+
+    techniques.sort(
+        key=lambda item: item["technique_id"]
+    )
+
+    return {
+        "category_id": category_id,
+        "category_name": category["category_name"],
+        "technique_count": len(techniques),
+        "techniques": techniques,
+    }
 
 
 def generate_category_report() -> dict:

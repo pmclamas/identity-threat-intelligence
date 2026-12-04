@@ -142,6 +142,23 @@ class IdentityCategoriesResponse(AnalyticsResponseModel):
     limitations: list[str]
 
 
+class CategoryTechniqueDetail(AnalyticsResponseModel):
+    """ATT&CK technique mapped to an identity attack category."""
+
+    technique_id: str
+    technique_name: str
+    rationale: str
+
+
+class CategoryTechniquesResponse(AnalyticsResponseModel):
+    """Detailed technique mappings for one identity category."""
+
+    category_id: str
+    category_name: str
+    technique_count: int = Field(ge=0)
+    techniques: list[CategoryTechniqueDetail]
+
+
 class SharedTechniqueItem(AnalyticsResponseModel):
     """ATT&CK technique documented for two threat actors."""
 

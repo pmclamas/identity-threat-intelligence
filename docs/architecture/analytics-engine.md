@@ -73,14 +73,22 @@ Example execution:
 
 python -m identity_threat_intelligence.analytics.engine
 
-## Future Development
+## Interactive Analytics (V1)
 
-Planned capabilities include:
+The following capabilities are implemented through the analytics
+service, FastAPI, and the Streamlit dashboard:
 
-- Behavioral similarity analysis
-- Shared technique identification
-- Identity attack pattern analysis
-- Interactive dashboard
+- Threat actor similarity and shared technique exploration
+- Technique co-occurrence with ATT&CK hierarchy-aware filtering
+- Identity attack taxonomy exploration and category-to-technique mappings
+- Interactive rankings and analyst-oriented visualizations
+
+The dashboard uses a server-side HTTPX-based `APIClient` to request
+read-only analytical results from FastAPI. It does not duplicate
+analytical computations.
+
+See the [Dashboard Installation and User Guide](../dashboard/README.md)
+for installation, configuration, and usage.
 
 ## Shared Technique Analysis
 
@@ -183,7 +191,9 @@ associations between different technique families.
 
 ### Methodological Considerations
 
-The default mode preserves the original analytical results.
+The `all` mode includes eligible pairs without hierarchy filtering.
+The analytics service defaults to `different_families` for ranked
+co-occurrence responses.
 
 Filtering does not modify source data or STIX relationships.
 
@@ -228,9 +238,14 @@ response models, and status codes.
 
 The analytics service remains independent of HTTP-specific concerns.
 
-The API currently exposes 14 GET endpoints covering analytical
-summaries, threat actor analysis, identity categories, and
-MITRE ATT&CK technique relationships.
+The local OpenAPI contract exposes 15 GET operations: one health
+endpoint and 14 versioned analytical endpoints covering overview
+metrics, threat actor analysis, identity categories, category-specific
+technique mappings, and MITRE ATT&CK technique relationships.
+
+The Streamlit dashboard uses its HTTPX-based `APIClient` to query
+FastAPI. FastAPI owns HTTP validation and response contracts, while
+`AnalyticsService` remains independent of presentation concerns.
 
 For implementation details, see
 [REST API Architecture](../api/architecture.md).
