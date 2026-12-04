@@ -283,6 +283,10 @@ Database backups and migration verification are recommended before running the p
 - Produce the final professional CTI intelligence report.
 - Prepare the public portfolio presentation and technical interview materials.
 
-## License
+## License and Attribution
 
-License selection and publication status to be confirmed.
+Original project code and project-authored documentation are licensed under the [MIT License](LICENSE).
+
+This project uses MITRE ATT&CK® as an upstream intelligence source. MITRE ATT&CK data and trademarks remain subject to their own terms; see [Third-Party Attribution and Notices](THIRD_PARTY_NOTICES.md). This project is independent and is not affiliated with or endorsed by MITRE.
+
+For the V1 release summary, see [v1.0.0 Release Notes](docs/releases/v1.0.0.md).

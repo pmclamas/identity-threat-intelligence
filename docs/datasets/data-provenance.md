@@ -306,4 +306,4 @@ Use of ATT&CK content must comply with the applicable
 MITRE ATT&CK Terms of Use.
 
 Official terms:
-https://attack.mitre.org/resources/legal-and-branding/terms-of-use/
+https://attack.mitre.org/resources/terms-of-use/
